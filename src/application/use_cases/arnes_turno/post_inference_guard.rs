@@ -163,7 +163,7 @@ impl ViolacionArnes {
                 "no se consultó la Capa 2 en este turno (lookup_double_entry_table, query_operational_matrix o execute_athena_sql, según la pregunta)".to_string()
             }
             Self::CifraSinAnclar { cifra } => format!(
-                "la cifra «{cifra}» no aparece en ninguna salida de herramienta de este turno ni en la pregunta"
+                "la cifra «{cifra}» no aparece en ninguna salida de herramienta de este turno ni en la pregunta: retira esa cifra auxiliar de tu redacción y conserva solo las cifras presentes en la pregunta o en la evidencia devuelta"
             ),
             Self::RolSinRespaldo => {
                 "la matriz devolvió sin_responsable_declarado: di que no consta o cita literalmente un fragmento devuelto por una herramienta".to_string()

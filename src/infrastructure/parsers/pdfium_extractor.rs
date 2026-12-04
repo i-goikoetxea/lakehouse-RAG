@@ -116,6 +116,146 @@ pub fn verificar_biblioteca(ruta: &Path) -> Result<(), String> {
     Ok(())
 }
 
+/// Segmento de texto con geometría en puntos PDF (origen abajo-izquierda)
+#[derive(Debug, Clone, PartialEq)]
+pub struct SegmentoVisual {
+    pub texto: String,
+    pub x0: f32,
+    pub x1: f32,
+    pub y_centro: f32,
+}
+
+/// Agrupa segmentos por fila visual y reconstruye bloques tabulares vectoriales (≥ 3 filas y
+/// ≥ 3 columnas separadas por > 8 pt) en tablas Markdown (`| col |`). Devuelve `None` si la
+/// página no contiene ningún bloque tabular claro, preservando así el texto crudo original.
+pub fn reconstruir_pagina_con_tablas(segmentos: &[SegmentoVisual]) -> Option<String> {
+    const TOL_Y_FILA: f32 = 3.5;
+    const GAP_COLUMNA: f32 = 8.0;
+    const TOL_X_COLUMNA: f32 = 14.0;
+    const MIN_COLUMNAS: usize = 3;
+    const MIN_FILAS_TABLA: usize = 3;
+
+    let mut ordenados: Vec<&SegmentoVisual> = segmentos
+        .iter()
+        .filter(|s| !s.texto.trim().is_empty())
+        .collect();
+    if ordenados.is_empty() {
+        return None;
+    }
+    ordenados.sort_by(|a, b| {
+        b.y_centro
+            .total_cmp(&a.y_centro)
+            .then_with(|| a.x0.total_cmp(&b.x0))
+    });
+
+    // 1. Agrupar en filas visuales y fusionar palabras cercanas de la misma celda
+    let mut filas: Vec<Vec<(f32, f32, String)>> = Vec::new();
+    let mut y_ref: Vec<f32> = Vec::new();
+    for seg in ordenados {
+        let idx = y_ref
+            .iter()
+            .position(|&y| (y - seg.y_centro).abs() <= TOL_Y_FILA);
+        let fila = match idx {
+            Some(i) => &mut filas[i],
+            None => {
+                y_ref.push(seg.y_centro);
+                filas.push(Vec::new());
+                filas.last_mut().expect("fila recién creada")
+            }
+        };
+        fila.push((seg.x0, seg.x1, seg.texto.trim().to_string()));
+    }
+
+    let filas_celdas: Vec<Vec<(f32, String)>> = filas
+        .into_iter()
+        .map(|mut fila| {
+            fila.sort_by(|a, b| a.0.total_cmp(&b.0));
+            let mut celdas: Vec<(f32, f32, String)> = Vec::new();
+            for (x0, x1, txt) in fila {
+                if let Some(prev) = celdas.last_mut()
+                    && x0 - prev.1 <= GAP_COLUMNA
+                {
+                    if !prev.2.ends_with('-') {
+                        prev.2.push(' ');
+                    }
+                    prev.2.push_str(&txt);
+                    prev.1 = prev.1.max(x1);
+                    continue;
+                }
+                celdas.push((x0, x1, txt));
+            }
+            celdas
+                .into_iter()
+                .map(|(x0, _, txt)| (x0, txt.replace('|', "/")))
+                .collect()
+        })
+        .collect();
+
+    // 2. Detectar rachas contiguas de filas multicolumna
+    let mut salida: Vec<String> = Vec::with_capacity(filas_celdas.len());
+    let mut detecto_tabla = false;
+    let mut i = 0;
+    while i < filas_celdas.len() {
+        if filas_celdas[i].len() >= MIN_COLUMNAS {
+            let mut j = i;
+            while j < filas_celdas.len() && filas_celdas[j].len() >= MIN_COLUMNAS {
+                j += 1;
+            }
+            if j - i >= MIN_FILAS_TABLA {
+                let bloque = &filas_celdas[i..j];
+                // Calcular anclas de columna por agrupamiento de x0
+                let mut todas_x: Vec<f32> = bloque
+                    .iter()
+                    .flat_map(|f| f.iter().map(|(x, _)| *x))
+                    .collect();
+                todas_x.sort_by(f32::total_cmp);
+                let mut anclas: Vec<f32> = Vec::new();
+                for x in todas_x {
+                    if anclas
+                        .last()
+                        .is_none_or(|&prev| (x - prev).abs() > TOL_X_COLUMNA)
+                    {
+                        anclas.push(x);
+                    }
+                }
+                if anclas.len() >= MIN_COLUMNAS {
+                    detecto_tabla = true;
+                    for (fila_idx, fila) in bloque.iter().enumerate() {
+                        let mut cols = vec![String::new(); anclas.len()];
+                        for (x, txt) in fila {
+                            let col_idx = anclas
+                                .iter()
+                                .enumerate()
+                                .min_by(|(_, a), (_, b)| (*a - x).abs().total_cmp(&(*b - x).abs()))
+                                .map_or(0, |(idx, _)| idx);
+                            if !cols[col_idx].is_empty() {
+                                cols[col_idx].push(' ');
+                            }
+                            cols[col_idx].push_str(txt);
+                        }
+                        salida.push(format!("| {} |", cols.join(" | ")));
+                        if fila_idx == 0 {
+                            let sep = vec!["---"; anclas.len()].join(" | ");
+                            salida.push(format!("| {sep} |"));
+                        }
+                    }
+                    i = j;
+                    continue;
+                }
+            }
+        }
+        let linea = filas_celdas[i]
+            .iter()
+            .map(|(_, t)| t.as_str())
+            .collect::<Vec<_>>()
+            .join(" ");
+        salida.push(linea);
+        i += 1;
+    }
+
+    detecto_tabla.then(|| salida.join("\n"))
+}
+
 fn extraer_con_pdfium(bytes: &[u8]) -> RespuestaExtraccion {
     use pdfium_render::prelude::Pdfium;
 
@@ -148,7 +288,24 @@ fn extraer_con_pdfium(bytes: &[u8]) -> RespuestaExtraccion {
                 pagina: u32::try_from(indice + 1).unwrap_or(u32::MAX),
                 texto: paginas
                     .get(indice)
-                    .and_then(|pagina| pagina.text().map(|texto| texto.all()))
+                    .and_then(|pagina| {
+                        pagina.text().map(|texto| {
+                            let segmentos: Vec<SegmentoVisual> = texto
+                                .segments()
+                                .iter()
+                                .map(|seg| {
+                                    let b = seg.bounds();
+                                    SegmentoVisual {
+                                        texto: seg.text(),
+                                        x0: b.left().value,
+                                        x1: b.right().value,
+                                        y_centro: (b.top().value + b.bottom().value) * 0.5,
+                                    }
+                                })
+                                .collect();
+                            reconstruir_pagina_con_tablas(&segmentos).unwrap_or_else(|| texto.all())
+                        })
+                    })
                     .ok()
                     .map(|texto| traducir_artefactos_pdfium(&texto)),
             })
@@ -181,6 +338,110 @@ mod tests {
             traducir_artefactos_pdfium("uno\r\ndos\rtres\n"),
             "uno\ndos\ntres\n"
         );
+    }
+
+    #[test]
+    fn test_reconstruye_tabla_vectorial_a_markdown_preservando_columnas() {
+        let segs = vec![
+            // Encabezado (y=700)
+            SegmentoVisual {
+                texto: "Task".into(),
+                x0: 40.0,
+                x1: 70.0,
+                y_centro: 700.0,
+            },
+            SegmentoVisual {
+                texto: "MSA".into(),
+                x0: 200.0,
+                x1: 225.0,
+                y_centro: 700.0,
+            },
+            SegmentoVisual {
+                texto: "TD".into(),
+                x0: 260.0,
+                x1: 275.0,
+                y_centro: 700.0,
+            },
+            SegmentoVisual {
+                texto: "EMD".into(),
+                x0: 310.0,
+                x1: 335.0,
+                y_centro: 700.0,
+            },
+            // Fila 1 (y=680)
+            SegmentoVisual {
+                texto: "201".into(),
+                x0: 40.0,
+                x1: 60.0,
+                y_centro: 680.0,
+            },
+            SegmentoVisual {
+                texto: "G".into(),
+                x0: 202.0,
+                x1: 212.0,
+                y_centro: 680.0,
+            },
+            SegmentoVisual {
+                texto: "S".into(),
+                x0: 262.0,
+                x1: 270.0,
+                y_centro: 680.0,
+            },
+            SegmentoVisual {
+                texto: "S".into(),
+                x0: 312.0,
+                x1: 320.0,
+                y_centro: 680.0,
+            },
+            // Fila 2 (y=660)
+            SegmentoVisual {
+                texto: "202".into(),
+                x0: 40.0,
+                x1: 60.0,
+                y_centro: 660.0,
+            },
+            SegmentoVisual {
+                texto: "S".into(),
+                x0: 202.0,
+                x1: 210.0,
+                y_centro: 660.0,
+            },
+            SegmentoVisual {
+                texto: "G".into(),
+                x0: 262.0,
+                x1: 272.0,
+                y_centro: 660.0,
+            },
+            SegmentoVisual {
+                texto: "S".into(),
+                x0: 312.0,
+                x1: 320.0,
+                y_centro: 660.0,
+            },
+        ];
+        let md = reconstruir_pagina_con_tablas(&segs).expect("debe detectar la tabla");
+        assert!(md.contains("| Task | MSA | TD | EMD |"));
+        assert!(md.contains("| --- | --- | --- | --- |"));
+        assert!(md.contains("| 202 | S | G | S |"));
+    }
+
+    #[test]
+    fn test_pagina_narrativa_sin_rejilla_devuelve_none() {
+        let segs = vec![
+            SegmentoVisual {
+                texto: "Párrafo narrativo normal".into(),
+                x0: 40.0,
+                x1: 240.0,
+                y_centro: 700.0,
+            },
+            SegmentoVisual {
+                texto: "Segunda línea del párrafo".into(),
+                x0: 40.0,
+                x1: 250.0,
+                y_centro: 680.0,
+            },
+        ];
+        assert!(reconstruir_pagina_con_tablas(&segs).is_none());
     }
 
     #[test]

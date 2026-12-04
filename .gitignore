@@ -11,3 +11,8 @@ benchmarks/.cache/
 benchmarks/resultados/
 __pycache__/
 /vendor/
+
+# Entornos aislados y trazas pesadas del benchmark industrial
+benchmarks/industrial_eval/isolated_env/
+benchmarks/industrial_eval/isolated_env_v2/
+benchmarks/industrial_eval/outputs/traces_*.jsonl

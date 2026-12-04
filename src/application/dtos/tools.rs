@@ -364,8 +364,8 @@ impl ToolDefinition {
                         "centro_id": propiedad_centro(),
                         "tabla_id": { "type": "string", "description": "Identificador de la tabla (p. ej. 4-A)." },
                         "busqueda_tabla": { "type": "string", "description": "Texto para localizar la tabla por título o ejes si no conoces el tabla_id." },
-                        "valor_x": { "type": ["number", "string"], "description": "Valor del eje X: número finito o categoría." },
-                        "valor_y": { "type": ["number", "string"], "description": "Valor del eje Y: número finito o categoría." },
+                        "valor_x": { "type": ["number", "string"], "description": "Valor del eje X: número finito, categoría, valor con unidad (p. ej. '40 bar') o rango explícito de la pregunta (p. ej. '595 a 620'). Nunca inventes un punto medio." },
+                        "valor_y": { "type": ["number", "string"], "description": "Valor del eje Y: número finito, categoría, valor con unidad (p. ej. '3,5 cm') o rango explícito de la pregunta (p. ej. '730 a 760 °C'). Nunca inventes un punto medio." },
                         "eje_z": { "type": "string", "description": "Filtro adicional (tercer eje), si la tabla lo usa." },
                         "fecha_referencia": propiedad_fecha()
                     }),

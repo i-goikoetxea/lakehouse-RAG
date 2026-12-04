@@ -1,6 +1,6 @@
 //! `inspect_lakehouse_catalog`: documentos con prelación y vigencia + glue catalog de tablas
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 
 use serde_json::{Value, json};
 
@@ -10,7 +10,7 @@ use crate::application::dtos::tools::{
     InspectCatalogParams, LakehouseToolName, parsear_argumentos,
 };
 use crate::application::ports::lakehouse_store::{
-    TABLA_CATALOGO_TABLAS, TABLA_DOCUMENTOS_CATALOGO, TODAS_LAS_TABLAS,
+    TABLA_CATALOGO_TABLAS, TABLA_CELDAS_DOBLE_ENTRADA, TABLA_DOCUMENTOS_CATALOGO, TODAS_LAS_TABLAS,
 };
 use crate::application::ports::semantic_index::{FragmentoIndexado, OrigenFragmento};
 use crate::domain::errors::DomainError;
@@ -78,7 +78,7 @@ impl LakehouseToolService {
             })
             .collect();
 
-        let tablas = self
+        let tablas_raw = self
             .consultar(
                 &contexto,
                 &format!(
@@ -89,6 +89,43 @@ impl LakehouseToolService {
                 ),
             )
             .await?;
+
+        let celdas_dominios = self
+            .consultar(
+                &contexto,
+                &format!(
+                    "SELECT e.tabla_id, e.eje_x_categoria, e.eje_y_categoria FROM {} e {} WHERE {}",
+                    contexto.vista(TABLA_CELDAS_DOBLE_ENTRADA),
+                    contexto.union_catalogo("e", "d"),
+                    contexto.predicado_vigencia("e", "d")
+                ),
+            )
+            .await
+            .unwrap_or_default();
+
+        let mut dom_x: HashMap<String, BTreeSet<String>> = HashMap::new();
+        let mut dom_y: HashMap<String, BTreeSet<String>> = HashMap::new();
+        for c in &celdas_dominios {
+            let tid = texto(c, "tabla_id");
+            if let Some(cat) = texto_opcional(c, "eje_x_categoria") {
+                dom_x.entry(tid.clone()).or_default().insert(cat);
+            }
+            if let Some(cat) = texto_opcional(c, "eje_y_categoria") {
+                dom_y.entry(tid).or_default().insert(cat);
+            }
+        }
+
+        let tablas: Vec<Value> = tablas_raw
+            .into_iter()
+            .map(|mut fila| {
+                let tid = texto(&fila, "tabla_id");
+                let vx: Option<Vec<String>> = dom_x.get(&tid).map(|s| s.iter().cloned().collect());
+                let vy: Option<Vec<String>> = dom_y.get(&tid).map(|s| s.iter().cloned().collect());
+                fila.insert("dominio_eje_x".to_string(), json!(vx));
+                fila.insert("dominio_eje_y".to_string(), json!(vy));
+                Value::Object(fila)
+            })
+            .collect();
 
         Ok(json!({
             "centro_id": contexto.centro.as_str(),

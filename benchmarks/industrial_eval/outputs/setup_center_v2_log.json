@@ -1,0 +1,735 @@
+{
+  "centro_id": "bench_industrial_v1",
+  "config_dir": "benchmarks\\industrial_eval\\isolated_env_v2\\config",
+  "binario": "dist\\bench_v2\\lakehouse_rag_cli.exe",
+  "total_duracion_s": 562.26,
+  "documentos": [
+    {
+      "archivo": "mil-std-882e-c1.pdf",
+      "sha256": "ba0fa5334a2cd5e3f796367ee50509ecd0bb8f0ecb64e206b5dac8393d652341",
+      "duracion_s": 226.79,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "1 responsable(s) dados por declarados no aparecen en el texto de su sección: quedan como INFERIDO o NO_CONSTA.",
+          "2 de 241 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\ba0fa5334a2cd5e3f796367ee50509ecd0bb8f0ecb64e206b5dac8393d652341_mil-std-882e-c1.pdf",
+        "doc_id": "MIL-STD-882E",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-343a004a5d52445a9660ea493a530d73",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 187,
+              "filas_vigentes": 187,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 3,
+              "filas_vigentes": 3,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 2,
+              "filas_vigentes": 2,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 44,
+              "filas_vigentes": 44,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 51,
+              "filas_vigentes": 51,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 49,
+              "filas_vigentes": 49,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "ba0fa5334a2cd5e3f796367ee50509ecd0bb8f0ecb64e206b5dac8393d652341",
+        "totales": {
+          "aristas": 51,
+          "celdas": 44,
+          "chunks": 187,
+          "hitos": 3,
+          "hitos_derivados_capa0": 0,
+          "nodos": 49,
+          "tablas": 2
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false,
+        "latencia_ms": 226789.90100004012
+      }
+    },
+    {
+      "archivo": "IND-CAL-01_rev01.md",
+      "sha256": "13b38120168c91eb7fa70d78eda6fea760965021ec4344a4febae3424aff7d49",
+      "duracion_s": 40.71,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\13b38120168c91eb7fa70d78eda6fea760965021ec4344a4febae3424aff7d49_IND-CAL-01_rev01.md",
+        "doc_id": "IND-CAL-01",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-e3ff977ea4da456d89f6200984271265",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 2,
+              "filas_vigentes": 2,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 193,
+              "filas_vigentes": 193,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 4,
+              "filas_vigentes": 4,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 4,
+              "filas_vigentes": 4,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 65,
+              "filas_vigentes": 65,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 53,
+              "filas_vigentes": 53,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 55,
+              "filas_vigentes": 55,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "13b38120168c91eb7fa70d78eda6fea760965021ec4344a4febae3424aff7d49",
+        "totales": {
+          "aristas": 2,
+          "celdas": 21,
+          "chunks": 6,
+          "hitos": 1,
+          "hitos_derivados_capa0": 0,
+          "nodos": 6,
+          "tablas": 2
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false,
+        "latencia_ms": 40709.2699999921
+      }
+    },
+    {
+      "archivo": "IND-CAL-01_rev02.md",
+      "sha256": "5c3ae505c19e240538bd4ac02b1ffde2720f11ec17c63269ffa62aacef0d3559",
+      "duracion_s": 43.48,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "1 hito(s) sin rol ni registro no entran en la matriz: su texto sigue en la Capa 0."
+        ],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\5c3ae505c19e240538bd4ac02b1ffde2720f11ec17c63269ffa62aacef0d3559_IND-CAL-01_rev02.md",
+        "doc_id": "IND-CAL-01",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-6ac1c74bef2f412089f9aaf415578859",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 3,
+              "filas_vigentes": 2,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 199,
+              "filas_vigentes": 193,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 6,
+              "filas_vigentes": 5,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 6,
+              "filas_vigentes": 4,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 86,
+              "filas_vigentes": 65,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 56,
+              "filas_vigentes": 54,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 61,
+              "filas_vigentes": 55,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "5c3ae505c19e240538bd4ac02b1ffde2720f11ec17c63269ffa62aacef0d3559",
+        "totales": {
+          "aristas": 3,
+          "celdas": 21,
+          "chunks": 6,
+          "hitos": 2,
+          "hitos_derivados_capa0": 1,
+          "nodos": 6,
+          "tablas": 2
+        },
+        "version": 2,
+        "versiones_derogadas": [
+          1
+        ],
+        "ya_ingerido": false,
+        "latencia_ms": 43476.59129998647
+      }
+    },
+    {
+      "archivo": "IND-SOL-02_rev01.md",
+      "sha256": "71cc6a8fc1eda109c49d3d6d7c04e6ef7473f6942b5e666bb1bfdce7ca4480a1",
+      "duracion_s": 29.45,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\71cc6a8fc1eda109c49d3d6d7c04e6ef7473f6942b5e666bb1bfdce7ca4480a1_IND-SOL-02_rev01.md",
+        "doc_id": "IND-SOL-02",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-86463c43cf424327ae7d0045daaac215",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 4,
+              "filas_vigentes": 3,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 204,
+              "filas_vigentes": 198,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 6,
+              "filas_vigentes": 5,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 6,
+              "filas_vigentes": 4,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 86,
+              "filas_vigentes": 65,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 57,
+              "filas_vigentes": 55,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 66,
+              "filas_vigentes": 60,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "71cc6a8fc1eda109c49d3d6d7c04e6ef7473f6942b5e666bb1bfdce7ca4480a1",
+        "totales": {
+          "aristas": 1,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 5,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false,
+        "latencia_ms": 29448.946100019384
+      }
+    },
+    {
+      "archivo": "IND-SOL-02_rev02.md",
+      "sha256": "41fbaf782632defcb5eedfc26712b33433b25281402f721c1bbdffa967aaf868",
+      "duracion_s": 41.77,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "3 hito(s) sin rol ni registro no entran en la matriz: su texto sigue en la Capa 0."
+        ],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\41fbaf782632defcb5eedfc26712b33433b25281402f721c1bbdffa967aaf868_IND-SOL-02_rev02.md",
+        "doc_id": "IND-SOL-02",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-395cbd2e10ba48109bc3c60926cd4d03",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 5,
+              "filas_vigentes": 3,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 209,
+              "filas_vigentes": 198,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 6,
+              "filas_vigentes": 5,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 8,
+              "filas_vigentes": 6,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 107,
+              "filas_vigentes": 86,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 60,
+              "filas_vigentes": 57,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 71,
+              "filas_vigentes": 60,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "41fbaf782632defcb5eedfc26712b33433b25281402f721c1bbdffa967aaf868",
+        "totales": {
+          "aristas": 3,
+          "celdas": 21,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 3,
+          "nodos": 5,
+          "tablas": 2
+        },
+        "version": 2,
+        "versiones_derogadas": [
+          1
+        ],
+        "ya_ingerido": false,
+        "latencia_ms": 41767.186900018714
+      }
+    },
+    {
+      "archivo": "IND-HID-03_rev01.md",
+      "sha256": "3b287fd7c934d6a288cc7642754d463ef291b8c6aa66e21b839e894363da5c24",
+      "duracion_s": 40.14,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "2 hito(s) sin rol ni registro no entran en la matriz: su texto sigue en la Capa 0."
+        ],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\3b287fd7c934d6a288cc7642754d463ef291b8c6aa66e21b839e894363da5c24_IND-HID-03_rev01.md",
+        "doc_id": "IND-HID-03",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-a75c1f324d6c4497868dd852f3f209f0",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 6,
+              "filas_vigentes": 4,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 214,
+              "filas_vigentes": 203,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 7,
+              "filas_vigentes": 6,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 10,
+              "filas_vigentes": 8,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 128,
+              "filas_vigentes": 107,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 60,
+              "filas_vigentes": 57,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 76,
+              "filas_vigentes": 65,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "3b287fd7c934d6a288cc7642754d463ef291b8c6aa66e21b839e894363da5c24",
+        "totales": {
+          "aristas": 0,
+          "celdas": 21,
+          "chunks": 5,
+          "hitos": 1,
+          "hitos_derivados_capa0": 2,
+          "nodos": 5,
+          "tablas": 2
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false,
+        "latencia_ms": 40140.436699963175
+      }
+    },
+    {
+      "archivo": "IND-HID-03_rev02.md",
+      "sha256": "19ef929799d558c93d831a6105513ecd8966d281bc6ecb8fc1081a17ae8f3d67",
+      "duracion_s": 49.0,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "3 hito(s) sin rol ni registro no entran en la matriz: su texto sigue en la Capa 0."
+        ],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\19ef929799d558c93d831a6105513ecd8966d281bc6ecb8fc1081a17ae8f3d67_IND-HID-03_rev02.md",
+        "doc_id": "IND-HID-03",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-8b88b3d4e57c406f82234e852a7d9d44",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 7,
+              "filas_vigentes": 4,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 219,
+              "filas_vigentes": 203,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 8,
+              "filas_vigentes": 6,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 12,
+              "filas_vigentes": 8,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 149,
+              "filas_vigentes": 107,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 62,
+              "filas_vigentes": 59,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 81,
+              "filas_vigentes": 65,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "19ef929799d558c93d831a6105513ecd8966d281bc6ecb8fc1081a17ae8f3d67",
+        "totales": {
+          "aristas": 2,
+          "celdas": 21,
+          "chunks": 5,
+          "hitos": 1,
+          "hitos_derivados_capa0": 3,
+          "nodos": 5,
+          "tablas": 2
+        },
+        "version": 2,
+        "versiones_derogadas": [
+          1
+        ],
+        "ya_ingerido": false,
+        "latencia_ms": 49002.11569998646
+      }
+    },
+    {
+      "archivo": "IND-SEG-04_rev01.md",
+      "sha256": "8f55bd617887da3000efae702bd7734a282ed18edda79d5a99ee02a643a169b0",
+      "duracion_s": 44.19,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "4 hito(s) sin rol ni registro no entran en la matriz: su texto sigue en la Capa 0."
+        ],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\8f55bd617887da3000efae702bd7734a282ed18edda79d5a99ee02a643a169b0_IND-SEG-04_rev01.md",
+        "doc_id": "IND-SEG-04",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-3209d413bca0444d9d25d3aa8d7d42bd",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 8,
+              "filas_vigentes": 5,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 224,
+              "filas_vigentes": 208,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 8,
+              "filas_vigentes": 6,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 14,
+              "filas_vigentes": 10,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 166,
+              "filas_vigentes": 124,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 63,
+              "filas_vigentes": 60,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 86,
+              "filas_vigentes": 70,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "8f55bd617887da3000efae702bd7734a282ed18edda79d5a99ee02a643a169b0",
+        "totales": {
+          "aristas": 1,
+          "celdas": 17,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 4,
+          "nodos": 5,
+          "tablas": 2
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false,
+        "latencia_ms": 44193.37069999892
+      }
+    },
+    {
+      "archivo": "IND-SEG-04_rev02.md",
+      "sha256": "ea417cfa2241bed473719670be87688f03b6adc5bc2286ec8d6c2174295b1c6f",
+      "duracion_s": 42.72,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "1 hito(s) sin rol ni registro no entran en la matriz: su texto sigue en la Capa 0."
+        ],
+        "centro_id": "bench_industrial_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\industrial_eval\\isolated_env_v2\\config\\centros\\bench_industrial_v1\\raw_docs\\ea417cfa2241bed473719670be87688f03b6adc5bc2286ec8d6c2174295b1c6f_IND-SEG-04_rev02.md",
+        "doc_id": "IND-SEG-04",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-54c51e88b1a8428ea17f54bab45da72a",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "bench_industrial_v1",
+          "vistas": [
+            {
+              "filas": 9,
+              "filas_vigentes": 5,
+              "tabla": "01_documentos_catalogo",
+              "vista": "bench_industrial_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 229,
+              "filas_vigentes": 208,
+              "tabla": "02_chunks_normativa",
+              "vista": "bench_industrial_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 11,
+              "filas_vigentes": 9,
+              "tabla": "03_matriz_operativa",
+              "vista": "bench_industrial_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 16,
+              "filas_vigentes": 10,
+              "tabla": "04_catalogo_tablas",
+              "vista": "bench_industrial_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 183,
+              "filas_vigentes": 124,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "bench_industrial_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 65,
+              "filas_vigentes": 61,
+              "tabla": "06_grafo_referencias",
+              "vista": "bench_industrial_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 91,
+              "filas_vigentes": 70,
+              "tabla": "07_indice_jerarquico",
+              "vista": "bench_industrial_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "ea417cfa2241bed473719670be87688f03b6adc5bc2286ec8d6c2174295b1c6f",
+        "totales": {
+          "aristas": 2,
+          "celdas": 17,
+          "chunks": 5,
+          "hitos": 3,
+          "hitos_derivados_capa0": 1,
+          "nodos": 5,
+          "tablas": 2
+        },
+        "version": 2,
+        "versiones_derogadas": [
+          1
+        ],
+        "ya_ingerido": false,
+        "latencia_ms": 42718.60830002697
+      }
+    }
+  ],
+  "integridad": {
+    "centro_id": "bench_industrial_v1",
+    "huerfanos": [],
+    "ingestas_staged": [],
+    "integro": true,
+    "nodos_huerfanos": [],
+    "ok": true,
+    "tablas_ausentes": [],
+    "valores_invalidos": [],
+    "versiones_vigentes_multiples": []
+  }
+}

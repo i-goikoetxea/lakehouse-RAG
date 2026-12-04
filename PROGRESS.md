@@ -1850,3 +1850,32 @@
 - 19 tests nuevos: 13 unitarios (con una propiedad sobre 3.000 listas de semilla fija), 3 de integración del chat y 3 del adaptador de la API y de la entrada del CLI. Con el adaptador real, la firma de razonamiento del ciclo retirado no viaja y la del turno no compactado sí.
 - Tamaños sobre 278 respuestas guardadas, solo agregados: turno completo, mediana de 54.697 caracteres y máximo de 158.028; turno compactado, mediana de 1.842 y máximo de 3.138. Reducción mediana del 96,4 %.
 - Paquetes de prueba: `dist\f2-compactacion\` (de `f71abc2`) y `dist\main\`, cada uno con `lakehouse_rag.exe`, `lakehouse_rag_cli.exe` y `pdfium.dll`. El extractor de PDF `lakehouse_rag_cli.exe` debe ir junto al exe: sin él la ingesta de PDF falla.
+
+
+### Sesión Benchmark Industrial 100 casos y Remediación Estructural de 5 Paquetes (2026-12-04)
+
+**Estado: `[COMPLETADO]` en `main`.** Evaluación estandarizada de caja negra (CLI `--ask` + MCP `--mcp-server`) con modelo ligero (`haiku` vía API) y juez semántico independiente (`claude-sonnet-5-5`), seguida de 5 mejoras estructurales generales (100 % agnósticas de dominio e idioma, sin GPU).
+
+**Cambios implementados:**
+- [x] Suite reproducible en `benchmarks/industrial_eval/`: corpus limpio de dos capas (`MIL-STD-882E w/Change 1` + 4 familias industriales Rev. 01/Rev. 02), `golden_dataset.jsonl` (100 casos: 30 % tablas vigentes, 25 % prelación/derogación, 25 % abstención, 20 % multi-hop), runner caja negra, evaluador híbrido, sanitizador automático de lista negra y generador de 3 entregables (`EXECUTIVE_BENCHMARK_REPORT.md`, `ERROR_TAXONOMY_REPORT.md`, `PAPER_SUMMARY.md`).
+- [x] **Paquete 1:** Soporte de rangos explícitos en `lookup_double_entry_table` (`lookup.rs`, `tools.rs`) y reintento guiado en `post_inference_guard.rs` para retirar cifras auxiliares sin bloquear resultados validados.
+- [x] **Paquete 2:** Dominio efectivo de ejes categóricos (`dominio_eje_x` / `dominio_eje_y`) en `inspect_lakehouse_catalog` (`catalogo.rs`) y clasificado en `evidencia_herramientas.rs`.
+- [x] **Paquete 3:** Servicio puro de conversión dimensional en `src/domain/services/unidades.rs` (presión, longitud, tiempo, temperatura) integrado en `lookup_double_entry_table`.
+- [x] **Paquete 4:** Herencia determinista de notas al pie de tabla completa en `mapeo_destilacion.rs` cuando ninguna celda tiene llamada explícita.
+- [x] **Paquete 5:** Reconstrucción geométrica de tablas vectoriales a Markdown en `pdfium_extractor.rs` usando coordenadas `(x, y)` de `pdfium_render` (100 % CPU, sin GPU).
+
+**Medido (100 casos, `haiku` vía API, antes Rev. 1.0 → después Rev. 2.0):**
+- `Recall@5`: 100,0 % → **100,0 %** (APROBADO)
+- `nDCG@5`: 96,4 % → **94,4 %** (APROBADO)
+- `Version Precision`: 100,0 % → **100,0 %** (APROBADO)
+- `Table Integrity Rate`: 100,0 % → **100,0 %** (APROBADO)
+- `Negative Rejection Rate`: 96,0 % → **100,0 %** (25/25, APROBADO)
+- `False Abstention Rate`: 4,0 % → **0,0 %** (0/75, APROBADO)
+- `Multi-hop Accuracy`: 100,0 % → **95,0 %** (19/20, APROBADO)
+- `Faithfulness`: 82,6 % → **95,1 %** (EN RIESGO, a 0,9 pts del umbral 96 %; sin errores de dato, solo meta-narrativa de `haiku`)
+- Grupo 2 extendido: `Equivalencia de Unidades` 83,3 % → **100,0 %** (6/6); `Preservación de Notas al Pie` 75,0 % → **100,0 %** (8/8); `Exactitud de Cita de Página` **72,2 %** (13/18: 13/13 en búsqueda textual, 5 pendientes en tablas destiladas de PDF sin `pagina_inicio`).
+- Fallos totales: **7 → 2** (0 % chunking/parsing, 0 % retrieval/ranking, 0 % derogación).
+
+**Notas para la siguiente sesión:**
+- Propagar `pagina_inicio`/`pagina_fin` en `04_catalogo_tablas`/`05_celdas_doble_entrada` para tablas destiladas de PDF (lleva `Exactitud de Cita de Página` de 72,2 % a ~100 % para abrir la página exacta desde el chat).
+- Ajustar el prompt del agente para evitar meta-narrativa sobre herramientas/especulaciones en abstenciones (lleva `Faithfulness` con `haiku` por encima de 96 %).

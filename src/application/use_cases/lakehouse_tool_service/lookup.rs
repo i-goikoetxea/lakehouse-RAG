@@ -18,18 +18,23 @@ use crate::domain::models::double_entry_table::{LimiteRango, RangoNumerico};
 use crate::domain::services::normalizacion::{
     codigo_canonico, codigo_de_palabras, codigos_de_etiqueta, plegar_mayusculas,
 };
+use crate::domain::services::unidades::{
+    convertir_valor, extraer_numero_y_unidad, extraer_rango_y_unidad,
+};
 
-/// Valor de entrada ya validado: número finito y/o su forma textual normalizada
+/// Valor de entrada ya validado: número finito, rango explícito, unidad opcional y forma textual
 #[derive(Debug, Clone, PartialEq)]
 struct ValorEntrada {
     numero: Option<f64>,
+    rango: Option<(f64, f64)>,
+    unidad: Option<String>,
     categoria: String,
 }
 
 impl ValorEntrada {
     fn desde(eje: &str, valor: &ValorEje) -> Result<Self, DomainError> {
-        let (numero, original) = match valor {
-            ValorEje::Numero(n) => (Some(*n), n.to_string()),
+        let (numero, rango, unidad, original) = match valor {
+            ValorEje::Numero(n) => (Some(*n), None, None, n.to_string()),
             ValorEje::Texto(t) => {
                 let limpio = t.trim();
                 if limpio.is_empty() {
@@ -37,25 +42,63 @@ impl ValorEntrada {
                         "valor_{eje} está vacío"
                     )));
                 }
-                (
-                    limpio.replace(',', ".").parse::<f64>().ok(),
-                    limpio.to_string(),
-                )
+                if let Some((lo, hi, u)) = extraer_rango_y_unidad(limpio) {
+                    (None, Some((lo, hi)), u, limpio.to_string())
+                } else if let Some((n, u)) = extraer_numero_y_unidad(limpio) {
+                    (Some(n), None, u, limpio.to_string())
+                } else {
+                    (
+                        limpio.replace(',', ".").parse::<f64>().ok(),
+                        None,
+                        None,
+                        limpio.to_string(),
+                    )
+                }
             }
         };
-        if numero.is_some_and(|n| !n.is_finite()) {
+        if numero.is_some_and(|n| !n.is_finite())
+            || rango.is_some_and(|(a, b)| !a.is_finite() || !b.is_finite())
+        {
             return Err(DomainError::ValidationError(format!(
                 "valor_{eje} debe ser un número finito (se recibió '{original}')"
             )));
         }
         Ok(Self {
             numero,
+            rango,
+            unidad,
             categoria: plegar_mayusculas(&original).trim().to_string(),
         })
     }
 
+    /// Convierte determinísticamente la entrada a `unidad_destino` si las magnitudes son compatibles
+    fn convertido_a(&self, unidad_destino: Option<&str>) -> Self {
+        let (Some(origen), Some(destino)) = (self.unidad.as_deref(), unidad_destino) else {
+            return self.clone();
+        };
+        let numero = self
+            .numero
+            .map(|n| convertir_valor(n, origen, destino).unwrap_or(n));
+        let rango = self.rango.map(|(lo, hi)| {
+            (
+                convertir_valor(lo, origen, destino).unwrap_or(lo),
+                convertir_valor(hi, origen, destino).unwrap_or(hi),
+            )
+        });
+        Self {
+            numero,
+            rango,
+            unidad: Some(destino.to_string()),
+            categoria: self.categoria.clone(),
+        }
+    }
+
     fn a_json(&self) -> Value {
-        self.numero.map_or(json!(self.categoria), |n| json!(n))
+        if let Some(n) = self.numero {
+            json!(n)
+        } else {
+            json!(self.categoria)
+        }
     }
 }
 
@@ -72,10 +115,7 @@ fn eje_contiene(celda: &Map<String, Value>, eje: &str, valor: &ValorEntrada) -> 
     if let Some(categoria) = texto_opcional(celda, &format!("eje_{eje}_categoria")) {
         return plegar_mayusculas(&categoria).trim() == valor.categoria;
     }
-    let Some(numero) = valor.numero else {
-        return false;
-    };
-    RangoNumerico::new(
+    let Ok(rango) = RangoNumerico::new(
         limite(
             decimal(celda, &format!("eje_{eje}_min")),
             booleano(celda, &format!("eje_{eje}_min_inclusivo")),
@@ -84,8 +124,13 @@ fn eje_contiene(celda: &Map<String, Value>, eje: &str, valor: &ValorEntrada) -> 
             decimal(celda, &format!("eje_{eje}_max")),
             booleano(celda, &format!("eje_{eje}_max_inclusivo")),
         ),
-    )
-    .is_ok_and(|rango| rango.contiene(numero))
+    ) else {
+        return false;
+    };
+    if let Some((lo, hi)) = valor.rango {
+        return rango.contiene(lo) && rango.contiene(hi);
+    }
+    valor.numero.is_some_and(|numero| rango.contiene(numero))
 }
 
 /// Descripción legible del rango de un eje (`x <= 20`, `20 < x <= 40`, `x > 40`)
@@ -313,19 +358,21 @@ fn anotar_orden_invertido(
     salida: &mut Value,
     celdas: &[Map<String, Value>],
     recibidas: &[&Map<String, Value>],
-    x: &ValorEntrada,
-    y: &ValorEntrada,
+    orden_recibido: (&ValorEntrada, &ValorEntrada),
+    orden_invertido: (&ValorEntrada, &ValorEntrada),
     eje_z: Option<&str>,
 ) {
-    let invertidas = celdas_candidatas(celdas, y, x, eje_z);
+    let (x_eval, y_eval) = orden_recibido;
+    let (x_invertido, y_invertido) = orden_invertido;
+    let invertidas = celdas_candidatas(celdas, x_invertido, y_invertido, eje_z);
     if invertidas.is_empty() || identidades(recibidas) == identidades(&invertidas) {
         return;
     }
     if recibidas.is_empty() {
         // Sin la celda: el valor solo existe si el modelo repite la llamada con los ejes correctos.
         salida["orden_invertido_resolveria"] = json!({
-            "valor_x": y.a_json(),
-            "valor_y": x.a_json(),
+            "valor_x": x_invertido.a_json(),
+            "valor_y": y_invertido.a_json(),
             "mensaje": "Con los ejes invertidos sí hay celda. Comprueba con los nombres y unidades de la tabla qué eje es cada valor: si estaban cambiados, repite la llamada con ese orden; si no, la tabla no cubre el caso.",
         });
         return;
@@ -334,8 +381,8 @@ fn anotar_orden_invertido(
         "mensaje": "Los dos órdenes de los ejes resuelven con celdas distintas. Decide por las unidades o los nombres de los ejes; si no lo distinguen, muestra ambos valores o pregunta. Nunca elijas uno en silencio.",
         "eje_x": salida["tabla"]["eje_x"].clone(),
         "eje_y": salida["tabla"]["eje_y"].clone(),
-        "orden_recibido": lado_del_aviso(x, y, recibidas),
-        "orden_invertido": lado_del_aviso(y, x, &invertidas),
+        "orden_recibido": lado_del_aviso(x_eval, y_eval, recibidas),
+        "orden_invertido": lado_del_aviso(x_invertido, y_invertido, &invertidas),
     });
 }
 
@@ -451,13 +498,17 @@ impl LakehouseToolService {
             })
             .collect();
 
-        let candidatas = celdas_candidatas(&celdas, &x, &y, params.eje_z.as_deref());
+        let unidad_x = texto_opcional(tabla, "eje_x_unidad");
+        let unidad_y = texto_opcional(tabla, "eje_y_unidad");
+        let x_eval = x.convertido_a(unidad_x.as_deref());
+        let y_eval = y.convertido_a(unidad_y.as_deref());
+        let candidatas = celdas_candidatas(&celdas, &x_eval, &y_eval, params.eje_z.as_deref());
         let mut salida = base;
         salida["tabla"] = json!({
             "tabla_id": texto(tabla, "tabla_id"),
             "titulo_tabla": texto(tabla, "titulo_tabla"),
-            "eje_x": { "nombre": texto(tabla, "eje_x_nombre"), "unidad": texto_opcional(tabla, "eje_x_unidad") },
-            "eje_y": { "nombre": texto(tabla, "eje_y_nombre"), "unidad": texto_opcional(tabla, "eje_y_unidad") },
+            "eje_x": { "nombre": texto(tabla, "eje_x_nombre"), "unidad": unidad_x },
+            "eje_y": { "nombre": texto(tabla, "eje_y_nombre"), "unidad": unidad_y },
             "valor_salida_nombre": texto(tabla, "valor_salida_nombre"),
         });
         match candidatas.as_slice() {
@@ -488,12 +539,14 @@ impl LakehouseToolService {
                 salida["candidatas"] = json!(marcar_prelacion(varias));
             }
         }
+        let x_inv = y.convertido_a(unidad_x.as_deref());
+        let y_inv = x.convertido_a(unidad_y.as_deref());
         anotar_orden_invertido(
             &mut salida,
             &celdas,
             &candidatas,
-            &x,
-            &y,
+            (&x_eval, &y_eval),
+            (&x_inv, &y_inv),
             params.eje_z.as_deref(),
         );
         Ok(salida)
@@ -614,12 +667,23 @@ mod tests {
         unidades: (&str, &str),
     ) -> Value {
         let (x, y) = (entrada(x), entrada(y));
-        let recibidas = celdas_candidatas(celdas, &x, &y, eje_z);
+        let x_eval = x.convertido_a(Some(unidades.0));
+        let y_eval = y.convertido_a(Some(unidades.1));
+        let x_inv = y.convertido_a(Some(unidades.0));
+        let y_inv = x.convertido_a(Some(unidades.1));
+        let recibidas = celdas_candidatas(celdas, &x_eval, &y_eval, eje_z);
         let mut salida = json!({ "tabla": {
             "eje_x": { "nombre": "espesor", "unidad": unidades.0 },
             "eje_y": { "nombre": "ancho", "unidad": unidades.1 },
         }});
-        anotar_orden_invertido(&mut salida, celdas, &recibidas, &x, &y, eje_z);
+        anotar_orden_invertido(
+            &mut salida,
+            celdas,
+            &recibidas,
+            (&x_eval, &y_eval),
+            (&x_inv, &y_inv),
+            eje_z,
+        );
         salida
     }
 

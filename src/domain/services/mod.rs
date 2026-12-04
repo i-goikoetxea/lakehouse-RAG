@@ -6,3 +6,4 @@ pub mod fragmentacion;
 pub mod marcas_pagina;
 pub mod muestra_documento;
 pub mod normalizacion;
+pub mod unidades;

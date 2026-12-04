@@ -911,18 +911,33 @@ fn llamadas_de_nota(valor: &str) -> Vec<String> {
     llamadas
 }
 
-/// Nota del parser para las llamadas de la celda, si el LLM no la entregó (H8)
+/// Nota del parser para las llamadas de la celda, si el LLM no la entregó (H8).
+/// Si ninguna celda de la tabla lleva llamada explícita (`(*)`, `(1)`…), las notas al pie
+/// de la tabla aplican a toda la tabla y se heredan en sus celdas.
 fn nota_desde_parser(valor: &str, tabla_parseada: Option<&ParsedTableRaw>) -> Option<String> {
-    let notas = tabla_parseada?.notas.as_deref()?;
-    let encontradas: Vec<&str> = llamadas_de_nota(valor)
+    let tabla = tabla_parseada?;
+    let notas = tabla.notas.as_deref()?.trim();
+    if notas.is_empty() {
+        return None;
+    }
+    let llamadas = llamadas_de_nota(valor);
+    if !llamadas.is_empty() {
+        let encontradas: Vec<&str> = llamadas
+            .iter()
+            .filter_map(|llamada| {
+                notas
+                    .lines()
+                    .find(|nota| nota.trim().starts_with(llamada.as_str()))
+            })
+            .collect();
+        return (!encontradas.is_empty()).then(|| encontradas.join("\n"));
+    }
+    let hay_llamadas_en_tabla = tabla
+        .filas
         .iter()
-        .filter_map(|llamada| {
-            notas
-                .lines()
-                .find(|nota| nota.trim().starts_with(llamada.as_str()))
-        })
-        .collect();
-    (!encontradas.is_empty()).then(|| encontradas.join("\n"))
+        .flatten()
+        .any(|celda| !llamadas_de_nota(celda).is_empty());
+    (!hay_llamadas_en_tabla).then(|| notas.to_string())
 }
 
 /// Tabla del parser que corresponde a la destilada: por etiqueta o título, o la única que haya

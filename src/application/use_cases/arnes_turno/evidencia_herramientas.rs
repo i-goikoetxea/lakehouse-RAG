@@ -114,6 +114,8 @@ const CATALOGO: Regla = Campos {
                     ("eje_y_nombre", Todo),
                     ("eje_y_tipo", Todo),
                     ("eje_y_unidad", Todo),
+                    ("dominio_eje_x", Todo),
+                    ("dominio_eje_y", Todo),
                     ("valor_salida_nombre", Todo),
                     ("instrucciones_uso_sql", Todo),
                 ],
