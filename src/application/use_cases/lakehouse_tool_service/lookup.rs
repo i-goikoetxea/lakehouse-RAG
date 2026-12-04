@@ -13,6 +13,7 @@ use crate::application::dtos::tools::{
 use crate::application::ports::lakehouse_store::{
     TABLA_CATALOGO_TABLAS, TABLA_CELDAS_DOBLE_ENTRADA,
 };
+use crate::application::ports::semantic_index::{FragmentoIndexado, OrigenFragmento};
 use crate::domain::errors::DomainError;
 use crate::domain::models::double_entry_table::{LimiteRango, RangoNumerico};
 use crate::domain::services::normalizacion::{
@@ -282,6 +283,182 @@ fn paginas_de_celda(celda: &Map<String, Value>) -> Option<Value> {
     inicio.map(|_| campos_de_paginas(inicio, fin)["paginas"].clone())
 }
 
+const MAX_REGLAS_RELACIONADAS: usize = 3;
+const MAX_CHARS_EXTRACTO_REGLA: usize = 600;
+
+fn es_numero_romano(token: &str) -> bool {
+    !token.is_empty()
+        && token.len() <= 6
+        && token
+            .chars()
+            .all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C'))
+}
+
+/// Extrae el código corto de tabla de un título (`"Tabla 2-A. ..."` → `"2-A"`, `"Table III. ..."` → `"III"`)
+fn extraer_codigo_tabla(titulo_tabla: &str) -> Option<String> {
+    let palabras: Vec<String> = plegar_mayusculas(titulo_tabla)
+        .split_whitespace()
+        .map(|w| {
+            w.trim_matches(|c: char| !c.is_alphanumeric() && c != '-')
+                .to_string()
+        })
+        .filter(|w| !w.is_empty())
+        .collect();
+    if palabras.is_empty() {
+        return None;
+    }
+    if matches!(palabras[0].as_str(), "TABLA" | "TABLE" | "CUADRO")
+        && let Some(cod) = palabras.get(1)
+        && !cod.is_empty()
+    {
+        return Some(cod.clone());
+    }
+    let primera = &palabras[0];
+    if primera.len() <= 10
+        && (primera.chars().any(|c| c.is_ascii_digit()) || es_numero_romano(primera))
+    {
+        return Some(primera.clone());
+    }
+    None
+}
+
+/// Frases canónicas (en mayúsculas plegadas) para localizar menciones exactas a una tabla
+fn frases_de_tabla(titulo_tabla: &str) -> Vec<String> {
+    let mut frases = Vec::new();
+    if let Some(cod) = extraer_codigo_tabla(titulo_tabla) {
+        frases.push(format!("TABLE {cod}"));
+        frases.push(format!("TABLA {cod}"));
+    }
+    frases
+}
+
+/// Comprueba que `frase` aparezca en `pajar` con fronteras de token (evita `TABLE I` en `TABLE III`)
+fn contiene_frase_exacta(pajar_mayus: &str, frase_mayus: &str) -> bool {
+    if frase_mayus.is_empty() {
+        return false;
+    }
+    pajar_mayus.match_indices(frase_mayus).any(|(inicio, _)| {
+        let fin = inicio + frase_mayus.len();
+        let antes_ok = pajar_mayus[..inicio]
+            .chars()
+            .next_back()
+            .is_none_or(|c| !c.is_alphanumeric() && c != '-');
+        let despues_ok = pajar_mayus[fin..]
+            .chars()
+            .next()
+            .is_none_or(|c| !c.is_alphanumeric() && c != '-');
+        antes_ok && despues_ok
+    })
+}
+
+fn es_chunk_de_misma_revision(f: &FragmentoIndexado, doc_id: &str, version_num: i64) -> bool {
+    f.origen == OrigenFragmento::Chunk
+        && f.doc_id == doc_id
+        && i64::from(f.version_num) == version_num
+}
+
+/// Resuelve las páginas físicas de una tabla desde los chunks paginados del índice si `04` no las tiene
+fn paginas_de_tabla_desde_indice(
+    fragmentos: &[FragmentoIndexado],
+    doc_id: &str,
+    version_num: i64,
+    titulo_tabla: &str,
+) -> Option<(i64, i64)> {
+    let frases = frases_de_tabla(titulo_tabla);
+    let titulo_plegado = plegar_mayusculas(titulo_tabla).trim().to_string();
+    let chunks: Vec<&FragmentoIndexado> = fragmentos
+        .iter()
+        .filter(|f| es_chunk_de_misma_revision(f, doc_id, version_num) && f.pagina_inicio.is_some())
+        .collect();
+    if chunks.is_empty() {
+        return None;
+    }
+
+    let coincide_en = |texto: &str| {
+        let p = plegar_mayusculas(texto);
+        frases.iter().any(|fr| contiene_frase_exacta(&p, fr))
+            || (titulo_plegado.len() >= 12 && p.contains(&titulo_plegado))
+    };
+
+    let por_breadcrumb: Vec<&FragmentoIndexado> = chunks
+        .iter()
+        .copied()
+        .filter(|f| coincide_en(&f.breadcrumb_jerarquia))
+        .collect();
+    let elegidos = if !por_breadcrumb.is_empty() {
+        por_breadcrumb
+    } else {
+        chunks
+            .into_iter()
+            .filter(|f| coincide_en(&f.texto))
+            .collect()
+    };
+    let min_ini = elegidos.iter().filter_map(|f| f.pagina_inicio).min()?;
+    let max_fin = elegidos
+        .iter()
+        .filter_map(|f| f.pagina_fin.or(f.pagina_inicio))
+        .max()
+        .unwrap_or(min_ini);
+    Some((i64::from(min_ini), i64::from(max_fin)))
+}
+
+/// Fragmentos de otras secciones del mismo documento que citan explícitamente esta tabla (cruce multi-hop)
+fn reglas_relacionadas_de_tabla(
+    fragmentos: &[FragmentoIndexado],
+    doc_id: &str,
+    version_num: i64,
+    titulo_tabla: &str,
+) -> Vec<Value> {
+    let frases = frases_de_tabla(titulo_tabla);
+    if frases.is_empty() {
+        return Vec::new();
+    }
+    let mut candidatos: Vec<&FragmentoIndexado> = fragmentos
+        .iter()
+        .filter(|f| {
+            if !es_chunk_de_misma_revision(f, doc_id, version_num) {
+                return false;
+            }
+            let bc = plegar_mayusculas(&f.breadcrumb_jerarquia);
+            if frases.iter().any(|fr| contiene_frase_exacta(&bc, fr)) {
+                return false;
+            }
+            let txt = plegar_mayusculas(&f.texto);
+            if !frases.iter().any(|fr| contiene_frase_exacta(&txt, fr)) {
+                return false;
+            }
+            // Excluir el chunk que contiene la propia definición tabular en Markdown
+            let primera_linea = txt.lines().next().unwrap_or("");
+            let es_definicion_propia = f.texto.contains("| ---")
+                && frases
+                    .iter()
+                    .any(|fr| contiene_frase_exacta(primera_linea, fr));
+            !es_definicion_propia
+        })
+        .collect();
+    candidatos.sort_by(|a, b| {
+        (a.pagina_inicio.unwrap_or(i32::MAX), &a.id)
+            .cmp(&(b.pagina_inicio.unwrap_or(i32::MAX), &b.id))
+    });
+    candidatos
+        .into_iter()
+        .take(MAX_REGLAS_RELACIONADAS)
+        .map(|f| {
+            let paginas = campos_de_paginas(
+                f.pagina_inicio.map(i64::from),
+                f.pagina_fin.or(f.pagina_inicio).map(i64::from),
+            )["paginas"]
+                .clone();
+            let extracto: String = f.texto.chars().take(MAX_CHARS_EXTRACTO_REGLA).collect();
+            json!({
+                "breadcrumb": f.breadcrumb_jerarquia,
+                "paginas": paginas,
+                "extracto": extracto,
+            })
+        })
+        .collect()
+}
+
 fn celda_salida(celda: &Map<String, Value>) -> Value {
     let nota = texto_opcional(celda, "nota_pie_condicion");
     let valor_texto = texto(celda, "valor_resultado_texto");
@@ -460,6 +637,22 @@ impl LakehouseToolService {
         }
 
         let tabla = elegidas[0];
+        let doc_tabla = texto(tabla, "doc_id");
+        let ver_tabla = entero(tabla, "version_num").unwrap_or_default();
+        let titulo_tabla = texto(tabla, "titulo_tabla");
+        let fragmentos_centro = self.indice.fragmentos(&contexto.centro).await;
+        let (bloque_inicio, bloque_fin) = match entero(tabla, "pagina_inicio") {
+            Some(ini) => (Some(ini), entero(tabla, "pagina_fin").or(Some(ini))),
+            None => match paginas_de_tabla_desde_indice(
+                &fragmentos_centro,
+                &doc_tabla,
+                ver_tabla,
+                &titulo_tabla,
+            ) {
+                Some((ini, fin)) => (Some(ini), Some(fin)),
+                None => (None, None),
+            },
+        };
         let versiones: Vec<(String, i64)> = elegidas
             .iter()
             .map(|t| {
@@ -489,11 +682,8 @@ impl LakehouseToolService {
                 ))
             })
             .map(|mut celda| {
-                celda.insert(
-                    "bloque_inicio".to_string(),
-                    json!(entero(tabla, "pagina_inicio")),
-                );
-                celda.insert("bloque_fin".to_string(), json!(entero(tabla, "pagina_fin")));
+                celda.insert("bloque_inicio".to_string(), json!(bloque_inicio));
+                celda.insert("bloque_fin".to_string(), json!(bloque_fin));
                 celda
             })
             .collect();
@@ -529,6 +719,15 @@ impl LakehouseToolService {
                     salida[clave] = valor.clone();
                 }
                 salida["estado"] = json!("resuelto");
+                let reglas = reglas_relacionadas_de_tabla(
+                    &fragmentos_centro,
+                    &doc_tabla,
+                    ver_tabla,
+                    &titulo_tabla,
+                );
+                if !reglas.is_empty() {
+                    salida["reglas_relacionadas"] = json!(reglas);
+                }
             }
             varias => {
                 salida["estado"] = json!("ambiguo");
@@ -1135,5 +1334,115 @@ mod tests {
                 .get("orden_invertido_resolveria")
                 .is_some()
         );
+    }
+
+    fn fragmento_prueba(
+        id: &str,
+        doc_id: &str,
+        version_num: i32,
+        breadcrumb: &str,
+        texto: &str,
+        pagina: Option<i32>,
+    ) -> FragmentoIndexado {
+        FragmentoIndexado {
+            id: id.to_string(),
+            origen: OrigenFragmento::Chunk,
+            doc_id: doc_id.to_string(),
+            version_num,
+            nivel_prelacion: 1,
+            breadcrumb_jerarquia: breadcrumb.to_string(),
+            condicion_aplicacion: None,
+            texto: texto.to_string(),
+            chunk_origen_id: None,
+            nodo_id: None,
+            tipo_bloque: None,
+            estado_contenido: None,
+            pagina_inicio: pagina,
+            pagina_fin: pagina,
+            saltos_pagina: None,
+            vector: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn test_paginas_de_tabla_desde_indice_distingue_table_i_de_table_iii() {
+        let fragmentos = vec![
+            fragmento_prueba(
+                "C1",
+                "MIL-STD-882E",
+                1,
+                "PARAGRAPH PAGE > TABLE I. Severity categories",
+                "Severity categories",
+                Some(19),
+            ),
+            fragmento_prueba(
+                "C2",
+                "MIL-STD-882E",
+                1,
+                "PARAGRAPH PAGE > TABLE III. Risk assessment matrix",
+                "Risk assessment matrix",
+                Some(20),
+            ),
+        ];
+        assert_eq!(
+            paginas_de_tabla_desde_indice(
+                &fragmentos,
+                "MIL-STD-882E",
+                1,
+                "Table III. Risk assessment matrix"
+            ),
+            Some((20, 20))
+        );
+        assert_eq!(
+            paginas_de_tabla_desde_indice(
+                &fragmentos,
+                "MIL-STD-882E",
+                1,
+                "Table I. Severity categories"
+            ),
+            Some((19, 19))
+        );
+    }
+
+    #[test]
+    fn test_reglas_relacionadas_de_tabla_captura_referencia_sin_auto_citar_tabla() {
+        let fragmentos = vec![
+            fragmento_prueba(
+                "C1",
+                "IND-SOL-02",
+                2,
+                "2. Precalentamiento mínimo",
+                "Tabla 2-A. Temperatura mínima.\n| Espesor | P-1 |\n| --- | --- |\n| Hasta 20 | 50 |",
+                None,
+            ),
+            fragmento_prueba(
+                "C2",
+                "IND-SOL-02",
+                2,
+                "4. Condiciones especiales de metalurgia",
+                "Cuando el CE supere 0,42 %, la temperatura de la Tabla 2-A debe incrementarse en 30 °C.",
+                None,
+            ),
+            fragmento_prueba(
+                "C3",
+                "IND-SOL-02",
+                1,
+                "4. Condiciones (Rev. 01)",
+                "La Tabla 2-A en Rev. 01 sumaba 25 °C.",
+                None,
+            ),
+        ];
+        let reglas = reglas_relacionadas_de_tabla(
+            &fragmentos,
+            "IND-SOL-02",
+            2,
+            "Tabla 2-A. Temperatura mínima",
+        );
+        assert_eq!(reglas.len(), 1);
+        assert_eq!(
+            reglas[0]["breadcrumb"],
+            "4. Condiciones especiales de metalurgia"
+        );
+        assert!(reglas[0]["extracto"].as_str().unwrap().contains("30 °C"));
     }
 }

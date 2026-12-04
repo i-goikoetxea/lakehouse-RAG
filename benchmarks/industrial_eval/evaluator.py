@@ -280,8 +280,8 @@ def evaluar_dataset(casos: list[dict], trazas_por_id: dict[str, dict], usar_juez
         page_exact: bool | None = None
         if caso.get("expected_page") is not None:
             p = caso["expected_page"]
-            # Acepta "p. 19", "pág. 19", "pág 19", "página 19", "page 19", "⟦p. 19⟧"
-            page_exact = bool(re.search(rf"(?:p(?:[aá]g(?:ina)?\.?|\.)|page|⟦p\.)\s*{p}(?!\d)", resp, re.IGNORECASE))
+            # Acepta "p. 19", "pp. 19-20", "pág. 19", "página 19", "páginas 20-23", "page 19", "⟦p. 19⟧"
+            page_exact = bool(re.search(rf"(?:p(?:[aá]g(?:inas?)?\.?|p\.?|\.)|pages?|⟦p\.)\s*{p}(?!\d)", resp, re.IGNORECASE))
 
         footnote_preserved: bool | None = None
         if caso.get("expected_footnote_keywords"):

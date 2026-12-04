@@ -220,6 +220,13 @@ const LOOKUP: Regla = Campos {
         ("eje_z", Todo),
         ("nivel_prelacion", Todo),
         ("cita", CITA),
+        (
+            "reglas_relacionadas",
+            Campos {
+                evidencia: &[("breadcrumb", Todo), ("paginas", Todo), ("extracto", Todo)],
+                ajenos: &[],
+            },
+        ),
         ("candidatas", CELDA),
         (
             "ejes_ambiguos",

@@ -137,7 +137,7 @@ class TestIndustrialEvalSuite(unittest.TestCase):
                 "query_id": "MH-01",
                 "retrieved_top_k": [{"rank": 1, "doc_id": "MIL-STD-882E", "revision": "", "section_or_table": "Table III", "raw_text": "Serious", "vigente": True}],
                 "agent_tool_calls": [],
-                "generated_answer": "Sí, corresponde riesgo Serious en p. 20 y exige concurrencia formal.",
+                "generated_answer": "Sí, corresponde riesgo Serious en páginas 20-23 y exige concurrencia formal.",
                 "telemetry": {"retrieval_ms": 50.0, "generation_ms": 1400.0, "total_ms": 1450.0, "context_tokens_est": 600, "execution_error": None},
             },
         }

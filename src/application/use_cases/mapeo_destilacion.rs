@@ -1032,11 +1032,52 @@ fn filas_tablas_y_celdas(
                 clave, nivel, &tabla_id, celda_id, celda, parseada, pagina,
             ));
         }
-        let fila = fila_tabla(clave, &tabla_id, tabla, anclaje.bloque);
+        let bloque = anclaje
+            .bloque
+            .or_else(|| paginas_de_tabla_por_seccion(tabla, &parsed.secciones));
+        let fila = fila_tabla(clave, &tabla_id, tabla, bloque);
         textos.push(texto_vectorizable_tabla(&fila));
         filas_tabla.push(fila);
     }
     (filas_tabla, textos, filas_celda)
+}
+
+/// Respaldo determinista si `anclar_tabla` no pudo anclar por celdas: busca la sección paginada
+/// cuyo título o breadcrumb coincide con la etiqueta o el título de la tabla destilada
+fn paginas_de_tabla_por_seccion(
+    tabla: &TablaDestilada,
+    secciones: &[ParsedSection],
+) -> Option<(u32, u32)> {
+    let etiqueta = plegar_mayusculas(tabla.tabla_id.trim());
+    let titulo = plegar_mayusculas(tabla.titulo.trim());
+    let contiene_con_frontera = |pajar: &str, aguja: &str| {
+        !aguja.is_empty()
+            && pajar.match_indices(aguja).any(|(ini, _)| {
+                let fin = ini + aguja.len();
+                let antes = pajar[..ini]
+                    .chars()
+                    .next_back()
+                    .is_none_or(|c| !c.is_alphanumeric() && c != '-');
+                let despues = pajar[fin..]
+                    .chars()
+                    .next()
+                    .is_none_or(|c| !c.is_alphanumeric() && c != '-');
+                antes && despues
+            })
+    };
+    secciones
+        .iter()
+        .find(|s| {
+            let b = plegar_mayusculas(&s.breadcrumb);
+            let t = plegar_mayusculas(&s.titulo);
+            contiene_con_frontera(&b, &etiqueta)
+                || contiene_con_frontera(&t, &etiqueta)
+                || (titulo.len() >= 12 && (b.contains(&titulo) || t.contains(&titulo)))
+        })
+        .and_then(|s| {
+            s.pagina_inicio
+                .map(|ini| (ini, s.pagina_fin.unwrap_or(ini)))
+        })
 }
 
 /// Texto paginado del documento, línea a línea (`ssd_generalidad_4_piezas.md` §2.2). Vacío en

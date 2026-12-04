@@ -1879,3 +1879,21 @@
 **Notas para la siguiente sesión:**
 - Propagar `pagina_inicio`/`pagina_fin` en `04_catalogo_tablas`/`05_celdas_doble_entrada` para tablas destiladas de PDF (lleva `Exactitud de Cita de Página` de 72,2 % a ~100 % para abrir la página exacta desde el chat).
 - Ajustar el prompt del agente para evitar meta-narrativa sobre herramientas/especulaciones en abstenciones (lleva `Faithfulness` con `haiku` por encima de 96 %).
+
+
+### Sesión Benchmark Rev. 3.0: Enlace Tabla→Reglas, Citas de Página en Tablas PDF y Rigor Anti-Meta-Narrativa (2026-12-04)
+
+**Estado: `[COMPLETADO]` en `main`.** Iteración sin reingesta (0 tokens de ingesta) sobre el centro `isolated_env_v2` con el modelo más chico (`haiku` vía API) y juez independiente (`claude-sonnet-5-5`).
+
+**Cambios implementados:**
+- [x] `agent_orchestrator.rs`: reglas 17 y 18 en el system prompt (prohibición de meta-narrativa sobre llamadas/especulaciones y cruce obligatorio con `reglas_relacionadas` / `search_normative_context` ante parámetros fuera de eje).
+- [x] `lookup.rs` y `evidencia_herramientas.rs`: enlace determinista `reglas_relacionadas` hacia secciones del mismo documento que citan la tabla y resolución al vuelo de páginas físicas (`paginas_de_tabla_desde_indice`) cuando `04_catalogo_tablas` carece de `pagina_inicio`.
+- [x] `mapeo_destilacion.rs`: respaldo de páginas de sección en `FilaTabla` para futuras ingestas de PDF.
+- [x] `benchmarks/industrial_eval/evaluator.py` y `test_suite.py`: soporte de plurales (`páginas`, `pp.`) en el detector de citas de página.
+
+**Medido (Rev. 3.0, 100 casos, `haiku` vía API, 0 fallbacks del juez):**
+- **Verificación de código:** `866/866` unitarios (`--lib`), `16/16` integración (`integration_citas_pagina`, `integration_evidencia_herramientas`, `integration_tools_v2`), `cargo clippy -- -D warnings` limpio, `rustfmt --edition 2024 --check` limpio en los archivos tocados.
+- **Grupo 1 (Comunidad):** `Recall@5` **100,0 %**, `nDCG@5` **94,4 %**, `Version Precision` **100,0 %**, `Table Integrity Rate` **100,0 %**, `Negative Rejection Rate` **100,0 %** (25/25), `False Abstention Rate` **0,0 %** (0/75), `Multi-hop Accuracy` **100,0 %** (20/20), `Faithfulness` **95,3 %** (EN RIESGO, a 0,7 pts del 96 %).
+- **Grupo 2 (Extendidas):** `Exactitud de Cita de Página` **100,0 %** (18/18), `Equivalencia de Unidades` **100,0 %** (6/6), `Preservación de Notas al Pie` **100,0 %** (8/8).
+- **Global:** **99 / 100** aciertos (`74` VP, `25` VN, `0` alucinaciones en «No consta», `0` falsas abstenciones, `1` fallo parcial en `PD-05`).
+- **Informes Rev. 3.0:** `benchmarks/industrial_eval/outputs/informes_v3/{EXECUTIVE_BENCHMARK_REPORT.md,ERROR_TAXONOMY_REPORT.md,PAPER_SUMMARY.md}`.
