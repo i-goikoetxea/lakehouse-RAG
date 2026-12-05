@@ -1,0 +1,3755 @@
+{
+  "centro_id": "ext_rgb_v1",
+  "documentos": [
+    {
+      "archivo": "RGB-DISTRACT-01.md",
+      "duracion_s": 15.08,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\9d9da58e35057055b110d27210cbefc14c96983d4816e3128be52da29b60e36a_RGB-DISTRACT-01.md",
+        "doc_id": "RGB-DISTRACT-01",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-d42cbe8b59d94bb3b5c705d23602b79e",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 3,
+              "filas_vigentes": 3,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 2,
+              "filas_vigentes": 2,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "9d9da58e35057055b110d27210cbefc14c96983d4816e3128be52da29b60e36a",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 3,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-02.md",
+      "duracion_s": 9.64,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\d7bd8005b124039406ff3daf4844af2c7c6addc7bedec823b663be6c69f8dfd4_RGB-DISTRACT-02.md",
+        "doc_id": "RGB-DISTRACT-02",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-11215117bbe34ff59f49ea6cab30dc5f",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 2,
+              "filas_vigentes": 2,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 5,
+              "filas_vigentes": 5,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 4,
+              "filas_vigentes": 4,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "d7bd8005b124039406ff3daf4844af2c7c6addc7bedec823b663be6c69f8dfd4",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 2,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-03.md",
+      "duracion_s": 10.54,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\4e1df22afa2c6c6663e6d0101985a92b7771c5e002a70fd37f8cf7970367ae3f_RGB-DISTRACT-03.md",
+        "doc_id": "RGB-DISTRACT-03",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-d69c16cb60674389b9c749a4f58d8174",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 3,
+              "filas_vigentes": 3,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 7,
+              "filas_vigentes": 7,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 6,
+              "filas_vigentes": 6,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "4e1df22afa2c6c6663e6d0101985a92b7771c5e002a70fd37f8cf7970367ae3f",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 2,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-04.md",
+      "duracion_s": 14.77,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\15ec45fdcf3e5e156a1ad3a258d133c2eb5582e1327fa871579f0d2d1e1fc754_RGB-DISTRACT-04.md",
+        "doc_id": "RGB-DISTRACT-04",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-c7789aba831147b1938132e467ee9fa8",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 4,
+              "filas_vigentes": 4,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 11,
+              "filas_vigentes": 11,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 8,
+              "filas_vigentes": 8,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "15ec45fdcf3e5e156a1ad3a258d133c2eb5582e1327fa871579f0d2d1e1fc754",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 4,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-05.md",
+      "duracion_s": 11.38,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\220f237e465eece7fde9bfa0139ed5eb0b812c92f2d6d48f06e8e828db71902f_RGB-DISTRACT-05.md",
+        "doc_id": "RGB-DISTRACT-05",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-3771e7fb506d4608852cd41bd3d6e4ac",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 5,
+              "filas_vigentes": 5,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 14,
+              "filas_vigentes": 14,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 10,
+              "filas_vigentes": 10,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "220f237e465eece7fde9bfa0139ed5eb0b812c92f2d6d48f06e8e828db71902f",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 3,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-06.md",
+      "duracion_s": 13.42,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\2577562965575213535e8fd821baf6968f908a07e173148b003b528ee1c6a862_RGB-DISTRACT-06.md",
+        "doc_id": "RGB-DISTRACT-06",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-a59aea685ade40fcac73b15eaf4fd37b",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 6,
+              "filas_vigentes": 6,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 18,
+              "filas_vigentes": 18,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 12,
+              "filas_vigentes": 12,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "2577562965575213535e8fd821baf6968f908a07e173148b003b528ee1c6a862",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 4,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-07.md",
+      "duracion_s": 11.98,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\b65f509a056485d6eab2bf0cad898a1f0936b0dd37265824c5691349363ab659_RGB-DISTRACT-07.md",
+        "doc_id": "RGB-DISTRACT-07",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-6415a7755d40473e92f2e97cb3e81d2f",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 7,
+              "filas_vigentes": 7,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 22,
+              "filas_vigentes": 22,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 14,
+              "filas_vigentes": 14,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "b65f509a056485d6eab2bf0cad898a1f0936b0dd37265824c5691349363ab659",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 4,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-08.md",
+      "duracion_s": 12.99,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\ac7556ee297ae6b8e9bf38dfc078eb31b56621f951f3df8ed0f500cdeb95fcba_RGB-DISTRACT-08.md",
+        "doc_id": "RGB-DISTRACT-08",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-2edd4feca41044c6a3eee5b4a78ba9a6",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 8,
+              "filas_vigentes": 8,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 24,
+              "filas_vigentes": 24,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 16,
+              "filas_vigentes": 16,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "ac7556ee297ae6b8e9bf38dfc078eb31b56621f951f3df8ed0f500cdeb95fcba",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 2,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-09.md",
+      "duracion_s": 12.09,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\4dbb225791f0c88ec9a9c02cdf836e0da5c607f0851ffff71947b883f8b2e17e_RGB-DISTRACT-09.md",
+        "doc_id": "RGB-DISTRACT-09",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-5c6413ba0c0441e18d45cb9660e6f28b",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 9,
+              "filas_vigentes": 9,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 29,
+              "filas_vigentes": 29,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 18,
+              "filas_vigentes": 18,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "4dbb225791f0c88ec9a9c02cdf836e0da5c607f0851ffff71947b883f8b2e17e",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-10.md",
+      "duracion_s": 10.65,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\a73aea91975441773d5ba99b85d0651a1b317e2e35075340eea3894bb3a30f91_RGB-DISTRACT-10.md",
+        "doc_id": "RGB-DISTRACT-10",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-749d90205dd2416a82855325a07594a9",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 10,
+              "filas_vigentes": 10,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 31,
+              "filas_vigentes": 31,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 20,
+              "filas_vigentes": 20,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "a73aea91975441773d5ba99b85d0651a1b317e2e35075340eea3894bb3a30f91",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 2,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-11.md",
+      "duracion_s": 13.61,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\df2a6a91ee699e658c2b7c232a66f8aa97bac6cc9b33bc5db8e6301d99832b49_RGB-DISTRACT-11.md",
+        "doc_id": "RGB-DISTRACT-11",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-d588394256f34ef5a6cd2e50b6d1c8f9",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 11,
+              "filas_vigentes": 11,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 36,
+              "filas_vigentes": 36,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 22,
+              "filas_vigentes": 22,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "df2a6a91ee699e658c2b7c232a66f8aa97bac6cc9b33bc5db8e6301d99832b49",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-12.md",
+      "duracion_s": 10.92,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\983defe72fad8998e57a08fde8268af71cf3db0c4e53dc4d31e32b1f8ccbe192_RGB-DISTRACT-12.md",
+        "doc_id": "RGB-DISTRACT-12",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-b4d029c9204a4e39bceb95ae1219e566",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 12,
+              "filas_vigentes": 12,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 39,
+              "filas_vigentes": 39,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 24,
+              "filas_vigentes": 24,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "983defe72fad8998e57a08fde8268af71cf3db0c4e53dc4d31e32b1f8ccbe192",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 3,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-13.md",
+      "duracion_s": 14.5,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\6bb558f1bfd30acb04d27e313c3754b752e07a5b497595e15227d09ab000d5d5_RGB-DISTRACT-13.md",
+        "doc_id": "RGB-DISTRACT-13",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-f9eafa4fba29463ba576e6b1623b7d94",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 13,
+              "filas_vigentes": 13,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 44,
+              "filas_vigentes": 44,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 26,
+              "filas_vigentes": 26,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "6bb558f1bfd30acb04d27e313c3754b752e07a5b497595e15227d09ab000d5d5",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-14.md",
+      "duracion_s": 13.86,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\9e2d2e79300ec9e6f4d9a1e157ec873ee1d478dfeed5fe78b656b4f41698f604_RGB-DISTRACT-14.md",
+        "doc_id": "RGB-DISTRACT-14",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-a4e15e99af4745648e10f05b088cddb1",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 14,
+              "filas_vigentes": 14,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 48,
+              "filas_vigentes": 48,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 28,
+              "filas_vigentes": 28,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "9e2d2e79300ec9e6f4d9a1e157ec873ee1d478dfeed5fe78b656b4f41698f604",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 4,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-15.md",
+      "duracion_s": 14.64,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\eec62a3139fb9673b7834f45927c8e29c171eb87be37f1e31ba928fadd3feb12_RGB-DISTRACT-15.md",
+        "doc_id": "RGB-DISTRACT-15",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-91a7d8a4f2d347d2a3b4f5ea2071e492",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 15,
+              "filas_vigentes": 15,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 52,
+              "filas_vigentes": 52,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 30,
+              "filas_vigentes": 30,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "eec62a3139fb9673b7834f45927c8e29c171eb87be37f1e31ba928fadd3feb12",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 4,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-16.md",
+      "duracion_s": 12.88,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\73bf9fdbffe947f69bbb356ed427a48d252f7e2e6efcd44500bd0c03ede49435_RGB-DISTRACT-16.md",
+        "doc_id": "RGB-DISTRACT-16",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-ba585e7abcdd4af4b0548d53059cf81d",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 16,
+              "filas_vigentes": 16,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 57,
+              "filas_vigentes": 57,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 32,
+              "filas_vigentes": 32,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "73bf9fdbffe947f69bbb356ed427a48d252f7e2e6efcd44500bd0c03ede49435",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-17.md",
+      "duracion_s": 10.5,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\d956fdddec1da376444d2939eec11992ffbd066eedf81d62297ff241eef64bf5_RGB-DISTRACT-17.md",
+        "doc_id": "RGB-DISTRACT-17",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-b8f7229c0d104a8a954efa899ab6ab6c",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 17,
+              "filas_vigentes": 17,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 60,
+              "filas_vigentes": 60,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 34,
+              "filas_vigentes": 34,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "d956fdddec1da376444d2939eec11992ffbd066eedf81d62297ff241eef64bf5",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 3,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-18.md",
+      "duracion_s": 12.3,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\d111c01d8033ab46ba18083c243207c71fd90e485bf3b0bd446ebfa2215018a5_RGB-DISTRACT-18.md",
+        "doc_id": "RGB-DISTRACT-18",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-8954ec30c7ba4b44a3268308b4d1f60e",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 18,
+              "filas_vigentes": 18,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 63,
+              "filas_vigentes": 63,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 36,
+              "filas_vigentes": 36,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "d111c01d8033ab46ba18083c243207c71fd90e485bf3b0bd446ebfa2215018a5",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 3,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-19.md",
+      "duracion_s": 14.98,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\14ca2a111db2804bbc441d1efa3c436fe5985a342c09629b469411110a34b8d7_RGB-DISTRACT-19.md",
+        "doc_id": "RGB-DISTRACT-19",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-1ddbd1864b964c7ab0f968999e485ffc",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 19,
+              "filas_vigentes": 19,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 66,
+              "filas_vigentes": 66,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 38,
+              "filas_vigentes": 38,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "14ca2a111db2804bbc441d1efa3c436fe5985a342c09629b469411110a34b8d7",
+        "totales": {
+          "aristas": 1,
+          "celdas": 0,
+          "chunks": 3,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-DISTRACT-20.md",
+      "duracion_s": 11.21,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\2b34b12d1e245abb869e3450b86636c249e88d783ff225cac369a8a7889fd919_RGB-DISTRACT-20.md",
+        "doc_id": "RGB-DISTRACT-20",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-1fc4199f84684cefa72b52f069f1c3a9",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 20,
+              "filas_vigentes": 20,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 69,
+              "filas_vigentes": 69,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 40,
+              "filas_vigentes": 40,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "2b34b12d1e245abb869e3450b86636c249e88d783ff225cac369a8a7889fd919",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 3,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 2,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-01.md",
+      "duracion_s": 15.23,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\5bb832bb1cbff7999e5ac4e34b6f4b1b7e500f4789b0e09cf62c7f53867e4a0c_RGB-NOISE-01.md",
+        "doc_id": "RGB-NOISE-01",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-7d72f467c9394139931e4a012b8344d5",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 21,
+              "filas_vigentes": 21,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 76,
+              "filas_vigentes": 76,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 43,
+              "filas_vigentes": 43,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "5bb832bb1cbff7999e5ac4e34b6f4b1b7e500f4789b0e09cf62c7f53867e4a0c",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 7,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-02.md",
+      "duracion_s": 18.3,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\d8300bfdb8f3ca9f349b18edddbde093f76d40b05a36f57e8590f6a16a9cf984_RGB-NOISE-02.md",
+        "doc_id": "RGB-NOISE-02",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-30bd217c3777429fb4e2fa8aade5ea27",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 22,
+              "filas_vigentes": 22,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 89,
+              "filas_vigentes": 89,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 46,
+              "filas_vigentes": 46,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "d8300bfdb8f3ca9f349b18edddbde093f76d40b05a36f57e8590f6a16a9cf984",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 13,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-03.md",
+      "duracion_s": 15.18,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\122ebf18c59d6626ec3717f51d45dac18704f2878969d989a076fe85894ba43b_RGB-NOISE-03.md",
+        "doc_id": "RGB-NOISE-03",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-327c52c86869438d8b37cffc3c6f9664",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 23,
+              "filas_vigentes": 23,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 94,
+              "filas_vigentes": 94,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 49,
+              "filas_vigentes": 49,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "122ebf18c59d6626ec3717f51d45dac18704f2878969d989a076fe85894ba43b",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-04.md",
+      "duracion_s": 16.97,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\2ff93f6a827c937b0da747e07c9a4f6d51ed92c15ff272b204b1ada53aaf27cb_RGB-NOISE-04.md",
+        "doc_id": "RGB-NOISE-04",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-793937754b5d46568d6691cc9b15656f",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 24,
+              "filas_vigentes": 24,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 104,
+              "filas_vigentes": 104,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 52,
+              "filas_vigentes": 52,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "2ff93f6a827c937b0da747e07c9a4f6d51ed92c15ff272b204b1ada53aaf27cb",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 10,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-05.md",
+      "duracion_s": 14.8,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\7db5ca2b09bb6f2acf457567ed6fb2daffe1035fa34bcc7a1928954c7ae01cb7_RGB-NOISE-05.md",
+        "doc_id": "RGB-NOISE-05",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-d8b89755be0e4dedbf63117d2004fcec",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 25,
+              "filas_vigentes": 25,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 111,
+              "filas_vigentes": 111,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 55,
+              "filas_vigentes": 55,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "7db5ca2b09bb6f2acf457567ed6fb2daffe1035fa34bcc7a1928954c7ae01cb7",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 7,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-06.md",
+      "duracion_s": 16.95,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\67ca7eca92737cb243b1527eccfb6177d05ffb67dfe224d977369420ca654efd_RGB-NOISE-06.md",
+        "doc_id": "RGB-NOISE-06",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-15dc56cd56c04c3a88e88f357d7a7b6e",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 26,
+              "filas_vigentes": 26,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 122,
+              "filas_vigentes": 122,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 58,
+              "filas_vigentes": 58,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "67ca7eca92737cb243b1527eccfb6177d05ffb67dfe224d977369420ca654efd",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 11,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-07.md",
+      "duracion_s": 16.12,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\3f78cb10ec1a919d4b69b5eab6cca30d7595ed56778bda27d1864e0c03d27a46_RGB-NOISE-07.md",
+        "doc_id": "RGB-NOISE-07",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-62cf501978e449f0b7c46f576846c386",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 27,
+              "filas_vigentes": 27,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 130,
+              "filas_vigentes": 130,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 61,
+              "filas_vigentes": 61,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "3f78cb10ec1a919d4b69b5eab6cca30d7595ed56778bda27d1864e0c03d27a46",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 8,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-08.md",
+      "duracion_s": 16.98,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\b6bd3f34bd07c88e9772d396dac7194bbe6fa052dc1180d04b884d91a1bf6ce0_RGB-NOISE-08.md",
+        "doc_id": "RGB-NOISE-08",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-5536e562b69042af83c2a2b632e12735",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 28,
+              "filas_vigentes": 28,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 139,
+              "filas_vigentes": 139,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 64,
+              "filas_vigentes": 64,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "b6bd3f34bd07c88e9772d396dac7194bbe6fa052dc1180d04b884d91a1bf6ce0",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 9,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-09.md",
+      "duracion_s": 16.89,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\2abb8ce141ad4289df914e4b7fd852a4f077f25f8f8c30f656f07abddd691256_RGB-NOISE-09.md",
+        "doc_id": "RGB-NOISE-09",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-1d395dabe96344a48c94f4aff806aa05",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 29,
+              "filas_vigentes": 29,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 147,
+              "filas_vigentes": 147,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 67,
+              "filas_vigentes": 67,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "2abb8ce141ad4289df914e4b7fd852a4f077f25f8f8c30f656f07abddd691256",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 8,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-10.md",
+      "duracion_s": 18.05,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\ff39fcf63c8619ba748fa16447a5844a11e7571640b9781ddba052f892d1a745_RGB-NOISE-10.md",
+        "doc_id": "RGB-NOISE-10",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-9b70541a19104a8aa7c7b2f4453362a7",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 30,
+              "filas_vigentes": 30,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 156,
+              "filas_vigentes": 156,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 70,
+              "filas_vigentes": 70,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "ff39fcf63c8619ba748fa16447a5844a11e7571640b9781ddba052f892d1a745",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 9,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-11.md",
+      "duracion_s": 18.58,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\7c2248dba01664d4bb3389c63e0d38914577d924a7d42cb42f37c7b1b8c97f4a_RGB-NOISE-11.md",
+        "doc_id": "RGB-NOISE-11",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-45e4cc5ed31a4f96a37ac0e743a1a544",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 31,
+              "filas_vigentes": 31,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 168,
+              "filas_vigentes": 168,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 73,
+              "filas_vigentes": 73,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "7c2248dba01664d4bb3389c63e0d38914577d924a7d42cb42f37c7b1b8c97f4a",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 12,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-12.md",
+      "duracion_s": 15.1,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\6798ff289da9e687a105e2b54b36dce69d1d0833f3131b2dca225aaa34b91ba2_RGB-NOISE-12.md",
+        "doc_id": "RGB-NOISE-12",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-5be876a300b84412b420018bb768bab8",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 32,
+              "filas_vigentes": 32,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 173,
+              "filas_vigentes": 173,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 76,
+              "filas_vigentes": 76,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "6798ff289da9e687a105e2b54b36dce69d1d0833f3131b2dca225aaa34b91ba2",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-13.md",
+      "duracion_s": 14.72,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\173c7f2d923479113a7619f5673f8b0aaae19cce13ec1779a5f6c60699ddd43d_RGB-NOISE-13.md",
+        "doc_id": "RGB-NOISE-13",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-9aec45427d904918a6135980eb824c99",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 33,
+              "filas_vigentes": 33,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 182,
+              "filas_vigentes": 182,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 79,
+              "filas_vigentes": 79,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "173c7f2d923479113a7619f5673f8b0aaae19cce13ec1779a5f6c60699ddd43d",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 9,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-14.md",
+      "duracion_s": 15.52,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\46bd30cfcc25c7cf44cb068a16cc494e2e6a87cadbf446376b0b85a57cf9f7e0_RGB-NOISE-14.md",
+        "doc_id": "RGB-NOISE-14",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-01d831e11f92466a9ed340e0b730485c",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 34,
+              "filas_vigentes": 34,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 188,
+              "filas_vigentes": 188,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 82,
+              "filas_vigentes": 82,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "46bd30cfcc25c7cf44cb068a16cc494e2e6a87cadbf446376b0b85a57cf9f7e0",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 6,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-15.md",
+      "duracion_s": 16.96,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\20d4a5fd0474227ffec54c0d787669c188106d9e67b5a975fa8a7d72eb4f852b_RGB-NOISE-15.md",
+        "doc_id": "RGB-NOISE-15",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-4e4ad17590fe4e4d896da91adb078f6e",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 35,
+              "filas_vigentes": 35,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 195,
+              "filas_vigentes": 195,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 85,
+              "filas_vigentes": 85,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "20d4a5fd0474227ffec54c0d787669c188106d9e67b5a975fa8a7d72eb4f852b",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 7,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-16.md",
+      "duracion_s": 17.52,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\6a7f454f37813e02a2ce2b3978c573f86729e1d57f84ef61cbab08a3ff023f3f_RGB-NOISE-16.md",
+        "doc_id": "RGB-NOISE-16",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-9d3f17c5aa5f4a5fb432682a61f2fd35",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 36,
+              "filas_vigentes": 36,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 203,
+              "filas_vigentes": 203,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 88,
+              "filas_vigentes": 88,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "6a7f454f37813e02a2ce2b3978c573f86729e1d57f84ef61cbab08a3ff023f3f",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 8,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-17.md",
+      "duracion_s": 25.12,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\095d57c29527ed812507497e824cb88e12b55b75f78ed7c819be2b02946200b5_RGB-NOISE-17.md",
+        "doc_id": "RGB-NOISE-17",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-99661c775fa8402eac168c5e8aafd575",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 37,
+              "filas_vigentes": 37,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 212,
+              "filas_vigentes": 212,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 91,
+              "filas_vigentes": 91,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "095d57c29527ed812507497e824cb88e12b55b75f78ed7c819be2b02946200b5",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 9,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-18.md",
+      "duracion_s": 31.85,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\2d328d3c81d1a5d641b55d623b7bd864cf11bf638513ed80b14884d1a8953fd0_RGB-NOISE-18.md",
+        "doc_id": "RGB-NOISE-18",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-013629db7a6d45e29c5ba73e5acdb75e",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 38,
+              "filas_vigentes": 38,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 232,
+              "filas_vigentes": 232,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 94,
+              "filas_vigentes": 94,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "2d328d3c81d1a5d641b55d623b7bd864cf11bf638513ed80b14884d1a8953fd0",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 20,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-19.md",
+      "duracion_s": 18.97,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\1b499f089009007339af2d1afbb5c7c1b1108797cdb90dbacac5b2a13776ef05_RGB-NOISE-19.md",
+        "doc_id": "RGB-NOISE-19",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-080ac8f76b944e4cae2009d3fb18409a",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 39,
+              "filas_vigentes": 39,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 243,
+              "filas_vigentes": 243,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 97,
+              "filas_vigentes": 97,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "1b499f089009007339af2d1afbb5c7c1b1108797cdb90dbacac5b2a13776ef05",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 11,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-20.md",
+      "duracion_s": 15.23,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\6ea652603890f35b0be54366e76e46abae980a2c873118817684c15e402787fc_RGB-NOISE-20.md",
+        "doc_id": "RGB-NOISE-20",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-8e486c4114eb421aa6e3f7a0bb6ee089",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 40,
+              "filas_vigentes": 40,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 248,
+              "filas_vigentes": 248,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 100,
+              "filas_vigentes": 100,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "6ea652603890f35b0be54366e76e46abae980a2c873118817684c15e402787fc",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-21.md",
+      "duracion_s": 17.78,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\989cb6e535d99d35ee757dd40438ef6eca4142e13e2cbba9bf9d2e9f3fb57239_RGB-NOISE-21.md",
+        "doc_id": "RGB-NOISE-21",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-8edf1d7cf761457ba1f81d0877432694",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 41,
+              "filas_vigentes": 41,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 256,
+              "filas_vigentes": 256,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 103,
+              "filas_vigentes": 103,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "989cb6e535d99d35ee757dd40438ef6eca4142e13e2cbba9bf9d2e9f3fb57239",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 8,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-22.md",
+      "duracion_s": 20.43,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\4db665d290753c357e5d549697679661583aed2d7ddb52a32e71474379e71dab_RGB-NOISE-22.md",
+        "doc_id": "RGB-NOISE-22",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-2203effc8139417ab51b19f408a13180",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 42,
+              "filas_vigentes": 42,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 264,
+              "filas_vigentes": 264,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 106,
+              "filas_vigentes": 106,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "4db665d290753c357e5d549697679661583aed2d7ddb52a32e71474379e71dab",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 8,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-23.md",
+      "duracion_s": 17.26,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\050963f678424e92f53d59a9c75747a3baca40bddfbe8bea125de0c897b6a6b6_RGB-NOISE-23.md",
+        "doc_id": "RGB-NOISE-23",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-ba20f59af019456a8929030072b708c8",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 43,
+              "filas_vigentes": 43,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 273,
+              "filas_vigentes": 273,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 109,
+              "filas_vigentes": 109,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "050963f678424e92f53d59a9c75747a3baca40bddfbe8bea125de0c897b6a6b6",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 9,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-24.md",
+      "duracion_s": 17.26,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\6c2e1497897c178086b736f7456fc6919ff38fb517980b235174c9410262ec8d_RGB-NOISE-24.md",
+        "doc_id": "RGB-NOISE-24",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-8aefc9e65e634d668d1eb267bde76417",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 44,
+              "filas_vigentes": 44,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 282,
+              "filas_vigentes": 282,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 112,
+              "filas_vigentes": 112,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "6c2e1497897c178086b736f7456fc6919ff38fb517980b235174c9410262ec8d",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 9,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-25.md",
+      "duracion_s": 15.71,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\225c99039ab114fad6bcb3bd89984bcd34a2bdb99ccaea650412196884988287_RGB-NOISE-25.md",
+        "doc_id": "RGB-NOISE-25",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-66a5b74257c44a70b98d657f66ba8d7b",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 45,
+              "filas_vigentes": 45,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 287,
+              "filas_vigentes": 287,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 115,
+              "filas_vigentes": 115,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "225c99039ab114fad6bcb3bd89984bcd34a2bdb99ccaea650412196884988287",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 5,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-26.md",
+      "duracion_s": 17.22,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\b06d5e7944e4c3944275fe42f96f392c2da863eec37f402cb06faf67d559003c_RGB-NOISE-26.md",
+        "doc_id": "RGB-NOISE-26",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-1fe315d935e145bda983cac8cc6c623e",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 46,
+              "filas_vigentes": 46,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 296,
+              "filas_vigentes": 296,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 118,
+              "filas_vigentes": 118,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "b06d5e7944e4c3944275fe42f96f392c2da863eec37f402cb06faf67d559003c",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 9,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-27.md",
+      "duracion_s": 15.2,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\33fbb554e361300f7c1638a8101aebcdb302622ca570ed8ff75e044b55aa68ac_RGB-NOISE-27.md",
+        "doc_id": "RGB-NOISE-27",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-b94d13f2f0dc498b866543022c5b3e56",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 47,
+              "filas_vigentes": 47,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 304,
+              "filas_vigentes": 304,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 121,
+              "filas_vigentes": 121,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "33fbb554e361300f7c1638a8101aebcdb302622ca570ed8ff75e044b55aa68ac",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 8,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-28.md",
+      "duracion_s": 15.6,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\3e2ddd1d6a0f3c3d8ab152e6f7ba7f789e2a28a7511c1258ac697d90f51149d0_RGB-NOISE-28.md",
+        "doc_id": "RGB-NOISE-28",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-de5b8a82478544db98ba5010dc723cea",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 48,
+              "filas_vigentes": 48,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 314,
+              "filas_vigentes": 314,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 124,
+              "filas_vigentes": 124,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "3e2ddd1d6a0f3c3d8ab152e6f7ba7f789e2a28a7511c1258ac697d90f51149d0",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 10,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-29.md",
+      "duracion_s": 18.47,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\29abd54ac6afe90161fde357cf5894946459be6d370e5df0d86fe28b97bed89c_RGB-NOISE-29.md",
+        "doc_id": "RGB-NOISE-29",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-f17dddf1fc0a47349eff2de26cbe3c6e",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 49,
+              "filas_vigentes": 49,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 322,
+              "filas_vigentes": 322,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 127,
+              "filas_vigentes": 127,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "29abd54ac6afe90161fde357cf5894946459be6d370e5df0d86fe28b97bed89c",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 8,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "RGB-NOISE-30.md",
+      "duracion_s": 22.18,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [],
+        "centro_id": "ext_rgb_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\rgb_config\\centros\\ext_rgb_v1\\raw_docs\\c6bf7e32d9301a95380982e31adab17b670f4aef6b5568a1c19619ba77e6ca29_RGB-NOISE-30.md",
+        "doc_id": "RGB-NOISE-30",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-7c2f478dc2604ad4bceceb37af945f40",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_rgb_v1",
+          "vistas": [
+            {
+              "filas": 50,
+              "filas_vigentes": 50,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_rgb_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 329,
+              "filas_vigentes": 329,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_rgb_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_rgb_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_rgb_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_rgb_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_rgb_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 130,
+              "filas_vigentes": 130,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_rgb_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "c6bf7e32d9301a95380982e31adab17b670f4aef6b5568a1c19619ba77e6ca29",
+        "totales": {
+          "aristas": 0,
+          "celdas": 0,
+          "chunks": 7,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 3,
+          "tablas": 0
+        },
+        "version": 1,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    }
+  ]
+}

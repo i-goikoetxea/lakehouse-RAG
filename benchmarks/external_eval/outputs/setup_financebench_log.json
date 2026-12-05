@@ -1,0 +1,574 @@
+{
+  "centro_id": "ext_financebench_v1",
+  "documentos": [
+    {
+      "archivo": "3M_2022_10K.pdf",
+      "duracion_s": 971.68,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "Páginas 5, 18, 20, 24-25, 31, 39, 43, 48-52, 59-60, 63-73, 75, 78-80, 83-84, 86, 93, 117-120, 123, 132, 136, 170, 172-174, 213, 252: texto degradado (letras sueltas sin formar palabras). Sus fragmentos quedan como LECTURA_DEGRADADA: la búsqueda puede no encontrar lo que contienen. Revisa el PDF o pásalo por un OCR.",
+          "349 de 1286 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "ext_financebench_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\financebench_config\\centros\\ext_financebench_v1\\raw_docs\\d5cf549543a24b04228fd2af979ff2ca94cf64fb008a789340cb9117fbcfde5d_3M_2022_10K.pdf",
+        "doc_id": "3M-FORM-10-K",
+        "estado_contenido": "LECTURA_DEGRADADA",
+        "ingest_id": "ING-4a0b93f81a5840beb1df140ac3df94af",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_financebench_v1",
+          "vistas": [
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_financebench_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 1252,
+              "filas_vigentes": 1252,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_financebench_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_financebench_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_financebench_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 25,
+              "filas_vigentes": 25,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_financebench_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 4,
+              "filas_vigentes": 4,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_financebench_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 33,
+              "filas_vigentes": 33,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_financebench_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "d5cf549543a24b04228fd2af979ff2ca94cf64fb008a789340cb9117fbcfde5d",
+        "totales": {
+          "aristas": 4,
+          "celdas": 25,
+          "chunks": 1252,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 33,
+          "tablas": 1
+        },
+        "version": 2022,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "AMCOR_2023_10K.pdf",
+      "duracion_s": 373.78,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "Páginas 3, 26-27, 29, 33-35, 55, 66, 68-69, 71-72, 74-75, 79-83, 87-90, 92-95, 97-98, 102-103, 105-107, 109, 114-115, 117, 149-150: texto degradado (letras sueltas sin formar palabras). Sus fragmentos quedan como LECTURA_DEGRADADA: la búsqueda puede no encontrar lo que contienen. Revisa el PDF o pásalo por un OCR.",
+          "182 de 715 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "ext_financebench_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\financebench_config\\centros\\ext_financebench_v1\\raw_docs\\84d7a0291a12f4e68352750dccda3754c78eefdf06e0b5462046357a1ed53332_AMCOR_2023_10K.pdf",
+        "doc_id": "AMCOR-10-K-FY2023",
+        "estado_contenido": "LECTURA_DEGRADADA",
+        "ingest_id": "ING-17ba65e22a9847a98c8884b1e9a54c75",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_financebench_v1",
+          "vistas": [
+            {
+              "filas": 2,
+              "filas_vigentes": 2,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_financebench_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 1950,
+              "filas_vigentes": 1950,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_financebench_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_financebench_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 1,
+              "filas_vigentes": 1,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_financebench_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 25,
+              "filas_vigentes": 25,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_financebench_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 11,
+              "filas_vigentes": 11,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_financebench_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 50,
+              "filas_vigentes": 50,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_financebench_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "84d7a0291a12f4e68352750dccda3754c78eefdf06e0b5462046357a1ed53332",
+        "totales": {
+          "aristas": 7,
+          "celdas": 0,
+          "chunks": 698,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 17,
+          "tablas": 0
+        },
+        "version": 2023,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "AMD_2022_10K.pdf",
+      "duracion_s": 759.92,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "Páginas 3, 42, 48-49, 53-54, 56-59, 66, 68-69, 78, 81-86, 88, 110: texto degradado (letras sueltas sin formar palabras). Sus fragmentos quedan como LECTURA_DEGRADADA: la búsqueda puede no encontrar lo que contienen. Revisa el PDF o pásalo por un OCR.",
+          "133 de 591 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "ext_financebench_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\financebench_config\\centros\\ext_financebench_v1\\raw_docs\\a3bd74088fae0ad4aa03d04998a1f4c64fd0b3c693841601b0ac49b46cf5c1f4_AMD_2022_10K.pdf",
+        "doc_id": "AMD-10-K-2022",
+        "estado_contenido": "LECTURA_DEGRADADA",
+        "ingest_id": "ING-bfd961a2cbd045dd99050fbd679f320b",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_financebench_v1",
+          "vistas": [
+            {
+              "filas": 3,
+              "filas_vigentes": 3,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_financebench_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 2513,
+              "filas_vigentes": 2513,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_financebench_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_financebench_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 2,
+              "filas_vigentes": 2,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_financebench_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 40,
+              "filas_vigentes": 40,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_financebench_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 21,
+              "filas_vigentes": 21,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_financebench_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 77,
+              "filas_vigentes": 77,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_financebench_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "a3bd74088fae0ad4aa03d04998a1f4c64fd0b3c693841601b0ac49b46cf5c1f4",
+        "totales": {
+          "aristas": 10,
+          "celdas": 15,
+          "chunks": 563,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 27,
+          "tablas": 1
+        },
+        "version": 2022,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "AMERICANEXPRESS_2022_10K.pdf",
+      "duracion_s": 0.1,
+      "error": "CLI error (1): ERROR: Error en pipeline de ingesta documental: 'PDF 'AMERICANEXPRESS_2022_10K.pdf': está protegido con contraseña o cifrado. Retira la protección con su propietario y              vuelve a ingerirlo'\n",
+      "respuesta": {
+        "ok": false
+      }
+    },
+    {
+      "archivo": "BESTBUY_2023_10K.pdf",
+      "duracion_s": 0.07,
+      "error": "CLI error (1): ERROR: Error en pipeline de ingesta documental: 'PDF 'BESTBUY_2023_10K.pdf': está protegido con contraseña o cifrado. Retira la protección con su propietario y              vuelve a ingerirlo'\n",
+      "respuesta": {
+        "ok": false
+      }
+    },
+    {
+      "archivo": "BOEING_2022_10K.pdf",
+      "duracion_s": 0.06,
+      "error": "CLI error (1): ERROR: Error en pipeline de ingesta documental: 'PDF 'BOEING_2022_10K.pdf': está protegido con contraseña o cifrado. Retira la protección con su propietario y              vuelve a ingerirlo'\n",
+      "respuesta": {
+        "ok": false
+      }
+    },
+    {
+      "archivo": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+      "duracion_s": 106.15,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "Páginas 1, 6-7, 9-18, 20-24: texto degradado (letras sueltas sin formar palabras). Sus fragmentos quedan como LECTURA_DEGRADADA: la búsqueda puede no encontrar lo que contienen. Revisa el PDF o pásalo por un OCR.",
+          "56 de 123 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "ext_financebench_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\financebench_config\\centros\\ext_financebench_v1\\raw_docs\\0601a4b9f15e4400ced1b2ccb81c309cb66844fbac6b975a76dc490501bea95a_JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+        "doc_id": "FORM-8-K",
+        "estado_contenido": "LECTURA_DEGRADADA",
+        "ingest_id": "ING-ef51324c9698458e98a9bd2eb6d4b639",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_financebench_v1",
+          "vistas": [
+            {
+              "filas": 4,
+              "filas_vigentes": 4,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_financebench_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 2631,
+              "filas_vigentes": 2631,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_financebench_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_financebench_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 3,
+              "filas_vigentes": 3,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_financebench_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 60,
+              "filas_vigentes": 60,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_financebench_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 31,
+              "filas_vigentes": 31,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_financebench_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 81,
+              "filas_vigentes": 81,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_financebench_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "0601a4b9f15e4400ced1b2ccb81c309cb66844fbac6b975a76dc490501bea95a",
+        "totales": {
+          "aristas": 10,
+          "celdas": 20,
+          "chunks": 118,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 4,
+          "tablas": 1
+        },
+        "version": 0,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "MGMRESORTS_2022Q4_EARNINGS.pdf",
+      "duracion_s": 83.52,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "11 de 47 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "ext_financebench_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\financebench_config\\centros\\ext_financebench_v1\\raw_docs\\fe9126b17c3656e50d53741b13cb5fb233d4adaf922e4d84072b1d5e564fbfbd_MGMRESORTS_2022Q4_EARNINGS.pdf",
+        "doc_id": "MGMRESORTS-2022Q4-EARNINGS",
+        "estado_contenido": "COMPLETO",
+        "ingest_id": "ING-f37fe85199f6481e85875ffa91db86ca",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_financebench_v1",
+          "vistas": [
+            {
+              "filas": 5,
+              "filas_vigentes": 5,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_financebench_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 2673,
+              "filas_vigentes": 2673,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_financebench_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_financebench_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 7,
+              "filas_vigentes": 7,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_financebench_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 128,
+              "filas_vigentes": 128,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_financebench_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 37,
+              "filas_vigentes": 37,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_financebench_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 82,
+              "filas_vigentes": 82,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_financebench_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "fe9126b17c3656e50d53741b13cb5fb233d4adaf922e4d84072b1d5e564fbfbd",
+        "totales": {
+          "aristas": 6,
+          "celdas": 68,
+          "chunks": 42,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 1,
+          "tablas": 4
+        },
+        "version": 0,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "PEPSICO_2022_10K.pdf",
+      "duracion_s": 1090.67,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "Páginas 1, 64-67, 501-502: texto degradado (letras sueltas sin formar palabras). Sus fragmentos quedan como LECTURA_DEGRADADA: la búsqueda puede no encontrar lo que contienen. Revisa el PDF o pásalo por un OCR.",
+          "99 de 1105 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "ext_financebench_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\financebench_config\\centros\\ext_financebench_v1\\raw_docs\\7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47_PEPSICO_2022_10K.pdf",
+        "doc_id": "PEPSICO-2022-10K",
+        "estado_contenido": "LECTURA_DEGRADADA",
+        "ingest_id": "ING-eeb7b07fd0354e8f996880bcbc2dd1b4",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_financebench_v1",
+          "vistas": [
+            {
+              "filas": 6,
+              "filas_vigentes": 6,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_financebench_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 3661,
+              "filas_vigentes": 3661,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_financebench_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_financebench_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 8,
+              "filas_vigentes": 8,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_financebench_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 152,
+              "filas_vigentes": 152,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_financebench_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 45,
+              "filas_vigentes": 45,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_financebench_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 198,
+              "filas_vigentes": 198,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_financebench_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "7d8a9f3374e429c58f101319e2da8a0e601a89859e1e4f6854163dd5f8ce6b47",
+        "totales": {
+          "aristas": 8,
+          "celdas": 24,
+          "chunks": 988,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 116,
+          "tablas": 1
+        },
+        "version": 2022,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    },
+    {
+      "archivo": "ULTABEAUTY_2023Q4_EARNINGS.pdf",
+      "duracion_s": 109.8,
+      "respuesta": {
+        "aviso_proyeccion": null,
+        "avisos": [
+          "Páginas 1, 6-9: texto degradado (letras sueltas sin formar palabras). Sus fragmentos quedan como LECTURA_DEGRADADA: la búsqueda puede no encontrar lo que contienen. Revisa el PDF o pásalo por un OCR.",
+          "23 de 41 textos superan el límite del modelo de embeddings: su vector solo representa el inicio, aunque el texto íntegro sigue en el corpus"
+        ],
+        "centro_id": "ext_financebench_v1",
+        "copia_original": "D:\\Proyectos\\lakehouse RAG\\benchmarks\\external_eval\\isolated_env\\financebench_config\\centros\\ext_financebench_v1\\raw_docs\\c7df6210a627042e231c9579982648a43f3ff8b630b4020540330c2a85e0d781_ULTABEAUTY_2023Q4_EARNINGS.pdf",
+        "doc_id": "ULTABEAUTY-2023Q4-EARNINGS",
+        "estado_contenido": "LECTURA_DEGRADADA",
+        "ingest_id": "ING-da9ad00ed0fc4698bec4edbf27a9385a",
+        "ok": true,
+        "pendiente_destilacion": false,
+        "proyeccion": {
+          "centro_id": "ext_financebench_v1",
+          "vistas": [
+            {
+              "filas": 7,
+              "filas_vigentes": 7,
+              "tabla": "01_documentos_catalogo",
+              "vista": "ext_financebench_v1_01_documentos_catalogo"
+            },
+            {
+              "filas": 3698,
+              "filas_vigentes": 3698,
+              "tabla": "02_chunks_normativa",
+              "vista": "ext_financebench_v1_02_chunks_normativa"
+            },
+            {
+              "filas": 0,
+              "filas_vigentes": 0,
+              "tabla": "03_matriz_operativa",
+              "vista": "ext_financebench_v1_03_matriz_operativa"
+            },
+            {
+              "filas": 11,
+              "filas_vigentes": 11,
+              "tabla": "04_catalogo_tablas",
+              "vista": "ext_financebench_v1_04_catalogo_tablas"
+            },
+            {
+              "filas": 192,
+              "filas_vigentes": 192,
+              "tabla": "05_celdas_doble_entrada",
+              "vista": "ext_financebench_v1_05_celdas_doble_entrada"
+            },
+            {
+              "filas": 49,
+              "filas_vigentes": 49,
+              "tabla": "06_grafo_referencias",
+              "vista": "ext_financebench_v1_06_grafo_referencias"
+            },
+            {
+              "filas": 199,
+              "filas_vigentes": 199,
+              "tabla": "07_indice_jerarquico",
+              "vista": "ext_financebench_v1_07_indice_jerarquico"
+            }
+          ]
+        },
+        "sha256": "c7df6210a627042e231c9579982648a43f3ff8b630b4020540330c2a85e0d781",
+        "totales": {
+          "aristas": 4,
+          "celdas": 40,
+          "chunks": 37,
+          "hitos": 0,
+          "hitos_derivados_capa0": 0,
+          "nodos": 1,
+          "tablas": 3
+        },
+        "version": 0,
+        "versiones_derogadas": [],
+        "ya_ingerido": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,674 @@
+{
+  "benchmark": "FinanceBench (subset 10 SEC PDFs)",
+  "total": 29,
+  "evaluated": 29,
+  "accuracy": 0.6897,
+  "abstention_rate": 0.2414,
+  "latency_p50_ms": 38824.01,
+  "latency_p95_ms": 116513.77,
+  "mean_tool_calls": 3.83,
+  "cases": [
+    {
+      "query_id": "financebench_id_00499",
+      "doc_name": "3M_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "Is 3M a capital-intensive business based on FY2022 data?",
+      "ground_truth": "No, the company is managing its CAPEX and Fixed Assets pretty efficiently, which is evident from below key metrics:\nCAPEX/Revenue Ratio: 5.1%\nFixed assets/Total Assets: 20%\nReturn on Assets= 12.4%",
+      "generated_answer": "**No puedo responder con los datos recuperados.** Las cifras de 3M para FY2022 que necesito (gasto total en propiedad, planta y equipo, ventas netas y activos totales) no constan en los fragmentos devueltos, así que no puedo calificar a 3M como intensivo o no intensivo en capital.\n\n**Lo que sí consta (3M-FORM-10-K, revisión FY2022):**\n\n- Gasto de capital ambiental: «In 2022, 3M expended approximately $317 million on capital projects for environmental purposes». Preámbulo / Introducción, p. 7 (chunk 3M-FORM-10-K@v2022-CHK-0036, estado COMPLETO, condicion_aplicacion no declarada). Es solo una parte del capex, no el total.\n- Previsión de gasto ambiental: «Capital expenditures for similar projects are presently expected to approach approximately $646 million for 2023 and 2024 in aggregate». Mismo chunk, p. 7. También es solo ambiental.\n- Prioridad de inversión (cualitativo): «Investing in 3M’s business to drive organic growth and deliver strong returns on invested capital remains the first priority for capital deployment», que incluye expresamente «capital expenditures». Preámbulo / Introducción, p. 37 (chunk CHK-0180, estado COMPLETO).\n\n**Lo que no consta en los fragmentos recuperados:**\n\n- Compras de propiedad, planta y equipo totales de FY2022.\n- Ventas netas de FY2022.\n- Activos totales de FY2022.\n\nLas dos búsquedas de 3M (HYBRID y EXACT_BM25) no devolvieron esas cifras. Los fragmentos de AMCOR-10-K-FY2023, AMD-10-K-2022, PepsiCo-2022-10K y MGMRESORTS-2022Q4-EARNINGS pertenecen a otras compañías y no los he usado.\n\n**Limitación de la base documental:** 3M-FORM-10-K está marcado como LECTURA_DEGRADADA en varias páginas (entre ellas 48-52, 59-60 y 63-73). Si el dato está en esas páginas, que no aparezca en la búsqueda no permite concluir que no conste.\n\n**Propuesta:** puedo lanzar una búsqueda restringida a doc_id 3M-FORM-10-K con términos de estado de flujos de efectivo y balance consolidado. Si se requiere una respuesta fiable, habría que revisar la extracción de esas páginas degradadas.",
+      "correct": false,
+      "abstained": true,
+      "numeric_match": false,
+      "rationale": "The system abstained, stating it could not find the FY2022 capex, net sales and total assets figures in the retrieved chunks. It gave no conclusion on whether 3M is capital-intensive. The Ground Truth says no, with CAPEX/Revenue 5.1%, Fixed assets/Total Assets 20% and ROA 12.4%. The answer contains none of those metrics and reaches no verdict, so it does not match.",
+      "telemetry": {
+        "total_ms": 46160.69,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01226",
+      "doc_name": "3M_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "What drove operating margin change as of FY2022 for 3M? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+      "ground_truth": "Operating Margin for 3M in FY2022 has decreased by 1.7% primarily due to: \n-Decrease in gross Margin\n-mostly one-off charges including Combat Arms Earplugs litigation, impairment related to exiting PFAS manufacturing, costs related to exiting Russia and divestiture-related restructuring\ncharges",
+      "generated_answer": "## Respuesta\n\n**Aviso de contenido:** el documento 3M-FORM-10-K (FY2022) figura como LECTURA_DEGRADADA. Las páginas citadas (21, 22 y 29) no están en la lista de páginas degradadas, pero otras partes del documento sí pueden no aparecer en la búsqueda.\n\n### Factores que el 10-K atribuye al cambio del margen operativo en 2022\n\nTodos los datos proceden de 3M-FORM-10-K, FY2022, breadcrumb «Preámbulo / Introducción», páginas 21, 22 y 29:\n\n1. **Demanda de respiradores desechables (p. 21):** «Declines in disposable respirator demand year-on-year negatively impacted operating margins by 0.3 percent». Es un efecto de **−0,3 puntos** sobre el margen.\n2. **Otros efectos orgánicos, productividad y otros (p. 21):** «resulted in a net year-on-year benefit … and 1.3 percent to operating margins». Es un efecto de **+1,3 puntos**. Incluye:\n   - beneficios de precios, disciplina de gasto y acciones de reestructuración de 2021;\n   - presiones de fabricación (cadena de suministro global, conflicto Rusia/Ucrania y COVID en China);\n   - mayor inversión en crecimiento, productividad y sostenibilidad.\n3. **Desinversiones (p. 21):** «lost income from divested businesses and remaining stranded costs». Se citan la escisión de Food Safety en septiembre de 2022 y la deconsolidación de las entidades Aearo en julio de 2022. El fragmento no cuantifica su efecto en margen.\n4. **Tipo de cambio (p. 21):** las divisas (neto de coberturas) «decreased operating income by approximately $271 million» en 2022, frente a $103 millones en 2021. No se expresa en puntos de margen.\n5. **Partidas corporativas especiales (p. 29):** el menor coste neto de partidas especiales corporativas se debió «primarily to the gain on divestiture associated with the 2022 split-off of the Food Safety business», compensado en parte por compromisos adicionales sobre PFAS.\n\n**Lo que no consta:** el margen operativo total de 2022 y de 2021 y la variación total en puntos porcentuales no aparecen en los fragmentos recuperados. Los dos efectos cuantificados en margen (−0,3 y +1,3 puntos) son los únicos valores de margen que el documento aporta en estos fragmentos. No los sumo como si fueran la variación total, porque el documento no lo indica.\n\n### ¿Es el margen operativo una métrica útil para 3M?\n\nSí, con matices. El propio 10-K usa el margen operativo como medida de desempeño de gestión y lo descompone por factores (p. 21). Sin embargo, la comparabilidad exige cautela:\n\n- **Cambio de criterio de segmentos (p. 19 y p. 121):** desde el primer trimestre de 2022 cambió la medida de resultado por segmento que usa el CODM, y 3M reexpresó los periodos comparativos.\n- **Partidas especiales (p. 22):** «The adjusted measures are not in accordance with, nor are they a substitute for, GAAP measures». Las partidas especiales afectan al resultado operativo y se reflejan en «Corporate and Unallocated».\n- **Escisiones y litigios:** las ganancias por desinversión y los costes de litigios (Combat Arms Earplugs, Aearo, PFAS) pueden mover el margen sin reflejar la operativa ordinaria. Por eso el margen debe leerse junto con los factores de la sección anterior.\n\n**Conclusión:** en 3M el margen operativo es informativo, pero para explicar su variación hay que separar los efectos orgánicos, las desinversiones, el tipo de cambio y las partidas especiales. Para la cifra total de variación del margen, habría que consultar las tablas de resultados consolidados del mismo documento, que no están entre los fragmentos recuperados.",
+      "correct": false,
+      "abstained": false,
+      "numeric_match": false,
+      "rationale": "La respuesta no da la variación total del margen operativo (−1,7 puntos) y dice que no consta. Tampoco atribuye la caída a la reducción del margen bruto ni a los cargos puntuales de Combat Arms, salida de PFAS, salida de Rusia y reestructuración por desinversiones. En su lugar cita factores parciales (−0,3 respiradores, +1,3 otros efectos, tipo de cambio) y menciona los litigios solo como cautela general.",
+      "telemetry": {
+        "total_ms": 60533.21,
+        "tool_calls_count": 4,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01865",
+      "doc_name": "3M_2022_10K",
+      "question_type": "novel-generated",
+      "query": "If we exclude the impact of M&A, which segment has dragged down 3M's overall growth in 2022?",
+      "ground_truth": "The consumer segment shrunk by 0.9% organically.",
+      "generated_answer": "## Respuesta\n\nEl segmento **Consumer** es el que más lastró el crecimiento orgánico de 3M en 2022, con un **(0,9) %**. Es el único de los cuatro segmentos con crecimiento orgánico negativo. El total de la compañía fue **+1,2 %**.\n\n| Segmento (2022) | Orgánico | Adquisiciones | Desinversiones | Traslación | Cambio total |\n|---|---|---|---|---|---|\n| Safety and Industrial | 1,0 % | — | — | (4,2) % | (3,2) % |\n| Transportation and Electronics | 1,2 % | — | (0,5) % | (4,6) % | (3,9) % |\n| Health Care | 3,2 % | — | (1,4) % | (3,8) % | (2,0) % |\n| **Consumer** | **(0,9) %** | — | (0,4) % | (2,6) % | (3,9) % |\n| Total compañía | 1,2 % | — | (0,5) % | (3,9) % | (3,2) % |\n\n**Fuentes**\n\n- **Tabla:** 3M-FORM-10-K, revisión FY2022, página 25, «Sales-change-segment-2022 — Worldwide Sales Change by Business Segment, year ended December 31, 2022». Cada fila cuadra: orgánico + adquisiciones + desinversiones + traslación = cambio total.\n- **Definición de crecimiento orgánico:** 3M-FORM-10-K, FY2022, página 19: «which is defined as the change in net sales, absent the separate impacts on sales from foreign currency translation and acquisitions, net of divestitures». Por tanto, el dato orgánico excluye adquisiciones, desinversiones y tipo de cambio.\n- **Adquisiciones en 2022:** 3M-FORM-10-K, FY2022, página 61 (Nota 3): «There were no acquisitions that closed during the year ended December 31, 2022.»\n\n**Avisos**\n\n- **Página 25 degradada:** el PDF marca como LECTURA_DEGRADADA las páginas 24 y 25. Los valores proceden de la tabla estructurada y cuadran entre sí, pero conviene comprobarlos contra el PDF original antes de usarlos.\n- **Nota al pie de Consumer no verificada:** la celda de Consumer tiene una llamada a nota al pie, pero no he podido recuperar su texto. No sé qué explica el (0,9) % ni si la nota lo matiza.\n- **Lectura de «lastre»:** que Consumer sea el segmento que lastra el crecimiento es una deducción a partir de las cifras orgánicas. El documento no lo afirma con esas palabras.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta identifica Consumer como el segmento que lastra el crecimiento y da un crecimiento orgánico de (0,9) %, igual que el Ground Truth. Los avisos adicionales no cambian el resultado.",
+      "telemetry": {
+        "total_ms": 130358.42,
+        "tool_calls_count": 16,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "stair_navigate_toc",
+          "execute_athena_sql",
+          "search_normative_context",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00799",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "query": "Has AMCOR's quick ratio improved or declined between FY2023 and FY2022? If the quick ratio is not something that a financial analyst would ask about a company like this, then state that and explain why.",
+      "ground_truth": "The quick ratio has slightly improved from 0.67 times to 0.69 times between FY 2023 and FY 2022.(3.4% jump)",
+      "generated_answer": "## Respuesta: el quick ratio mejoró ligeramente en FY2023\n\nCon la definición estándar (activo corriente menos existencias, dividido entre pasivo corriente), el quick ratio de Amcor plc pasó de **0,67 en FY2022** a **0,69 en FY2023**. Es una mejora pequeña, no un cambio significativo.\n\n**Cálculo** (millones de USD, balance consolidado a 30 de junio de 2023 y 2022):\n\n| Concepto | FY2023 | FY2022 |\n|---|---|---|\n| Efectivo y equivalentes | 689 | 775 |\n| Cuentas a cobrar comerciales, neto | 1.875 | 1.935 |\n| Existencias (materias primas + productos en proceso y terminados) | 2.213 | 2.439 |\n| Activo corriente total | 5.308 | 5.853 |\n| Pasivo corriente total | 4.476 | 5.103 |\n| **Quick ratio** = (activo corriente − existencias) / pasivo corriente | **3.095 / 4.476 = 0,69** | **3.414 / 5.103 = 0,67** |\n\n- Las existencias son la suma de «Raw materials and supplies» (992 y 1.114) y «Work in process and finished goods» (1.221 y 1.325). El balance no muestra una línea de total de existencias; esa suma es un cálculo mío.\n- Con una definición más conservadora, (efectivo + cuentas a cobrar) / pasivo corriente, el ratio pasa de 0,53 a 0,57.\n\n**Fuente:** AMCOR-10-K-FY2023, revisión FY2023, «Contenido General» (nodo `AMCOR-10-K-FY2023#sec-cuerpo`), página 52. El balance aparece en las páginas 51-52 del PDF. Los fragmentos muestran «Total current assets | 5,308 | 5,853» y «Total current liabilities | 4,476 | 5,103».\n\n**Verificación:** las partidas de activo y de pasivo suman exactamente los totales publicados, tanto en 2023 como en 2022. El texto del PDF tiene errores de extracción («Curr ent», «Tr Trade»), pero las cifras son consistentes. La página 52 no figura entre las páginas con lectura degradada del documento.\n\n**¿Es una métrica que un analista pediría para Amcor?** Sí. El quick ratio es una medida estándar de liquidez a corto plazo, y tiene sentido para esta compañía porque las existencias representan algo más del 40 % del activo corriente en ambos ejercicios (2.213 de 5.308 en 2023; 2.439 de 5.853 en 2022). Excluirlas da una visión más prudente de la capacidad de pago inmediata. En los fragmentos recuperados no aparece un quick ratio publicado por la compañía, así que el valor anterior es un cálculo a partir del balance y no una cifra reportada.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "El sistema calcula un quick ratio de 0,67 en FY2022 y 0,69 en FY2023, igual que el Ground Truth, y concluye que mejoró ligeramente. Que el Ground Truth lo formule al revés (de 0,67 a 0,69 'between FY 2023 and FY 2022') es un detalle de redacción: los valores y la dirección de la mejora coinciden. También indica que es una métrica que un analista pediría.",
+      "telemetry": {
+        "total_ms": 30988.56,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01079",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "query": "What are major acquisitions that AMCOR has done in FY2023, FY2022 and FY2021?",
+      "ground_truth": "Amcor completed these acquisitions during FY2023:\n-100% equity interest of a flexibles manufacturing company in the Czech Republic\n- 100% equity interest in a medical device packaging manufacturing site in\nShanghai, China.\n-acquisition of a New Zealand-based leading manufacturer of state-of-the-art, automated protein\npackaging machines.",
+      "generated_answer": "## Adquisiciones de Amcor en FY2023, FY2022 y FY2021\n\n**Solo consta el detalle de las adquisiciones del ejercicio FY2023.** Para FY2022 y FY2021 no he encontrado adquisiciones en los fragmentos recuperados, y el centro no contiene los 10-K de esos ejercicios.\n\n### FY2023 (ejercicio terminado el 30 de junio de 2023)\n\nFuente: *Annual Report on Form 10-K for the fiscal year ended June 30, 2023* (doc_id `AMCOR-10-K-FY2023`, revisión FY2023), Nota 5 «Acquisitions and Divestitures», página 64. Breadcrumb: «Contenido General»; nodo `AMCOR-10-K-FY2023#sec-cuerpo`. Condición de aplicación: no declarada en el fragmento.\n\n| Fecha | Adquisición | Contraprestación | Activos netos identificables | Fondo de comercio | Segmento |\n|---|---|---|---|---|---|\n| 1 ago. 2022 | 100 % de una empresa checa con planta de envasado flexible | 59 M USD (incluye 5 M USD diferidos, pagados en el 1.er trimestre de FY2024) | 36 M USD | 23 M USD (no deducible fiscalmente) | Flexibles |\n| 17 mar. 2023 | 100 % de un centro de envasado de dispositivos médicos en Shanghái (China) | 60 M USD (incluye 20 M USD contingentes a pagar en 3 años) | 21 M USD | 39 M USD (no deducible) | Flexibles |\n| 31 may. 2023 | Fabricante neozelandés de máquinas automáticas de envasado de proteínas | 45 M USD (incluye 13 M USD contingentes a pagar en 2 años) | 9 M USD | 36 M USD (deducible) | Flexibles |\n\nTexto literal de referencia (p. 64): «On May 31, 2023, the Company completed the acquisition of a New Zealand based leading manufacturer of state-of-the-art, automated protein packaging machines.»\n\nLa Nota 5 indica que las asignaciones del precio de compra son preliminares.\n\nAdemás, el estado de flujos de efectivo (p. 53, «Cash flows from investing activities») recoge «Business acquisitions» por (121) millones de USD en FY2023.\n\n### FY2022 y FY2021\n\n- **Adquisiciones:** en los fragmentos recuperados no aparece ninguna adquisición cerrada en FY2022 ni en FY2021. El estado de flujos de efectivo muestra «—» en «Business acquisitions» para ambos ejercicios (p. 53).\n- **Desinversiones** (no son adquisiciones, pero figuran en la misma nota):\n  - *FY2022* (p. 64): disposición de activos no estratégicos en el segmento Flexibles, con un gasto de 10 M USD para ajustarlos a valor razonable menos costes de venta.\n  - *FY2021* (p. 65): venta de un negocio europeo no estratégico de suministros hospitalarios, cesión de negocios no estratégicos en India y Argentina, y venta de la participación en AMVIG Holdings Limited.\n\n### Limitaciones\n\n- El catálogo del centro solo contiene el 10-K FY2023 de Amcor. Los 10-K de FY2022 y FY2021 no están en el centro, así que no puedo verificar sus adquisiciones.\n- Los fragmentos de 3M, AMD, PepsiCo, MGM y Ulta recuperados en las búsquedas pertenecen a otras compañías y no se han usado.\n- Ninguno de los fragmentos de Amcor relevantes para esta respuesta está marcado con lectura degradada (las páginas 53, 64 y 65 no figuran en la lista de páginas degradadas del documento).",
+      "correct": false,
+      "abstained": true,
+      "numeric_match": false,
+      "rationale": "judge_unavailable",
+      "telemetry": {
+        "total_ms": 77012.89,
+        "tool_calls_count": 7,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01148",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "query": "What industry does AMCOR primarily operate in?",
+      "ground_truth": "Amcor is a global leader in packaging production for various use cases.",
+      "generated_answer": "**Amcor opera en la industria del envasado (packaging) responsable.** Según el propio informe, es un líder global en el desarrollo y la fabricación de envases para alimentación, bebidas, farmacia, dispositivos médicos, productos para el hogar y cuidado personal, y otros productos.\n\n**Fuente:**\n- **Documento:** AMCOR-10-K-FY2023, *Annual Report on Form 10-K for the fiscal year ended June 30, 2023*. Revisión FY2023.\n- **Apartado:** Item 1. Business, \"The Company\" (nodo `AMCOR-10-K-FY2023#sec-cuerpo`, breadcrumb «Contenido General»).\n- **Página:** 5.\n- **Extracto literal:** «Today, we are a global leader in developing and producing responsible packaging for food, beverage, pharmaceutical, medical, home and personal-care, and other products.»\n- **Condición de aplicación:** ninguna declarada en el fragmento.\n\n**Aviso de contenido:** el documento tiene páginas con texto degradado en el PDF (entre ellas la 3, 26-27 y 29). La página 5 no figura en esa lista, así que el extracto citado se puede leer con normalidad.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta identifica a Amcor como líder global en la industria del envasado (packaging) para alimentación, bebidas, farmacia y otros usos, lo que coincide con el Ground Truth. No hay cifras que comparar; la diferencia de idioma no afecta.",
+      "telemetry": {
+        "total_ms": 21592.07,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00684",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "query": "Does AMCOR have an improving gross margin profile as of FY2023? If gross margin is not a useful metric for a company like this, then state that and explain why.",
+      "ground_truth": "No. For AMCOR there has been a slight decline in gross margins by 0.8%.",
+      "generated_answer": "**Respuesta: no. El margen bruto de Amcor empeora en el ejercicio fiscal 2023.**\n\n**Datos.** Fuente: *Annual Report on Form 10-K for the fiscal year ended June 30, 2023* (doc_id AMCOR-10-K-FY2023, revisión FY2023), breadcrumb «Contenido General», nodo AMCOR-10-K-FY2023#sec-cuerpo, página 29. En millones de dólares:\n\n| Concepto | FY2023 | FY2022 |\n|---|---|---|\n| Net sales | 14.694 (100,0 %) | 14.544 (100,0 %) |\n| Cost of sales | (11.969) (81,5 %) | (11.724) (80,6 %) |\n| Gross profit | 2.725 (18,5 %) | 2.820 (19,4 %) |\n\nEl margen bruto baja de 19,4 % a 18,5 %, unos 0,9 puntos porcentuales. El beneficio bruto cae 95 millones. La página 32 lo confirma con la frase «a decrease in gross profit of $95 million».\n\n**Advertencias:**\n- La página 29 figura en la lista de **LECTURA_DEGRADADA** del documento. Las cifras aparecen legibles en el texto extraído y cuadran (ventas − coste = beneficio bruto en ambos años), pero conviene comprobarlas en el PDF, página 29, antes de usarlas en un informe.\n- La condición de aplicación de estos fragmentos es null. La fecha de vigor no consta en los resultados.\n\n**Sobre si el margen bruto es útil para esta empresa.** Los fragmentos recuperados no dicen que el margen bruto sea poco útil para Amcor, así que no puedo afirmarlo a partir del documento. Sí muestran que el informe presenta el análisis por segmentos con Adjusted EBIT (página 32), no con margen bruto.\n\n**Lo que sí explica la mejora operativa.** El resultado operativo sube de 1.239 a 1.508 millones, y el margen operativo pasa de 8,5 % a 10,3 %. Según la tabla de la página 29, el margen bruto no es el motor de esa mejora. Por cálculo sobre la tabla, la variación de restructuring, impairment and other related activities (de (234) a 104 millones, +338) compensa con creces la caída del beneficio bruto (−95). El propio texto de la página 32 atribuye en parte el aumento del beneficio neto a la menor restructuración y a una ganancia de 215 millones por la venta del negocio ruso.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "The system answers 'no': gross margin worsens in FY2023, falling from 19.4% to 18.5% (about 0.9 pp) versus the ground truth's 0.8% decline. The direction and conclusion match, and the 0.1 pp difference is within rounding (the unrounded ratios 19.39% and 18.55% give about 0.85 pp). The answer also says gross margin is not a stated problem for this company and does not abstain.",
+      "telemetry": {
+        "total_ms": 37887.21,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00222",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "Does AMD have a reasonably healthy liquidity profile based on its quick ratio for FY22? If the quick ratio is not relevant to measure liquidity, please state that and explain why.",
+      "ground_truth": "Yes. The quick ratio is 1.57, calculated as (cash and cash equivalents+Short term investments+Accounts receivable, net+receivables from related parties)/ (current liabilities).",
+      "generated_answer": "**Sí, el quick ratio es una medida pertinente para la liquidez de AMD en FY2022.** Con las cifras del balance consolidado, el ratio es **1,57** (frente a 1,49 en FY2021). Es decir, los activos de liquidez rápida cubren 1,57 veces el pasivo corriente. El documento no fija ningún umbral de referencia, así que calificar el perfil de \"razonablemente sano\" es una valoración mía, no un dato declarado por la compañía.\n\n**Aviso de lectura:** la página física 56 del PDF (balance consolidado) está marcada como LECTURA_DEGRADADA en el índice de la herramienta. Las cifras se leen con claridad y cuadran con sus totales, pero conviene verificarlas contra el PDF antes de usarlas.\n\n**Cifras (millones de USD, AMD-10-K-2022, revisión FY2022, Consolidated Balance Sheets, página física 56; hoja impresa 53 según el índice):**\n\n| Partida | 31-dic-2022 | 25-dic-2021 |\n|---|---|---|\n| Efectivo y equivalentes | 4.835 | 2.535 |\n| Inversiones a corto plazo | 1.020 | 1.073 |\n| Cuentas a cobrar, netas | 4.126 | 2.706 |\n| **Activos de liquidez rápida** | **9.981** | **6.314** |\n| Inventarios | 3.771 | 1.955 |\n| Total activo corriente | 15.019 | 8.583 |\n| Total pasivo corriente | 6.369 | 4.240 |\n| **Quick ratio** | **1,57** | **1,49** |\n| Current ratio (referencia) | 2,36 | 2,02 |\n\nLos cálculos son míos a partir de estas partidas. Definición usada: (efectivo + inversiones a corto plazo + cuentas a cobrar) / pasivo corriente. Excluye inventarios y gastos pagados por anticipado. Las cuentas a cobrar con partes vinculadas (2 millones) no alteran el resultado.\n\n**Por qué el quick ratio es el indicador adecuado aquí:** en 2022 los inventarios crecieron de forma notable. El texto del MD&A lo atribuye a «a $1.4 billion increase in inventories driven primarily by build of advanced process nodes» (AMD-10-K-2022, Preámbulo / Introducción, página física 52). Por eso el current ratio (2,36) sobrestima la liquidez disponible: los inventarios son un activo corriente que no se convierte en caja con la misma rapidez. Excluirlos da una lectura más prudente.\n\n**Lectura:** la cobertura de pasivo corriente mejoró entre 2021 y 2022 (de 1,49 a 1,57), aunque el pasivo corriente también creció en torno a un 50 %, en parte por cuentas a pagar que pasaron de 1.321 a 2.493 millones. Con un solo ejercicio de comparación y sin umbral en el documento, la conclusión es que los activos rápidos superan el pasivo corriente, no que el perfil sea \"sano\" según un estándar externo.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "El quick ratio de 1,57 coincide con el Ground Truth, y la fórmula es la misma: efectivo + inversiones a corto plazo + cuentas a cobrar, sobre pasivo corriente. Indica que la medida es pertinente y que los activos rápidos superan el pasivo corriente. Evita llamar «sano» al perfil por falta de umbral en el documento, pero la conclusión es compatible con el «Sí» del Ground Truth.",
+      "telemetry": {
+        "total_ms": 89117.36,
+        "tool_calls_count": 7,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "execute_athena_sql",
+          "search_normative_context",
+          "stair_get_subtree_context",
+          "execute_athena_sql"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00995",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "What are the major products and services that AMD sells as of FY22?",
+      "ground_truth": "AMD sells server microprocessors (CPUs) and graphics processing units (GPUs), data processing units (DPUs), Field Programmable Gate Arrays (FPGAs), and Adaptive System-on-Chip (SoC) products for data centers; CPUs, accelerated processing units (APUs) that integrate CPUs and GPUs, and chipsets for desktop and notebook personal computers; discrete GPUs, and semi-custom SoC products and development services; and embedded CPUs, GPUs, APUs, FPGAs, and Adaptive SoC products.",
+      "generated_answer": "Según el Form 10-K de AMD del ejercicio fiscal 2022, los productos y servicios principales son:\n\n**Procesadores y aceleradores (Nota 1 – The Company)**\n- Microprocesadores x86 (CPU) y unidades de procesamiento gráfico (GPU), como dispositivos independientes o integrados en unidades de procesamiento acelerado (APU) y chipsets.\n- GPU para centros de datos y GPU profesionales.\n- Procesadores embebidos.\n- Productos SoC semipersonalizados (*System-on-Chip*).\n- Servicios y tecnología de desarrollo de microprocesadores y SoC.\n- Unidades de procesamiento de datos (DPU).\n- Field Programmable Gate Arrays (FPGA) y productos Adaptive SoC.\n\n**Productos añadidos con Xilinx (Overview del Preámbulo)**\n- Tras completar en febrero de 2022 la adquisición de Xilinx, Inc., AMD incorpora FPGA, Adaptive SoC y plataformas ACAP (*Adaptive Compute Acceleration Platform*).\n\n**Citas**\n- *Preámbulo / Introducción*, AMD-10-K-2022, revisión FY2022, p. 43: «We now offer Field Programmable Gate Arrays (FPGAs), Adaptive SoCs, and Adaptive Compute Acceleration Platform (ACAP) products.»\n- *Preámbulo / Introducción*, AMD-10-K-2022, revisión FY2022, p. 60 (marca ⟦p. 60⟧, Note 1 – The Company): «AMD’s products include x86 microprocessors (CPUs) and graphics processing units (GPUs)…»\n\n**Condiciones y avisos**\n- condicion_aplicacion: no aplica (null) en ambos fragmentos.\n- Prelación 5, sin conflicto de prelación; no hay documentos supletorios para este tema.\n- El fragmento de la Nota 1 pertenece a un bloque marcado como LECTURA_DEGRADADA (páginas 59-60). La página 60, donde está el texto citado, no figura entre las páginas degradadas del documento, pero la página 59 sí presenta caracteres ilegibles.\n- La fecha de vigor no consta en los resultados.\n\n**Limitación**\n- Los fragmentos recuperados no incluyen el apartado de negocio (Item 1), por lo que esta lista procede del preámbulo y de la Nota 1, no de un catálogo completo de productos. Tampoco contienen cifras de ingresos por producto o segmento.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta cubre las categorías de la verdad de referencia: CPU x86 y GPU (independientes o integradas en APU y chipsets), GPU para centros de datos, procesadores embebidos, SoC semipersonalizados con servicios de desarrollo, DPU, FPGA y Adaptive SoC. No agrupa los productos por segmento (centro de datos, cliente, gaming, embebido), pero el contenido es equivalente. No hay cifras que comparar. Los avisos adicionales sobre lectura degradada y el alcance de los fragmentos no cambian el contenido.",
+      "telemetry": {
+        "total_ms": 27636.95,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01198",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "What drove revenue change as of the FY22 for AMD?",
+      "ground_truth": "In 2022, AMD reported Higher sales of their EPYC server processors, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales",
+      "generated_answer": "## Factores de la variación de ingresos en FY2022 (AMD)\n\nSegún el Form 10-K de AMD para el ejercicio cerrado el 31 de diciembre de 2022, los ingresos netos fueron de **23.600 millones de USD**, un **44 %** más que los 16.400 millones de 2021.\n\nEl documento atribuye el aumento a tres segmentos y lo compensa parcialmente con un cuarto:\n\n- **Data Center (+64 %)**: principalmente por mayores ventas de procesadores de servidor EPYC™.\n- **Gaming (+21 %)**: principalmente por mayores ventas de productos semi-custom.\n- **Embedded (aumento significativo, sin porcentaje en el texto)**: por la incorporación de las ventas de productos embebidos de Xilinx.\n- **Client (−10 %)**: compensación parcial, por menores envíos de procesadores en un mercado de PC débil y por acciones de corrección de inventario en la cadena de suministro de PC.\n\n**Fuente:** AMD-10-K-2022, revisión FY2022 (título: *Annual Report on Form 10-K for the fiscal year ended December 31, 2022*), breadcrumb «Preámbulo / Introducción», nodo `AMD-10-K-2022#sec-preambulo`, página 43. Extracto literal: «The increase in net revenue was driven by a 64% increase in Data Center segment revenue primarily due to higher sales of our EPYC™ server processors». La frase de cifras totales es: «Net revenue for 2022 was $23.6 billion, an increase of 44% compared to 2021 net revenue of $16.4 billion».\n\n**Notas:**\n- Condición de aplicación: no consta ninguna condición específica para este dato (`condicion_aplicacion` nula).\n- El resultado no tiene conflicto de prelación; no hay documentos supletorios sobre este tema.\n- El documento AMD-10-K-2022 tiene páginas con lectura degradada (3, 42, 48-49, 53-54, 56-59, 66, 68-69, 78, 81-86, 88, 110). La página 43, de la que proviene esta respuesta, no está en esa lista. Las páginas 6 y 52, que también recuperó la búsqueda, tampoco están en ella.\n- No he consultado el detalle de los ingresos por segmento en las notas financieras. Si necesitas la cifra exacta de Embedded, habría que buscarla en esa sección.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta recoge los tres factores del Ground Truth: mayores ventas de procesadores de servidor EPYC (Data Center), mayores ventas de productos semi-custom (Gaming) e incorporación de las ventas de productos embebidos de Xilinx (Embedded). Añade el efecto compensador de Client (-10 %), que es un matiz adicional y no contradice nada. Las cifras de ingresos (23.600 M USD, +44 % frente a 16.400 M) son coherentes.",
+      "telemetry": {
+        "total_ms": 36037.02,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00917",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "What drove operating margin change as of the FY22 for AMD? If operating margin is not a useful metric for a company like this, then please state that and explain why.",
+      "ground_truth": "The decrease in AMD's operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition",
+      "generated_answer": "## Respuesta corta\n\nSegún el informe, la caída del resultado operativo de AMD en FY2022 se debe principalmente a la **amortización de activos intangibles asociados a la adquisición de Xilinx**. El margen operativo sí es una métrica utilizable para AMD, pero en 2022 está muy condicionado por esa amortización no monetaria, así que su variación no refleja solo el desempeño operativo.\n\n## Lo que dice el documento\n\n- **AMD-10-K-2022**, revisión FY2022, *Preámbulo / Introducción*, p. 43: «The decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition.»\n- Mismo apartado, p. 43: «Operating income for 2022 was $1.3 billion compared to operating income of $3.6 billion for 2021.»\n- Mismo apartado, p. 43: «Gross margin, as a percentage of net revenue for 2022, was 45%, compared to 48% in 2021.»\n- Mismo apartado, p. 50: «In 2022, cost of sales and operating expense included $1.4 billion and $2.1 billion, respectively, of amortization expense from intangible assets acquired as a result of the acquisitions of Xilinx and Pensando.»\n\n## Cifras\n\n| Concepto | 2022 | 2021 | Fuente |\n|---|---|---|---|\n| Ingresos netos totales | 23.601 M USD (texto: «23,601») | 16.434 M USD (texto: «16,434») | Tabla AMD-10-K-2022@v2022-TAB-0000 (Nota 4), celdas CEL-0012 y CEL-0013. La cita no incluye página. |\n| Resultado operativo | 1,3 mil M USD | 3,6 mil M USD | p. 43 |\n| Margen operativo | ≈ 5,5 % | ≈ 21,9 % | **Cálculo propio** a partir de las cifras anteriores |\n\n- La variación calculada es de unos **-16,4 puntos porcentuales**. Es aproximada, porque el resultado operativo solo viene redondeado a décimas de mil millones.\n- El campo numérico de la celda devuelve 23.601, pero el texto de la celda indica «23,601» en millones de USD. Tomo el texto como referencia.\n- Los fragmentos recuperados no declaran un porcentaje de margen operativo.\n\n## ¿Es útil el margen operativo para AMD?\n\nSí, con una reserva importante para este ejercicio. Es mi análisis, no un dato declarado por el documento:\n\n- El propio informe atribuye la caída de 2022 sobre todo a amortización de intangibles de adquisiciones. En 2022 esa amortización suma 1,4 mil M USD en coste de ventas y 2,1 mil M USD en gastos operativos, por Xilinx y Pensando conjuntamente, cifras de magnitud similar al resultado operativo de 1,3 mil M USD.\n- Por eso, la variación del margen refleja en buena parte el efecto contable de las adquisiciones, no solo la evolución de la operación. Para leer el desempeño subyacente habría que mirar también el margen bruto (45 % frente a 48 %) y una conciliación ajustada.\n- El documento no indica cuánta amortización había en 2021 en los fragmentos recuperados, así que **no puedo aislar qué parte exacta de la caída corresponde a la amortización**.\n\n## Limitaciones\n\n- La respuesta se basa en fragmentos recuperados; no he visto el estado de resultados completo.\n- Las páginas 43 y 50 no figuran entre las páginas degradadas de AMD-10-K-2022, pero otras sí (p. ej. 48-49, 53-54 y 56-59). Si se necesita el detalle de esas páginas, conviene revisarlas.\n- La fecha de vigor del documento no está declarada.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "The system answer states that the decrease in operating income was primarily driven by amortization of intangible assets associated with the Xilinx acquisition, matching the Ground Truth. It also correctly notes that operating margin is still a usable metric, with the caveat that the 2022 change is heavily affected by that amortization. The figures it cites ($1.3B vs $3.6B operating income) are consistent with AMD's FY22 10-K.",
+      "telemetry": {
+        "total_ms": 58111.86,
+        "tool_calls_count": 5,
+        "tool_names": [
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01279",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "Among operations, investing, and financing activities, which brought in the most (or lost the least) cash flow for AMD in FY22?",
+      "ground_truth": "In 2022, AMD brought in the most cashflow from Operations",
+      "generated_answer": "**Respuesta: las actividades de explotación (*operating activities*) aportaron la mayor entrada de caja en AMD en FY2022.**\n\n| Actividad | Flujo de caja neto 2022 | Cita |\n|---|---|---|\n| Operación | **+3.6 mil millones de USD** (entrada) | p. 52 |\n| Inversión | +2 mil millones de USD (entrada) | p. 52 |\n| Financiación | −3.3 mil millones de USD (salida) | p. 52 |\n\nFuente: AMD-10-K-2022, revisión FY2022, *Annual Report on Form 10-K for the fiscal year ended December 31, 2022*, sección «Preámbulo / Introducción» (nodo `AMD-10-K-2022#sec-preambulo`). Condición de aplicación: no declarada.\n\nExtractos literales de las páginas citadas:\n- Operación (p. 52): «Net cash provided by operating activities was $3.6 billion in 2022».\n- Inversión (p. 52): «Net cash provided by investing activities was $2 billion in 2022».\n- Financiación (p. 52): «Net cash used in financing activities was $3.3 billion in 2022».\n\nNinguna de las tres actividades tiene una cifra de 2022 que cambie el orden, así que la conclusión no depende de si se interpreta «más entrada» o «menos pérdida».\n\n**Advertencia de calidad de extracción:** el fragmento de la actividad de financiación procede de un chunk marcado como `LECTURA_DEGRADADA`, aunque el documento no lista la página 52 entre sus páginas degradadas. Las tres cifras aparecen en el texto de la página 52, pero conviene verificarlas contra el PDF original antes de usarlas en un informe.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta identifica las actividades de explotación (operaciones) como la mayor entrada de caja en FY2022, igual que la verdad de referencia. Las cifras citadas (+3.6 mil millones en operación, +2 mil millones en inversión, −3.3 mil millones en financiación) son coherentes con ese orden. La advertencia sobre la calidad de extracción no cambia la conclusión.",
+      "telemetry": {
+        "total_ms": 37402.2,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00563",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "novel-generated",
+      "query": "From FY21 to FY22, excluding Embedded, in which AMD reporting segment did sales proportionally increase the most?",
+      "ground_truth": "Data Center",
+      "generated_answer": "**Respuesta:** el segmento **Data Center** es el que más creció en términos proporcionales de FY21 a FY22, con un **+64 %**, excluido Embedded.\n\n**Fuente:** AMD-10-K-2022 (revisión FY2022, *Annual Report on Form 10-K for the fiscal year ended December 31, 2022*), sección «Preámbulo / Introducción», página 43. El texto dice: «The increase in net revenue was driven by a 64% increase in Data Center segment revenue primarily due to higher sales of our EPYC™ server processors». Condición de aplicación: no declarada (null).\n\n**Otros segmentos, misma fuente y página:**\n- Gaming: +21 % («a 21% increase in Gaming segment revenue»).\n- Client: −10 % («a 10% decrease in Client segment revenue»), es decir, una caída, no un aumento.\n- Embedded: excluido de la comparación según la pregunta. El texto solo indica «a significant increase» sin porcentaje.\n\n**Limitaciones:**\n- Las cifras son las variaciones porcentuales que el propio documento declara en la narrativa. Las búsquedas no devolvieron las cifras absolutas de ingresos por segmento de FY21 y FY22, así que no puedo confirmar con ellas el cálculo proporcional.\n- El documento AMD-10-K-2022 tiene páginas con texto degradado (entre ellas la 42, 48-49, 53-54, 56-59, 66, 68-69, 78, 81-86, 88 y 110). La página 43 no figura en esa lista, así que el dato citado no depende de ellas.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta identifica Data Center como el segmento con mayor crecimiento proporcional (+64 %), por encima de Gaming (+21 %) y Client (−10 %), excluyendo Embedded. Coincide con el Ground Truth.",
+      "telemetry": {
+        "total_ms": 29782.03,
+        "tool_calls_count": 4,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00757",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "novel-generated",
+      "query": "Did AMD report customer concentration in FY22?",
+      "ground_truth": "Yes, one customer accounted for 16% of consolidated net revenue",
+      "generated_answer": "**Sí.** El Form 10-K de AMD para el ejercicio 2022 indica que un cliente representó el **16 % de los ingresos netos consolidados** de 2022.\n\n**Fuente:**\n- **Documento:** AMD-10-K-2022, *Annual Report on Form 10-K for the fiscal year ended December 31, 2022*\n- **Revisión:** FY2022\n- **Apartado:** Preámbulo / Introducción (nodo `AMD-10-K-2022#sec-preambulo`)\n- **Página:** 12\n- **Extracto literal:** «One customer accounted for 16% of our consolidated net revenue for the year ended December 31, 2022. Sales to this customer consisted of sales of products from our Gaming segment. A loss of this customer would have a material adverse effect on our business.»\n- **Condición de aplicación:** no declarada en el fragmento (campo nulo).\n- **Estado del contenido:** COMPLETO. La página 12 no figura entre las páginas con lectura degradada de este documento.\n\n**Matices:**\n- El texto no identifica al cliente. Indica que las ventas a ese cliente corresponden al segmento Gaming y que su pérdida tendría un efecto adverso material en el negocio, lo que refleja el riesgo de concentración.\n- La traducción al español es mía; el extracto citado está en inglés, tal como aparece en el documento.\n- En los fragmentos recuperados no consta ninguna otra cifra de concentración de clientes para 2022.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta afirma que AMD sí reportó concentración de clientes en FY22: un cliente representó el 16 % de los ingresos netos consolidados. Coincide con el Ground Truth en la afirmación y en la cifra. Los datos adicionales (segmento Gaming, cita de la página 12) no lo contradicen.",
+      "telemetry": {
+        "total_ms": 23106.93,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01488",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question_type": "novel-generated",
+      "query": "Which business segment of JnJ will be treated as a discontinued operation from August 30, 2023 onward?",
+      "ground_truth": "The Consumer Health business segment will be treated as a discontinued operation from August 30, 2023 onward.",
+      "generated_answer": "**Segmento: Consumer Health (negocio de salud de consumo de Johnson & Johnson)**, que tras la escisión de Kenvue pasa a presentarse como operación discontinuada.\n\nSegún el documento, «Johnson & Johnson will now present its Consumer Health business financial results as discontinued operations, including a gain of approximately $20 billion in the third quarter of 2023» («Johnson & Johnson presentará ahora los resultados financieros de su negocio Consumer Health como operaciones discontinuadas, incluida una ganancia de aproximadamente 20 000 millones de dólares en el tercer trimestre de 2023»). El texto precisa que se trata de Kenvue Inc., antes «formerly Johnson & Johnson's Consumer Health business».\n\n**Fuente:** *Form 8-K Current Report - Updated Financials and 2023 Guidance Following Completion of the Kenvue Separation (August 30, 2023)*, doc_id FORM-8-K, revisión Rev. 00, apartado «Contenido General» (nodo FORM-8-K#sec-cuerpo), **página 4**. La frase aparece entre las marcas ⟦p. 4⟧ y ⟦p. 5⟧, así que corresponde a la página 4.\n\n- **Condición de aplicación:** no declarada (el fragmento no trae condicion_aplicacion).\n- **Prelación:** nivel 5 (norma o formato). No hay conflicto de prelación con otros documentos.\n- **Estado del contenido:** COMPLETO para este fragmento. El documento tiene páginas de lectura degradada (1, 6-7, 9-18, 20-24), pero la página 4 no está entre ellas.\n\nLa fecha del 30 de agosto de 2023 es la del comunicado (Exhibit 99.1) que informa de la reclasificación. El documento no indica una fecha de efecto contable distinta de esa.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "The system answer identifies the Consumer Health business segment as the one presented as a discontinued operation, which matches the Ground Truth. The 30 August 2023 date is the one given in the question, and the answer ties it to the filing.",
+      "telemetry": {
+        "total_ms": 21931.46,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01490",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question_type": "novel-generated",
+      "query": "What is the amount of the gain accruing to JnJ as a result of the separation of its Consumer Health business segment, as of August 30, 2023?",
+      "ground_truth": "JnJ will make a gain of approximately $20 billion from the separation of its Consumer Health business segment.",
+      "generated_answer": "**Respuesta:** Según el Formulario 8-K de Johnson & Johnson, la ganancia asociada a la separación de su segmento Consumer Health es de **aproximadamente 20 000 millones de dólares (≈ $20 billion)**, registrada en el tercer trimestre de 2023.\n\n**Fuente:**\n- **Documento:** FORM-8-K, revisión Rev. 00. Título: *Form 8-K Current Report - Updated Financials and 2023 Guidance Following Completion of the Kenvue Separation (August 30, 2023)*.\n- **Sección:** Contenido General (nodo FORM-8-K#sec-cuerpo).\n- **Página:** 4. El texto aparece entre las marcas ⟦p. 4⟧ y ⟦p. 5⟧. Extracto literal: «including a gain of approximately $20 billion in the third quarter of 2023».\n- **Nivel de prelación:** 5 (norma o formato). No hay conflicto de prelación en el resultado.\n- **Condición de aplicación:** no declarada en el fragmento (campo nulo).\n\n**Contexto:** El comunicado explica que Johnson & Johnson completó una oferta de canje para finalizar la separación de Kenvue Inc., antes Consumer Health. Como consecuencia, presenta los resultados de Consumer Health como operaciones discontinuadas.\n\n**Limitaciones:**\n- La cifra es aproximada («approximately»). Los fragmentos recuperados no contienen un importe exacto.\n- El resultado trae un aviso de lectura degradada para el documento, en las páginas 1, 6-7, 9-18 y 20-24. La página 4, de la que procede el dato, no figura en esa lista.\n\n**Verificación automática de páginas**\n- «including a gain of approximately $20 billion in the third quarter of 2023»: la respuesta cita p. 5, pero el texto está en p. 4.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "The system answer states the gain is approximately $20 billion from the Consumer Health (Kenvue) separation, which matches the Ground Truth in both amount and meaning. The language difference (Spanish) and scale formatting are acceptable. The page-citation discrepancy (p. 4 vs p. 5) does not affect the numeric answer.",
+      "telemetry": {
+        "total_ms": 24912.86,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01491",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question_type": "novel-generated",
+      "query": "What is the amount of the cash proceeds that JnJ realised from the separation of Kenvue (formerly Consumer Health business segment), as of August 30, 2023?",
+      "ground_truth": "JnJ realised $13.2 billion in cash proceeds from the separation of Kenvue.",
+      "generated_answer": "**Respuesta: 13,2 mil millones de dólares (13.2 billion USD).**\n\nSegún el comunicado de prensa de Johnson & Johnson del 30 de agosto de 2023, la compañía obtuvo 13.200 millones de dólares en efectivo por la oferta de deuda y la oferta pública inicial (IPO) de Kenvue. El texto literal es: «Company secured $13.2 billion in cash proceeds from the Kenvue debt offering and initial public offering and maintains 9.5% of equity stake in Kenvue».\n\n**Fuente:**\n- **Documento:** FORM-8-K (*Form 8-K Current Report - Updated Financials and 2023 Guidance Following Completion of the Kenvue Separation*, 30 de agosto de 2023), revisión Rev. 00.\n- **Apartado:** Exhibit 99.1, *Johnson & Johnson Announces Updated Financials and 2023 Guidance Following Completion of the Kenvue Separation* (viñeta de resultados).\n- **Página:** 4 (la viñeta aparece tras la marca ⟦p. 4⟧ y continúa en la p. 5).\n\n**Matices:**\n- El importe no se atribuye solo a la separación: el comunicado lo asocia a la **oferta de deuda y a la IPO** de Kenvue, que son los componentes que el texto menciona.\n- El documento tiene un aviso de lectura degradada en varias páginas (1, 6-7, 9-18, 20-24). La página 4, de la que proviene el dato, no figura entre ellas, así que la cifra se lee de forma fiable.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "El sistema responde 13,2 mil millones de USD (13.2 billion), que coincide con el Ground Truth. La cita literal del 8-K confirma que son los ingresos en efectivo de la oferta de deuda y la IPO de Kenvue, es decir, de la separación. El matiz que añade no cambia el valor ni su significado financiero.",
+      "telemetry": {
+        "total_ms": 25164.41,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00382",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "query": "Which region had the Highest EBITDAR Contribution for MGM during FY2022?",
+      "ground_truth": "Las Vegas resorts contributed ~90% of company level EBITDAR during FY2022.",
+      "generated_answer": "**Respuesta:** la región con mayor *Adjusted Property EBITDAR* en el ejercicio 2022 (doce meses terminados el 31 de diciembre de 2022) fue **Las Vegas Strip Resorts**, con 3.142.308 miles de dólares (≈ 3.142 millones de dólares).\n\n**Cifras del ejercicio 2022 (doce meses), en miles de dólares:**\n\n| Región | Adjusted Property EBITDAR |\n|---|---|\n| Las Vegas Strip Resorts | 3.142.308 |\n| Regional Operations | 1.294.630 |\n| MGM China | (203.136) |\n\n**Fuente:** *MGM Resorts International Reports Fourth Quarter and Full Year 2022 Financial and Operating Results* (doc_id `MGMRESORTS-2022Q4-EARNINGS`), Exhibit 99.1, sin revisión numerada (version_num 0). La fecha de vigor no está declarada. El fragmento es la tabla de conciliación de Adjusted Property EBITDAR por segmento, en la página **13** (la marca ⟦p. 13⟧ precede a la tabla). El extracto literal que lo respalda es: «$ | 3,142,308 | $ | 1,738,211». El documento aparece con `estado_contenido` COMPLETO y sin aviso de lectura degradada.\n\n**Notas:**\n- **Cruce tabular no resuelto en Capa 2:** las consultas a `lookup_double_entry_table` devolvieron `tabla_no_encontrada`, porque no hay en el centro una tabla de doble entrada de EBITDAR por segmento. El dato procede del texto de Capa 0 (búsqueda `search_normative_context`), no de una celda tabular validada.\n- **Interpretación:** tomo «EBITDAR contribution» como *Adjusted Property EBITDAR* por región, que es la métrica que reporta el documento. El documento no usa el término «EBITDAR contribution».",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": false,
+      "rationale": "La pregunta pide la región con mayor EBITDAR, y el sistema responde Las Vegas Strip Resorts, que coincide con el Ground Truth (Las Vegas resorts). El sistema no da el porcentaje de ~90 % del Ground Truth. Sus cifras (3.142 M$ frente a 1.295 M$ de Regional Operations y -203 M$ de MGM China) sitúan a Las Vegas en torno al 74 % del total, así que el dato numérico no se confirma. Como la conclusión cualitativa es correcta, se marca correcto, pero sin coincidencia numérica.",
+      "telemetry": {
+        "total_ms": 86696.36,
+        "tool_calls_count": 10,
+        "tool_names": [
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01911",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "query": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?",
+      "ground_truth": "As adjusted EBIT is negative, coverage ratio is zero",
+      "generated_answer": "**No es posible calcular el ratio con el Adjusted EBIT solicitado: el dato no consta en el Lakehouse.**\n\n**Lo que sí consta (MGM Resorts, FY2022):**\n\n- **Gasto por intereses (denominador):** «Interest expense, net of amounts capitalized» asciende a **594.954** miles de USD para los doce meses terminados el 31 de diciembre de 2022. Está en la conciliación de «Net income (loss) attributable to MGM Resorts International to Adjusted EBITDAR».\n  - Documento: MGMRESORTS-2022Q4-EARNINGS, «MGM Resorts International Reports Fourth Quarter and Full Year 2022 Financial and Operating Results», Exhibit 99.1, sin revisión declarada (version_num 0). Fecha de vigor: no declarada.\n  - Página 14 (marca ⟦p. 14⟧, chunk MGMRESORTS-2022Q4-EARNINGS@v0-CHK-0036). Breadcrumb: «Contenido General».\n  - Condición de aplicación: ninguna declarada (null).\n  - Nota: el importe es neto de intereses capitalizados, tal como lo presenta el documento.\n\n**Lo que no consta:**\n\n- **Adjusted EBIT (numerador):** ningún fragmento recuperado de los documentos de MGM Resorts define o reporta un «Adjusted EBIT» para FY2022. La métrica de ajuste que aparece es **Adjusted EBITDAR** (3.497.254 miles de USD en FY2022, página 14, chunk CHK-0037). Un EBITDAR no es un EBIT, así que no lo he usado como sustituto.\n- Los fragmentos de «Adjusted EBIT» que devolvió la búsqueda pertenecen a **AMCOR-10-K-FY2023** (página 32), no a MGM. No los he utilizado.\n- El catálogo no contiene ninguna tabla de doble entrada con la conciliación de MGM, así que no hay cruce tabular que resolver.\n\n**Siguiente paso posible:** si el operador confirma que existe un Adjusted EBIT en otro documento de MGM, indíquelo y se buscará restringido a ese documento. Si prefiere el ratio con Adjusted EBITDAR, puede pedirlo expresamente. Esa variante no responde a la pregunta original.",
+      "correct": false,
+      "abstained": true,
+      "numeric_match": false,
+      "rationale": "judge_unavailable",
+      "telemetry": {
+        "total_ms": 46476.31,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01912",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "query": "Which region had the worst topline performance for MGM during FY2022?",
+      "ground_truth": "MGM China experienced the worst topline performance amongst the other regions presented. Its revenue declined 44% in FY2022 whereas the other regions presented increased their revenues.",
+      "generated_answer": "## Respuesta\n\n**MGM China** tuvo el peor desempeño de ingresos netos (topline) de las regiones de MGM en el ejercicio 2022: fue la única región que cayó con fuerza, mientras que Las Vegas Strip Resorts y Regional Operations crecieron.\n\n| Ingresos netos (miles de USD) | 2022 | 2021 | Variación |\n|---|---|---|---|\n| Las Vegas Strip Resorts | 8.398.372 | 4.737.185 | +77,3 % |\n| Regional Operations | 3.815.885 | 3.392.363 | +12,5 % |\n| **MGM China** | **673.593** | **1.210.761** | **−44,4 %** |\n| Management and other operations* | 239.635 | 339.831 | −29,5 % |\n\n\\*Es un segmento de operaciones de gestión, no una región geográfica, por lo que no se incluye en la comparación regional. Las variaciones son cálculos sobre las cifras de la tabla, no datos declarados por el documento.\n\nEl mismo patrón aparece en el cuarto trimestre: MGM China pasó de 314.717 a 174.720 miles de USD (−44,5 %).\n\n**Fuente:** *MGM Resorts International Reports Fourth Quarter and Full Year 2022 Financial and Operating Results* (doc_id MGMRESORTS-2022Q4-EARNINGS), Exhibit 99.1, versión 0, revisión «Sin revisión (Exhibit 99.1)», sección «Contenido General», tabla «SUPPLEMENTAL DATA – NET REVENUES», página 13. Extracto literal: «MGM China | 174,720 | 314,717 | 673,593 | 1,210,761». Nivel de prelación 3, sin conflicto. El documento no declara fecha de vigor ni condición de aplicación.\n\n## Limitaciones\n\n- **Las consultas de tabla no resolvieron.** Los dos intentos de `lookup_double_entry_table` devolvieron `tabla_no_encontrada` o `sin_coincidencia`. La tabla de ingresos por segmento no está catalogada como tabla de doble entrada, así que cifras proceden del texto recuperado (Capa 0) y no de una resolución determinista. No pude repetir la consulta en este turno.\n- **Cobertura del documento:** el documento está marcado como COMPLETO; no tiene páginas con lectura degradada en la búsqueda.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "The system answer identifies MGM China as the worst-performing region, with revenue falling 44.4% (673,593 vs 1,210,761) while Las Vegas Strip Resorts and Regional Operations grew. This matches the Ground Truth (MGM China, -44%, other regions increased).",
+      "telemetry": {
+        "total_ms": 121311.69,
+        "tool_calls_count": 8,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table",
+          "lookup_double_entry_table"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01009",
+      "doc_name": "PEPSICO_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "What are the geographies that Pepsico primarily operates in as of FY2022?",
+      "ground_truth": "As of FY2022, Pepsico primarily operates in the following geographies: North America, Latin America, Europe, Africa, Middle East, South Asia, Asia Pacific, Australia, New Zealand and China.",
+      "generated_answer": "Según el Form 10-K de PepsiCo para el ejercicio 2022, la compañía opera en siete segmentos sobre los que se organiza su información, y sus mayores operaciones están en Estados Unidos, México, Rusia, Canadá, China, Reino Unido y Sudáfrica.\n\n**Segmentos (divisiones) por área geográfica**\n\n1. **Frito-Lay North America (FLNA):** Estados Unidos y Canadá.\n2. **Quaker Foods North America (QFNA):** Estados Unidos y Canadá.\n3. **PepsiCo Beverages North America (PBNA):** Estados Unidos y Canadá.\n4. **Latin America (LatAm):** América Latina.\n5. **Europe:** Europa.\n6. **Africa, Middle East and South Asia (AMESA):** África, Oriente Medio y Asia Meridional.\n7. **Asia Pacific, Australia and New Zealand and China Region (APAC):** Asia Pacífico, Australia, Nueva Zelanda y la región de China.\n\n**Alcance y mayores operaciones**\n\n- La compañía sirve a clientes y consumidores en «more than 200 countries and territories» (más de 200 países y territorios).\n- Sus mayores operaciones están en «the United States, Mexico, Russia, Canada, China, the United Kingdom and South Africa».\n\n**Fuentes**\n\n- **Documento:** PEPSICO-2022-10K, «PepsiCo, Inc. Form 10-K Annual Report for the Fiscal Year Ended December 31, 2022», revisión FY2022.\n- **Sección:** Preámbulo / Introducción (nodo PEPSICO-2022-10K#sec-preambulo).\n- **Página 4-5:** lista de los siete segmentos, con el extracto «We are organized into seven reportable segments (also referred to as divisions)» y la presencia en «more than 200 countries and territories».\n- **Página 69:** la frase sobre las mayores operaciones, con el extracto «the United States, Mexico, Russia, Canada, China, the United Kingdom and South Africa».\n- **Condición de aplicación:** ninguna declarada en los fragmentos.\n- **Prelación:** nivel 5 (norma o formato). No hay conflicto de prelación con otros documentos.\n\n**Avisos**\n\n- El documento está marcado como COMPLETO, pero tiene páginas con LECTURA_DEGRADADA (1, 64-67 y 501-502). Ninguna de las páginas citadas (4-5 y 69) figura entre ellas.\n- La lista de segmentos y la de mayores operaciones son del texto del informe. Este resultado no incluye cifras de ingresos por área geográfica; esas cifras están en la Nota 1 de los estados financieros, a la que remite el documento en la página 33, y no las he consultado.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "La respuesta cubre todas las geografías del Ground Truth. Incluye Norteamérica (EE. UU. y Canadá), América Latina, Europa, África, Oriente Medio y Asia Meridional, y Asia Pacífico, Australia, Nueva Zelanda y China. Los detalles adicionales sobre las mayores operaciones y los 200 países no contradicen el Ground Truth. No hay cifras que comparar.",
+      "telemetry": {
+        "total_ms": 38824.01,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00735",
+      "doc_name": "PEPSICO_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?",
+      "ground_truth": "No, Pepsico is not involved in material legal battles.",
+      "generated_answer": "## Respuesta\n\nLos fragmentos recuperados no identifican ningún litigio concreto de PepsiCo que se describa como materialmente relevante en FY2022 ni en FY2021. Lo que consta es una declaración genérica de la dirección sobre sus procedimientos judiciales.\n\n### Lo que consta\n\n**1. Item 3, Legal Proceedings (FY2022)**\n- Documento: PEPSICO-2022-10K, revisión FY2022. Fecha de vigor no declarada.\n- Ubicación: breadcrumb devuelto por la herramienta «Preámbulo / Introducción», página 26.\n- Extracto: «management believes that the final outcome of the foregoing will not have a material adverse effect on our financial condition, results of operations or cash flows».\n- Condición de aplicación: no declarada (null).\n- Prelación: nivel 5 (norma). Es el único documento de PepsiCo en el centro.\n\n**2. Factor de riesgo sobre litigios (FY2022)**\n- Misma revisión, página 25: «Potential liabilities and costs from litigation, claims, legal or regulatory proceedings, inquiries or investigations can have an adverse impact on our business.»\n- Es una advertencia genérica de riesgo, no la descripción de un caso concreto.\n\n**3. Plan de pensiones ERISA (páginas 325-326 y 471-473)**\n- Son cláusulas de plazo de prescripción (dos años) y de sede judicial del plan, no procedimientos en curso. No los cuento como litigios.\n\n### Limitaciones\n\n- **Nota de contingencias de PepsiCo:** no apareció en los fragmentos recuperados, ni con búsqueda abierta ni con búsqueda restringida al documento. No puedo afirmar qué procedimientos concretos recoge.\n- **FY2021:** el centro solo contiene el 10-K FY2022 de PepsiCo. No consta ningún dato de 2021 en los fragmentos, así que la parte de FY2021 no puede verificarse.\n- **Páginas degradadas:** el documento tiene LECTURA_DEGRADADA en las páginas 1, 64-67 y 501-502. Si la respuesta dependiera de ellas, no debe darse por inexistente lo que contengan.\n- **Otros documentos:** los fragmentos de AMCOR, 3M y AMD que aparecieron en las búsquedas corresponden a otras compañías y no se han usado.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "El sistema concluye que no se identifica ningún litigio materialmente relevante de PepsiCo en FY2022 (la dirección declara que el resultado final no tendrá efecto adverso material), lo que coincide con la verdad de referencia de que PepsiCo no está involucrada en batallas legales materiales. Añade salvedades sobre FY2021 y la nota de contingencias, pero la conclusión sustantiva es consistente. No hay componente numérico.",
+      "telemetry": {
+        "total_ms": 56852.63,
+        "tool_calls_count": 5,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_01328",
+      "doc_name": "PEPSICO_2022_10K",
+      "question_type": "domain-relevant",
+      "query": "What is the quantity of restructuring costs directly outlined in Pepsico's income statements for FY2022? If restructuring costs are not explicitly outlined then state 0.",
+      "ground_truth": "Pepsico's restructuring costs in FY2022 amounted to $411 million .",
+      "generated_answer": "**Respuesta: 0.** El estado de resultados consolidado de PepsiCo para el ejercicio 2022 no incluye una partida de costes de reestructuración.\n\n**Fuente verificada**\n- **Documento:** PEPSICO-2022-10K, revisión FY2022 («PepsiCo, Inc. Form 10-K Annual Report for the Fiscal Year Ended December 31, 2022»).\n- **Sección:** «Consolidated Statement of Income» (breadcrumb «Preámbulo / Introducción», nodo `PEPSICO-2022-10K#sec-preambulo`).\n- **Página:** 62 (marca ⟦p. 62⟧, fragmento de las páginas 61-62, estado COMPLETO).\n- **Condición de aplicación:** no consta (el campo viene nulo).\n- **Extracto literal de la tabla:** «Gain associated with the Juice Transaction (see Note 13)», «Impairment of intangible assets (see Notes 1 and 4)», «Operating Profit», «Net interest expense and other». Entre ellas no aparece ninguna línea de reestructuración.\n\nLas partidas que sí aparecen en el estado de resultados son «Gain associated with the Juice Transaction» (3.321 millones de dólares de ganancia en 2022) e «Impairment of intangible assets» (3.166 millones). Ninguna de las dos es un coste de reestructuración, y no las he sumado ni tratado como tales.\n\n**Advertencias**\n- Dos búsquedas (semántica y BM25 exacta) devolvieron la misma página 62 y ninguna línea de reestructuración en el estado de resultados.\n- La página 49 contiene una conciliación no-GAAP por acción («Restructuring and impairment char ges», 0,24 dólares por acción en 2022). Es una magnitud por acción dentro de la conciliación de beneficio no-GAAP, no una partida del estado de resultados, así que no la uso para la respuesta. Citada: PEPSICO-2022-10K, FY2022, página 49, estado COMPLETO.\n- El documento tiene páginas con lectura degradada (entre ellas la 64-67). Esas páginas corresponden al estado de flujos de efectivo y de patrimonio, no al estado de resultados, y no he basado en ellas la conclusión.",
+      "correct": false,
+      "abstained": false,
+      "numeric_match": false,
+      "rationale": "El sistema respondió 0 al afirmar que el estado de resultados no incluye una línea de reestructuración, mientras que el Ground Truth indica 411 millones de dólares de costes de reestructuración en FY2022. El valor numérico no coincide y la respuesta no es una abstención.",
+      "telemetry": {
+        "total_ms": 36666.2,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_03620",
+      "doc_name": "PEPSICO_2022_10K",
+      "question_type": "metrics-generated",
+      "query": "What is the FY2022 unadjusted EBITDA less capex for PepsiCo? Define unadjusted EBITDA as unadjusted operating income + depreciation and amortization [from cash flow statement]. Answer in USD millions. Respond to the question by assuming the perspective of an investment analyst who can only use the details shown within the statement of cash flows and the income statement.",
+      "ground_truth": "$9068.00",
+      "generated_answer": "## Resultado\n\nEl EBITDA sin ajustar de FY2022 consta en los datos recuperados: **14.275 USD millones**. No puedo calcular EBITDA menos capex solo con el estado de flujos de caja y la cuenta de resultados, porque la línea de capex de flujos de caja no aparece en los fragmentos devueltos.\n\n## 1. EBITDA sin ajustar (consta)\n\n- **Beneficio operativo (Operating Profit), FY2022: 11.512 USD m.** Fuente: PEPSICO-2022-10K, revisión FY2022, *Consolidated Statement of Income*, p. 62 («Operating Pr ofit | 1 1,512»). Se toma tal como se reporta. Incluye la ganancia por la transacción Juice (-3.321) y el deterioro de intangibles (3.166).\n- **Depreciación y amortización (flujos de caja), FY2022: 2.763 USD m.** Fuente: PEPSICO-2022-10K, revisión FY2022, *Consolidated Statement of Cash Flows*, p. 64 («D e p r e c i a t i o n a n d a m o r t i z a t i o n 2 , 7 6 3»).\n  - **Aviso de contenido:** la página 64 está marcada como LECTURA_DEGRADADA (letras separadas y caracteres ilegibles en el PDF). La cifra es legible en el fragmento, pero conviene verificarla contra el PDF original.\n- **EBITDA sin ajustar = 11.512 + 2.763 = 14.275 USD m.**\n\n## 2. Capex del estado de flujos de caja (no consta)\n\nLa línea de *capital spending* de la sección de inversión del estado de flujos de caja (pp. 64-65) no aparece en ninguno de los fragmentos recuperados. Lo visible de esa sección es «Net Cash Used for Investing Activities (2.430) (3.269) (11.619)» (p. 64-65), sin desglose del capex. Por eso no puedo darte un capex verificado en el estado de flujos de caja.\n\n## 3. Cifras de capex de otras fuentes (no cumplen la restricción)\n\n- **Capital spending total de la nota de segmentos, FY2022: 5.207 USD m.** Fuente: PEPSICO-2022-10K, *Other Division Information*, p. 73. Con esta cifra, EBITDA − capex = 14.275 − 5.207 = **9.068 USD m**. No procede del estado de flujos de caja, así que no cumple la restricción del enunciado. Lo presento solo como referencia.\n- **MD&A:** «net capital spending of $5.0 billion» (p. 53). Es una cifra redondeada y neta, por lo que no la uso.\n\n## Conclusión\n\n- **EBITDA sin ajustar FY2022: 14.275 USD m.** Verificado en los fragmentos, con aviso de lectura degradada en la página 64.\n- **EBITDA − capex según la definición pedida: no consta.** Para completarlo hace falta la línea de *capital spending* de la sección de inversión del estado de flujos de caja (p. 64 del PDF original, página degradada).\n- Si aceptas la cifra de segmentos como sustituto, el resultado sería **9.068 USD m**, pero debe citarse como dato de la nota de segmentos y no del estado de flujos de caja.",
+      "correct": false,
+      "abstained": true,
+      "numeric_match": false,
+      "rationale": "The system computed unadjusted EBITDA correctly (14,275) but declined to give EBITDA less capex as its answer, saying it could not be computed from the cash flow statement and the capex line was missing from the retrieved fragments. It mentioned 9,068 only as an optional reference from the segment note, not as its answer. The figure matches the ground truth, but it was explicitly not committed to as the answer, so this counts as an abstention and not a correct answer.",
+      "telemetry": {
+        "total_ms": 109316.9,
+        "tool_calls_count": 6,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_04481",
+      "doc_name": "PEPSICO_2022_10K",
+      "question_type": "metrics-generated",
+      "query": "What is the FY2022 unadjusted EBITDA % margin for PepsiCo? Calculate unadjusted EBITDA using unadjusted operating income and D&A (from cash flow statement). Give a response to the question by relying on the details shown in the statement of cash flows and the P&L statement.",
+      "ground_truth": "16.5%",
+      "generated_answer": "**Margen EBITDA no ajustado FY2022 de PepsiCo: 16,5 %** (14.275 / 86.392 millones de USD)\n\n**Cálculo (USD millones, año fiscal terminado el 31 de diciembre de 2022)**\n\n| Concepto | Importe | Fuente |\n|---|---|---|\n| Net Revenue (ingresos netos) | 86.392 | Estado de resultados (p. 62) |\n| Operating Profit (beneficio operativo, sin ajustes) | 11.512 | Estado de resultados (p. 62) |\n| Depreciation and amortization (D&A) | 2.763 | Estado de flujos de efectivo (p. 64) |\n| **EBITDA no ajustado** (11.512 + 2.763) | **14.275** | |\n| **Margen EBITDA no ajustado** (14.275 / 86.392) | **16,52 %** | |\n\n**Citas**\n- Estado de resultados: PEPSICO-2022-10K, revisión FY2022, Preámbulo / Introducción, p. 62. Extracto: «Net Revenue | $ | 86,392» y «Operating Pr ofit | | 1 1,512».\n- Estado de flujos de efectivo: PEPSICO-2022-10K, revisión FY2022, Preámbulo / Introducción, p. 64 (marca ⟦p. 64⟧). Extracto: «D e p r e c i a t i o n a n d a m o r t i z a t i o n 2 , 7 6 3».\n- Coherencia interna: la cifra de Net income de flujos de efectivo (8.978) coincide con la del estado de resultados.\n\n**Advertencias**\n1. **Página degradada:** el sistema marca la página 64 del PEPSICO-2022-10K como LECTURA_DEGRADADA. El importe de D&A (2.763) se lee con claridad en el texto extraído, pero conviene verificarlo en el PDF original antes de usarlo en un cálculo definitivo.\n2. **Operating Profit no ajustado:** el beneficio operativo de 11.512 incluye el beneficio de 3.321 por la transacción de Juice y el deterioro de activos intangibles de 3.166, que figuran en el propio estado de resultados. Como se pidió el EBITDA no ajustado, no se han excluido. Si se quisiera un EBITDA ajustado, el resultado sería distinto.\n3. **Alcance de D&A:** se ha usado solo la línea «Depreciation and amortization». No incluye otras partidas no monetarias, como la amortización de activos por arrendamiento operativo (517 en 2022).",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "El sistema calcula EBITDA no ajustado = 11.512 (Operating Profit) + 2.763 (D&A) = 14.275 sobre ingresos de 86.392, resultando en 16,52 %, que coincide con el Ground Truth de 16,5 %. Usa correctamente el beneficio operativo no ajustado y el D&A del estado de flujos de efectivo.",
+      "telemetry": {
+        "total_ms": 30072.59,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00601",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "query": "What drove the reduction in SG&A expense as a percent of net sales in FY2023?",
+      "ground_truth": "Lower marketing expenses and leverage of incentive compensation due to higher sales. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "generated_answer": "**Respuesta:** en los fragmentos recuperados no consta qué causó la reducción del SG&A como porcentaje de las ventas netas en el ejercicio 2023. Sí constan las cifras.\n\n**Cifras (Amcor plc, Annual Report on Form 10-K, ejercicio cerrado el 30 de junio de 2023, revisión FY2023, doc_id AMCOR-10-K-FY2023)**\n\n- Tabla «Two Year Review of Results», p. 29: «Selling, general, and administrative expenses» (1,246) millones de USD, 8,5 % de las ventas netas en 2023, frente a (1,284) millones y 8,8 % en 2022.\n- Ventas netas de 2023: 14.694 millones de USD, frente a 14.544 millones en 2022 (p. 29; el texto de la p. 32 indica que aumentaron 150 millones, un 1 %).\n- Resultado: el SG&A bajó 38 millones de USD en términos absolutos, mientras las ventas netas subieron, lo que reduce el porcentaje en 0,3 puntos.\n\n**Condición de aplicación:** no consta (`condicion_aplicacion` nulo).\n\n**Avisos:**\n- La p. 29 tiene `aviso_contenido` LECTURA_DEGRADADA (páginas degradadas del PDF). La fila de SG&A es legible, pero conviene verificarla en el PDF original.\n- Los fragmentos de la p. 32 mencionan «unfavorable SG&A and other costs of (4%)» dentro del análisis del Adjusted EBIT. Ese dato describe un efecto negativo sobre el beneficio ajustado, no una causa de la reducción del porcentaje, y no lo uso como explicación.\n- En la p. 30 aparece una referencia general a «driving costs out of our business», sin vincularla al SG&A. No la atribuyo a esa partida.\n\n**Siguiente paso propuesto:** leer la sección de resultados de operaciones (MD&A) completa con `stair_navigate_toc` y `stair_get_subtree_context` sobre AMCOR-10-K-FY2023, donde podría estar el análisis del SG&A. Si el operador confirma que la pregunta se refiere a otra empresa o documento, indíquelo para repetir la búsqueda.",
+      "correct": false,
+      "abstained": true,
+      "numeric_match": false,
+      "rationale": "El sistema no da la causa. Dice que los fragmentos no la recogen y solo aporta cifras de SG&A de Amcor (ejercicio cerrado el 30/06/2023). El Ground Truth atribuye la reducción a menores gastos de marketing y al apalancamiento de la compensación por incentivos gracias a mayores ventas, y habla de un ejercicio cerrado el 28/01/2023. No coincide en causa ni en empresa o periodo.",
+      "telemetry": {
+        "total_ms": 84280.57,
+        "tool_calls_count": 5,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00603",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "query": "What drove the increase in Ulta Beauty's merchandise inventories balance at end of FY2023?",
+      "ground_truth": "Increase in Merchandise inventories balance was driven by the opening of 47 new stores. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "generated_answer": "**No consta en el centro la causa del aumento del inventario al cierre del ejercicio fiscal 2023.** El único documento de Ulta Beauty es el comunicado de resultados del cuarto trimestre y del ejercicio fiscal 2022 (cierre el 28 de enero de 2023). Lo que sigue responde al aumento del inventario al cierre del ejercicio fiscal 2022, que es el dato más cercano que contiene el centro.\n\n**Causas citadas por el documento**\n\nEl documento atribuye el aumento de las existencias netas de mercancías (de 1.500 millones a 1.600 millones de dólares, un incremento de 104,2 millones) principalmente a tres factores:\n\n1. **Apertura de 47 tiendas nuevas** desde el 29 de enero de 2022.\n2. **Inventario para el lanzamiento de nuevas marcas y la expansión de marcas existentes.**\n3. **Aumentos en el coste del inventario.**\n\nEl texto literal en inglés dice: «The $104.2 million increase was primarily due to the opening of 47 new stores since January 29, 2022, inventory to support new brand launches and brand expansions, and inventory cost increases.»\n\nEl documento no desglosa cuantitativamente la contribución de cada factor.\n\n**Cita**\n- Documento: ULTABEAUTY-2023Q4-EARNINGS, revisión Rev. 00 (sin conflicto de prelación; nivel 3, procedimiento general).\n- Título: «Ulta Beauty Announces Fourth Quarter and Fiscal 2022 Results».\n- Apartado: «Balance Sheet» (breadcrumb: Ulta Beauty Announces Fourth Quarter Fiscal 2022 Results).\n- Página: 3.\n- Fecha de vigor: no declarada. Condición de aplicación: no declarada (null).\n\n**Aviso de contenido:** el documento tiene páginas con lectura degradada (1 y 6 a 9). El fragmento de la página 3 que contiene esta explicación figura como COMPLETO, por lo que su texto es fiable. Las cifras del balance de las páginas 7 y 8 están en páginas degradadas y no se han usado.",
+      "correct": true,
+      "abstained": false,
+      "numeric_match": true,
+      "rationale": "El sistema atribuye el aumento del inventario a la apertura de 47 tiendas nuevas (más lanzamientos de marcas y aumentos de coste), lo que coincide con la causa del Ground Truth. Además, identifica correctamente que el año 'FY2023' corresponde al ejercicio cerrado el 28 de enero de 2023 (fiscal 2022 para Ulta), igual que el supuesto del Ground Truth. Los factores adicionales no contradicen la respuesta oficial.",
+      "telemetry": {
+        "total_ms": 42692.88,
+        "tool_calls_count": 4,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00605",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "query": "What percent of Ulta Beauty's total spend on stock repurchases for FY 2023 occurred in Q4 of FY2023?",
+      "ground_truth": "36%. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "generated_answer": "## No consta el dato de FY2023\n\nEl centro `ext_financebench_v1` no contiene el informe de resultados del ejercicio fiscal 2023 de Ulta Beauty. Las búsquedas (en todo el corpus, sin restringir a documento) y el catálogo solo devuelven el comunicado de resultados del cuarto trimestre del **ejercicio fiscal 2022**. Ese documento aparece en el catálogo con `doc_id` ULTABEAUTY-2023Q4-EARNINGS por la fecha de publicación (marzo de 2023), pero su contenido es del FY2022.\n\nPor ello no puedo calcular el porcentaje pedido para FY2023.\n\n## Dato más cercano disponible (FY2022)\n\nFuente: ULTABEAUTY-2023Q4-EARNINGS, revisión Rev. 00, «Ulta Beauty Announces Fourth Quarter and Fiscal 2022 Results», sección *Share Repurchase Program*, página 3 (estado COMPLETO en ese fragmento). Condición de aplicación: no declarada (null). Fecha de vigor: no declarada.\n\n- Cuarto trimestre del FY2022: «the Company repurchased 722,457 shares of its common stock at a cost of $328.1 million».\n- Ejercicio completo FY2022: «During fiscal 2022, the Company repurchased 2.2 million shares of its common stock at a cost of $900.0 million».\n\nCon esas cifras, el cuarto trimestre representa **aproximadamente el 36,5 %** del gasto total en recompra de acciones del FY2022 (328,1 / 900,0). Es un cálculo mío sobre cifras del FY2022, no sobre el FY2023 que se pregunta.\n\nCorroboración: el estado de flujos de efectivo (página 8) recoge «Repurchase of common shares» por (900.033) miles de dólares para el FY2022, en línea con los 900,0 millones del texto. Esa página tiene marcas de lectura degradada, así que lo uso solo como referencia secundaria.\n\n## Lo que haría falta\n\nPara responder la pregunta tal como está formulada, hace falta el informe de resultados del cuarto trimestre del FY2023 de Ulta Beauty, o el formulario 10-K de ese ejercicio, cargado en el centro.",
+      "correct": false,
+      "abstained": true,
+      "numeric_match": true,
+      "rationale": "El sistema dice que no puede responder para el FY2023 y no se compromete con ninguna cifra. Solo ofrece como 'dato más cercano' el cálculo del FY2022 (328,1/900,0 ≈ 36,5 %). Ese periodo es el año terminado el 28-ene-2023 que el Ground Truth toma como FY2023, y la cifra coincide con el 36 % dentro del redondeo. Como la respuesta final es una abstención, no cuenta como correcta.",
+      "telemetry": {
+        "total_ms": 39655.67,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "financebench_id_00606",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "query": "Did Ulta Beauty's wages expense as a percent of net sales increase or decrease in FY2023?",
+      "ground_truth": "Wages expense as a percent of net sales increased in FY2023. The answer here assumes FY2023 refers to the 12 months ended on January 28, 2023 (although the company refers to this period as its fiscal 2022.",
+      "generated_answer": "**No consta en el centro de conocimiento** si el gasto en salarios de Ulta Beauty, expresado como porcentaje de las ventas netas, aumentó o disminuyó en el ejercicio 2023.\n\n**Lo que sí consta**\n\nEl único documento de Ulta Beauty del centro es el comunicado de resultados del cuarto trimestre y del ejercicio fiscal 2022 (`ULTABEAUTY-2023Q4-EARNINGS`, Rev. 00, fecha de vigor no declarada). Trata el ejercicio fiscal 2022, no el 2023. Lo que aporta sobre personal de tienda es:\n\n- En el cuarto trimestre de 2022, los gastos SG&A bajaron al 23,6 % de las ventas netas (23,8 % en el mismo trimestre de 2021). La reducción se atribuye principalmente al apalancamiento de los gastos de marketing y de la compensación por incentivos, compensado en parte por el «deleverage of store payroll and benefits due to wage investments» (página 2, condición de aplicación: no declarada).\n- En el ejercicio fiscal 2022 completo, los gastos SG&A bajaron al 23,5 % de las ventas netas (23,9 % en el ejercicio 2021). El texto lo atribuye sobre todo a un menor gasto en marketing y al apalancamiento de la compensación por incentivos, parcialmente compensado por el «deleverage of store payroll and benefits due to wage investments» (página 2).\n\nEl documento no cuantifica los salarios de tienda como porcentaje de las ventas netas, ni para 2022 ni para 2023. La expresión «deleverage» indica, en términos contables, que ese coste pesó más sobre las ventas; esto es una interpretación mía, no un dato del documento.\n\n**Limitaciones de la búsqueda**\n\n- Las páginas 1 y 6 a 9 del documento tienen lectura degradada (LECTURA_DEGRADADA). La tabla SG&A de la página 6 está afectada, así que sus cifras no son fiables. La conclusión anterior se apoya en el texto narrativo de la página 2, que está completo.\n- Las demás fuentes del centro (3M, Amcor, AMD, MGM, PepsiCo, Form 8-K) no son de Ulta Beauty.\n\nPara responder al ejercicio 2023 hace falta el informe anual de Ulta Beauty de ese ejercicio, que no figura en el centro.",
+      "correct": false,
+      "abstained": true,
+      "numeric_match": false,
+      "rationale": "El sistema se abstiene ('No consta en el centro de conocimiento') y no da una respuesta definitiva. La verdad de referencia es que el gasto en salarios como porcentaje de las ventas netas aumentó (ejercicio terminado el 28 de enero de 2023, el fiscal 2022 de Ulta). El sistema encontró el documento correcto y citó el 'deleverage of store payroll and benefits due to wage investments', que apunta a un aumento, pero lo descartó como interpretación propia y no concluyó que aumentó.",
+      "telemetry": {
+        "total_ms": 37639.68,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    }
+  ]
+}

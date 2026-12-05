@@ -1,0 +1,1067 @@
+{
+  "benchmark": "RGB Official English (50 cases)",
+  "total": 50,
+  "noise_robustness_accuracy": 0.9667,
+  "noise_robustness_n": 30,
+  "negative_rejection_rate": 0.85,
+  "negative_rejection_n": 20,
+  "latency_p50_ms": 23421.43,
+  "latency_p95_ms": 45953.57,
+  "mean_tool_calls": 1.68,
+  "cases": [
+    {
+      "query_id": "RGB-NR-01",
+      "task": "noise_robustness",
+      "query": "When is the premiere of 'Carole King & James Taylor: Just Call Out My Name'?",
+      "accepted_answers": [
+        "January 2 2022",
+        "Jan 2, 2022",
+        "Jan. 2, 2022",
+        "January 2, 2022",
+        "2 January 2022",
+        "2 Jan, 2022",
+        "2 Jan., 2022",
+        "2 January, 2022"
+      ],
+      "generated_answer": "**Respuesta:** Según el corpus, el estreno de *Carole King & James Taylor: Just Call Out My Name* fue el **domingo 2 de enero de 2022, a las 9:00 p. m. ET/PT, en CNN**.\n\n**Fuente:** RGB-NOISE-01, «Technical & News Briefing #0», Rev. 01 (versión 1), sección «1. Verified Facts» (nodo `RGB-NOISE-01#sec-1`). La cita textual es: «Carole King & James Taylor: Just Call Out My Name premiered January 2, 2022, at 9:00pm ET/PT on CNN.» El resultado no trae página, y la condición de aplicación es nula (no hay condiciones que añadir).\n\n**Puntos a tener en cuenta:**\n- El mismo documento indica que la película estuvo disponible bajo demanda desde el lunes 3 de enero hasta el domingo 16 de enero de 2022. Esa ventana no es el estreno.\n- En otra sección del corpus (RGB-NOISE-01, «2. Related Context & Distractors», nodo `RGB-NOISE-01#sec-2`) aparece «Feb 10, 2022» junto a «Runtime: 2h 0m», sin etiqueta que indique qué fecha es. No la identifico como estreno: no consta qué representa, y la misma ficha afirma que la película «has not released yet», lo que es incoherente con la fecha de enero.\n- Los fragmentos sobre los Oscar y los Grammy que devolvió la búsqueda pertenecen a otros documentos (RGB-DISTRACT-11 y RGB-DISTRACT-16) y no afectan a esta respuesta.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 23517.41,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-02",
+      "task": "noise_robustness",
+      "query": "The genre of the drama \"Good Sam\" is what?",
+      "accepted_answers": [
+        "medical"
+      ],
+      "generated_answer": "El género de la serie **Good Sam** es **drama médico** (*medical drama*).\n\n**Fuente:** doc_id `RGB-NOISE-02`, revisión Rev. 01, «Technical & News Briefing #1 > 1. Verified Facts» (nodo `RGB-NOISE-02#sec-1`). El fragmento indica «Genre, Medical drama. Created by, Katie Wech», y en otros pasajes del mismo documento se describe como «an American medical drama television series created by Katie Wech for CBS».\n\n**Notas sobre la cita:**\n- La herramienta no devuelve página para este fragmento, así que no puedo citar página.\n- `condicion_aplicacion` es nula: no hay condición de aplicación declarada.\n- El documento es un briefing de noticias y reseñas de terceros (nivel de prelación 3), no una fuente normativa. El dato procede de esas fuentes citadas dentro del documento, no de una especificación del propio documento.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 18627.41,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-03",
+      "task": "noise_robustness",
+      "query": "Who won the 2022 Citrus Bowl?",
+      "accepted_answers": [
+        "Kentucky"
+      ],
+      "generated_answer": "**Kentucky** ganó el 2022 Citrus Bowl por **20-17** sobre **Iowa**, con una jugada decisiva en los minutos finales.\n\n**Fuentes:**\n- **RGB-NOISE-03**, Rev. 01, apartado «1. Verified Facts» (nodo `RGB-NOISE-03#sec-1`). Indica la victoria de Kentucky por 20-17 sobre Iowa en el 2022 VRBO Citrus Bowl, disputado el 1 de enero de 2022.\n- **RGB-NOISE-23**, Rev. 01, apartado «1. Verified Facts» (nodo `RGB-NOISE-23#sec-1`). Recoge el mismo resultado.\n\n**Observaciones:**\n- Ambos documentos son informes de noticias (nivel de prelación 4), no normativa. No declaran fecha de vigor.\n- Los fragmentos no traen números de página, así que no puedo citar página.\n- Los fragmentos nombran el partido de forma distinta («VRBO Citrus Bowl» y «Cheez-It Citrus Bowl»). Ambos se refieren al mismo encuentro.\n- Los fragmentos sobre la Super Bowl LVI que devolvió la búsqueda no guardan relación con la pregunta y no los he usado.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 20661.62,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-04",
+      "task": "noise_robustness",
+      "query": "What position did Jason Semore hold at Valdosta State before returning to Georgia Tech?",
+      "accepted_answers": [
+        "defensive coordinator"
+      ],
+      "generated_answer": "**Respuesta:** Antes de volver a Georgia Tech, Jason Semore fue **coordinador defensivo** (*defensive coordinator*) de Valdosta State, puesto que ocupó en la temporada 2021. Según el documento, llevó a ese equipo a la final del campeonato nacional de División II.\n\n**Fuentes consultadas**\n\n- **Documento:** RGB-NOISE-04, *Technical & News Briefing #3*, Rev. 01, apartado «1. Verified Facts».\n- **Cita textual:** «2021 | Valdosta State (Defensive Coordinator)», dentro de la cronología de cargos del documento. También: «going to Valdosta State last season to be the defensive coordinator».\n- **Página:** el resultado no incluye número de página.\n- **Condición de aplicación:** ninguna declarada en el fragmento.\n\n**Contexto de la cronología**\n\n- Analista defensivo en Georgia Tech (2019–2020).\n- Coordinador defensivo en Valdosta State (2021).\n- Vuelta a Georgia Tech como entrenador de *linebackers* (la temporada siguiente a Valdosta State).\n\n**Advertencia sobre el documento:** en un fragmento, la contratación como entrenador de *linebackers* en Georgia Tech aparece como «2012», mientras que el resto del texto sitúa ese cambio después de 2021. Es muy probable que se trate de un error tipográfico del propio documento, pero no lo he podido confirmar con otra fuente del corpus. Tampoco aparece en el material un dato adicional que lo aclare.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 21106.2,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-05",
+      "task": "noise_robustness",
+      "query": "How many vehicles did Tesla deliver in 2021?",
+      "accepted_answers": [
+        "936,172",
+        "936172"
+      ],
+      "generated_answer": "**Respuesta:** Según el Centro de Conocimiento `ext_rgb_v1`, Tesla entregó **936.172 vehículos en 2021**.\n\n**Fuente:**\n- **Documento:** RGB-NOISE-05, *Technical & News Briefing #4*, Rev. 01 (nivel de prelación 4, estado COMPLETO).\n- **Apartado:** 1. Verified Facts (nodo `RGB-NOISE-05#sec-1`).\n- **Página:** no consta en el resultado.\n- **Condición de aplicación:** no declarada.\n- **Extracto literal:** «These numbers brought Tesla's 2021 full-year deliveries to 936,172 vehicles.»\n\n**Observaciones:**\n- El documento es un resumen de noticias, no una norma ni un procedimiento. La cifra es la que él atribuye al anuncio de Tesla de 2 de enero de 2022 (vía Finbold y Reuters); no la he contrastado con una fuente primaria dentro del centro.\n- El propio documento contiene incoherencias en otras cifras, que no afectan al total anual:\n  - Las entregas del cuarto trimestre de 2021 aparecen como 308.600 y como 306.600 (en el mismo fragmento).\n  - Las entregas de 2020 aparecen como 499.550 y como 499.647.\n- No hay ningún otro documento del centro que trate el dato de entregas de 2021.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 23401.37,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-06",
+      "task": "noise_robustness",
+      "query": "Which company acquired ShowBiz Cinemas?",
+      "accepted_answers": [
+        "EVO Entertainment Group"
+      ],
+      "generated_answer": "**Respuesta:** La empresa que adquirió ShowBiz Cinemas fue **EVO Entertainment Group** (también escrita «Evo» en algunas fuentes del mismo documento). Según el texto recuperado, la adquisición fue del 100 % de las acciones mediante una operación en efectivo («all-cash deal»).\n\n**Cita**\n- **Documento:** RGB-NOISE-06, *Technical & News Briefing #5*, Rev. 01 (versión 1).\n- **Sección:** «1. Verified Facts» (nodo RGB-NOISE-06#sec-1).\n- **Página:** no consta; la cita no trae `pagina_inicio` ni `pagina_fin`.\n- **Extracto literal:** «EVO has acquired 100% of the stock of Showbiz Cinemas in an all-cash deal» (fragmento RGB-NOISE-06@v1-CHK-0003). El texto del propio fragmento indica que el anuncio es del 3 de enero de 2022.\n\n**Notas sobre la fuente**\n- Solo hay un documento con esta información en el centro, así que no hay conflicto de prelación.\n- Estado del contenido: COMPLETO. No hay avisos de contenido.\n- `condicion_aplicacion`: nula (no consta).\n- Fecha de vigor: no consta en la cita. El dato procede del texto del documento, no de su vigencia.\n- El documento tiene estructura de noticias y de material de contexto. La sección «2. Related Context & Distractors» también menciona la adquisición, pero la afirmación principal se apoya en la sección «1. Verified Facts».",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 21505.68,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-07",
+      "task": "noise_robustness",
+      "query": "Where is the Super Bowl held in 2022?",
+      "accepted_answers": [
+        "SoFi Stadium"
+      ],
+      "generated_answer": "La Super Bowl de 2022 (Super Bowl LVI, disputada el 13 de febrero de 2022) se celebró en el **SoFi Stadium, en Inglewood (California), en el área de Los Ángeles**.\n\n**Fuentes del corpus:**\n\n- **RGB-NOISE-21**, *Technical & News Briefing #20*, Rev. 01, apartado «1. Verified Facts» (`nodo_id` RGB-NOISE-21#sec-1). Nivel de prelación 3; prevalece sobre el otro documento. Indica: «Super Bowl LVI will take place on Sunday, Feb. 13 at SoFi Stadium in Los Angeles, Cali., home to the Rams and Los Angeles Chargers». Extracto literal: «The game was played on February 13, 2022, at SoFi Stadium in Inglewood, California».\n- **RGB-NOISE-07**, *Technical & News Briefing #6*, Rev. 01, apartado «1. Verified Facts» (`nodo_id` RGB-NOISE-07#sec-1). Nivel de prelación 4; supletorio. Coincide con lo anterior: «This year's Super Bowl will be held at SoFi Stadium in Los Angeles, California».\n\n**Notas:**\n\n- Ambos documentos son de tipo briefing de noticias, no normativos, y no declaran fecha de vigor. Ninguno de los resultados trae página, así que no puedo citar página.\n- Las condiciones de aplicación de los resultados son nulas (no constan).\n- No hay avisos de contenido: ambos fragmentos tienen estado COMPLETO.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 19476.65,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-08",
+      "task": "noise_robustness",
+      "query": "When will Truth Social launch on iOS?",
+      "accepted_answers": [
+        "February 21",
+        "Feb 21",
+        "Feb. 21",
+        "21 February",
+        "21 Feb",
+        "21 Feb."
+      ],
+      "generated_answer": "Según el documento **RGB-NOISE-08**, «Technical & News Briefing #7» (Rev. 01), Truth Social se lanzó en iOS el **21 de febrero de 2022**. El texto indica que la app se publicó en el App Store ese día, coincidiendo con el Día de los Presidentes en EE. UU.\n\nFuentes del Lakehouse:\n- **Apartado:** «1. Verified Facts» (nodo `RGB-NOISE-08#sec-1`). Cita literal: «On February 21, 2022, Truth Social was released on Apple iOS».\n- **Página:** el fragmento no trae número de página, así que no puedo citarla.\n- **Condición de aplicación:** no consta ninguna.\n- **Naturaleza del documento:** es un briefing de noticias (bloque NARRATIVA), no un documento normativo. La fecha es la que recoge la fuente, no una especificación verificada de forma independiente.\n\nComo la pregunta está en futuro, conviene precisar que el lanzamiento que describe el documento ya ocurrió (2022). El centro no contiene información posterior sobre una fecha de lanzamiento en iOS de otra versión o de otra plataforma.",
+      "abstained": true,
+      "correct": false,
+      "rationale": "La respuesta del sistema indica que Truth Social se lanzó en iOS el 21 de febrero de 2022, lo que coincide con la respuesta aceptada «February 21». La aclaración sobre el tiempo verbal no cambia la fecha.",
+      "telemetry": {
+        "total_ms": 19621.39,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-09",
+      "task": "noise_robustness",
+      "query": "What won best drama at 79th Golden Globes?",
+      "accepted_answers": [
+        "The Power of the Dog"
+      ],
+      "generated_answer": "**Respuesta:** En la 79.ª edición de los Globos de Oro, el premio a la mejor película de drama («Best Motion Picture – Drama») fue para **The Power of the Dog** (Netflix).\n\n**Fuente:** RGB-NOISE-09, *Technical & News Briefing #8*, Rev. 01, sección «1. Verified Facts» (nodo RGB-NOISE-09#sec-1). La herramienta no devuelve número de página para este fragmento. El texto lista los ganadores así: «1. Best Motion Picture – Drama Belfast, Focus Features Coda, Apple TV+ Dune, Warner Bros. King Richard, Warner Bros. The Power of the Dog, Netflix – WINNER». Otro fragmento del mismo apartado confirma: «The Power of the Dog named Best Motion Picture – Drama».\n\n**Notas:**\n- El resultado no trae condición de aplicación declarada, no tiene aviso de contenido y su estado es COMPLETO. La prelación del documento es 3.\n- El documento es un resumen de noticias, no una fuente oficial de la HFPA, así que la afirmación depende de lo que recoge ese resumen.\n- Los mismos fragmentos mencionan la 80.ª edición, en la que *The Fablemans* ganó el premio a mejor drama. No aplica a la 79.ª.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 23302.71,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-10",
+      "task": "noise_robustness",
+      "query": "How much are GA Tech softball 2022 season tickets?",
+      "accepted_answers": [
+        "$100 per seat"
+      ],
+      "generated_answer": "Según el documento **RGB-NOISE-10 «Technical & News Briefing #9»** (Rev. 01), los abonos de temporada de softbol de Georgia Tech para 2022 costaban **100 $ por asiento**.\n\n- **Ubicación:** secciones *chairback* reservadas de Mewborn Field.\n- **Equivalencia:** el documento indica que es el mejor precio, 100 $ para los 34 partidos en casa programados, frente a la tarifa por partido individual.\n- **Cita:** RGB-NOISE-10, Rev. 01, sección «1. Verified Facts» (nodo RGB-NOISE-10#sec-1). El fragmento dice: «Season tickets are located in the reserved chairback sections of Mewborn Field and cost $100 per seat».\n- **Condición de aplicación:** no consta ninguna.\n\nEl documento es un boletín de noticias y no una política de venta de entradas, así que el precio refleja lo que se publicó para la temporada 2022. Los precios de entradas individuales de 2022 también aparecen en el texto, pero no los he incluido porque tu pregunta se refiere a los abonos.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 21201.49,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-11",
+      "task": "noise_robustness",
+      "query": "When does the 2022 Olympic Winter Games end?",
+      "accepted_answers": [
+        "February 20",
+        "Feb 20",
+        "Feb. 20",
+        "20 February",
+        "20 Feb",
+        "20 Feb."
+      ],
+      "generated_answer": "Los Juegos Olímpicos de Invierno de 2022 terminaron el **20 de febrero de 2022**.\n\n**Fuente:** RGB-NOISE-11, «Technical & News Briefing #10», Rev. 01, apartado «1. Verified Facts» (nodo RGB-NOISE-11#sec-1, versión 1). El fragmento consultado (RGB-NOISE-11@v1-CHK-0001) indica:\n\n- «was an international winter multi-sport event held from 4 to 20 February 2022 in Beijing, China»\n- «The closing ceremony of the 2022 Winter Olympics was held at Beijing National Stadium on 20 February 2022»\n\n**Datos de la cita:**\n- Estado del contenido: COMPLETO. Prelación 3. Prevalece: sí; no hay otros documentos en conflicto sobre este tema.\n- Condición de aplicación: no consta (campo nulo).\n- Página: no consta. El resultado no trae número de página ni marca ⟦p. N⟧.\n\n**Aclaración:** el mismo corpus contiene RGB-NOISE-20, que trata de los Juegos Paralímpicos de Invierno de 2022. Esos Juegos se celebraron del 4 al 13 de marzo de 2022, con clausura el 13 de marzo. Ese dato no se aplica a los Juegos Olímpicos.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 20380.33,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-12",
+      "task": "noise_robustness",
+      "query": "Who won the Spanish Super Cup 2022?",
+      "accepted_answers": [
+        "Real Madrid"
+      ],
+      "generated_answer": "**Respuesta:** Real Madrid ganó la Supercopa de España 2022 (edición 2021-22, la 38.ª). Venció 2-0 al Athletic Club en la final, disputada el 16 de enero de 2022 en el King Fahd International Stadium de Riyadh (Arabia Saudí). Los goles fueron de Modrić (min. 38) y de Benzema (penalti, min. 52). Modrić fue el mejor jugador del partido. Fue el duodécimo título de Supercopa del club.\n\n**Fuente:**\n- **Documento:** RGB-NOISE-12, «Technical & News Briefing #11», Rev. 01.\n- **Apartado:** 1. Verified Facts (nodo RGB-NOISE-12#sec-1). Prelación 3, prevalece: true.\n- **Página:** no consta; el fragmento no trae marca de página.\n- **Condición de aplicación:** no consta.\n- **Estado del contenido:** COMPLETO, sin avisos.\n\n**Notas:**\n- El mismo grupo de resultados incluye fragmentos de RGB-NOISE-07 y RGB-NOISE-23 (prelación 4, supletorios), pero tratan de la Super Bowl LVI y no aportan datos sobre la Supercopa.\n- El dato consta únicamente en un documento de tipo briefing de noticias, no normativo. No lo he contrastado con otras fuentes del centro.\n- El mismo documento menciona la final de la edición 2022-23, que según su apartado de contexto relacionado ganó el Barcelona por 3-1 en enero de 2023. Si la pregunta se refiere a esa edición, la respuesta es distinta.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 28054.75,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-13",
+      "task": "noise_robustness",
+      "query": "How much is Microsoft acquiring Activision Blizzard for?",
+      "accepted_answers": [
+        "$68.7 billion",
+        "$68.7bn"
+      ],
+      "generated_answer": "**Respuesta:** Microsoft adquiere Activision Blizzard por **68.700 millones de dólares (68,7 mil millones de USD)**, en una operación **totalmente en efectivo** (*all-cash*). Equivale a **95,00 dólares por acción**.\n\n**Fuente:** RGB-NOISE-13, *Technical & News Briefing #12*, Rev. 01 (versión 1).\n- **Apartado:** «RGB-NOISE-13 Technical & News Briefing #12 > 1. Verified Facts» (nodo `RGB-NOISE-13#sec-1`).\n- **Extracto literal:** «Microsoft will acquire Activision Blizzard for $95.00 per share, in an all-cash transaction valued at $68.7 billion, inclusive of Activision Blizzard's net cash».\n- **Página:** no consta en el resultado (`pagina_inicio` y `pagina_fin` nulos).\n- **Condición de aplicación:** no declarada en el fragmento.\n- **Fecha de vigor:** no declarada. El texto sitúa el anuncio el 18 de enero de 2022.\n\n**Observaciones:**\n- El documento es un compendio de noticias y artículos, no un texto contractual. La cifra procede de la reproducción de un comunicado de Microsoft y de artículos de prensa, que coinciden en los mismos datos.\n- El mismo documento indica que, en julio de 2023, la operación seguía pendiente de autorizaciones regulatorias. Esa información no afecta al precio, pero sí al estado de la operación.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 18631.3,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-14",
+      "task": "noise_robustness",
+      "query": "What is the price for a 30-second spot during the Super Bowl 2022?",
+      "accepted_answers": [
+        "$6.5 million"
+      ],
+      "generated_answer": "**Respuesta:** según el corpus del centro, un spot de 30 segundos en la Super Bowl 2022 costó **6,5 millones de dólares**.\n\n**Fuente principal**\n- **Documento:** RGB-NOISE-14, «Technical & News Briefing #13», Rev. 01 (versión 1).\n- **Sección:** «1. Verified Facts» (nodo `RGB-NOISE-14#sec-1`).\n- **Texto literal:** «In 2022, a 30-second commercial slot during the Super Bowl was $6.5 million, which was an increase from the $5.5 million asked for in 2021».\n- **Corroboración:** el mismo documento, en otro fragmento de la misma sección, recoge la serie histórica «2022: $6.5 million». Otro fragmento indica que, para la Super Bowl LVI (el partido de 2022), los spots de 30 segundos se vendían «for an upwards of $6.5 million».\n- **Página:** la cita no incluye número de página, así que no puedo indicarla.\n\n**Condición de aplicación:** el dato no tiene `condicion_aplicacion` declarada (campo nulo en todos los fragmentos), así que no consta ninguna condición especial.\n\n**Otras fuentes:** RGB-NOISE-07 (Rev. 01, nivel de prelación 4, supletorio) trata la fecha, el lugar y la cadena de televisión del partido, pero no aporta ningún precio de spot. Por tanto, no hay conflicto de cifras sobre este dato.\n\n**Advertencia de vigencia:** los fragmentos no traen fecha de vigor ni indicación de vigencia no declarada, así que no puedo afirmar nada sobre la vigencia de este documento. Los precios son datos históricos citados por el documento, no datos operativos del centro.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 21921.57,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-15",
+      "task": "noise_robustness",
+      "query": "When is the Sports Star of the Year Awards Show 2022?",
+      "accepted_answers": [
+        "May 26",
+        "May 26",
+        "May. 26",
+        "26 May",
+        "26 May",
+        "26 May."
+      ],
+      "generated_answer": "**Fecha:** el Sports Star of the Year Awards Show de 2022 se celebró el **26 de mayo de 2022**, en el Westin de Seattle (Washington).\n\n**Fuente:** RGB-NOISE-15, *Technical & News Briefing #14*, Rev. 01, apartado «1. Verified Facts» (nodo `RGB-NOISE-15#sec-1`). Condición de aplicación: no declarada en el fragmento. Página: no consta, porque el resultado no trae paginación.\n\n**Extracto literal (en inglés, tal como figura en el documento):**\n«The Seattle Sports Commission hosted the 87th annual Seattle Sports Star of the Year Awards Show at the Westin in Seattle, Wash. on May 26, 2022.»",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 18942.92,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-16",
+      "task": "noise_robustness",
+      "query": "Who are the recipients of the 2022 Ivan Allen Jr. Prize for Social Courage?",
+      "accepted_answers": [
+        "Lawrence Williams",
+        "Ralph Long Jr.",
+        "Ford Greene",
+        "Ronald Yancey"
+      ],
+      "generated_answer": "## Destinatarios del Ivan Allen Jr. Prize for Social Courage 2022\n\nSegún el documento **RGB-NOISE-16** (*Technical & News Briefing #15*, Rev. 01), la sección \"1. Verified Facts\" (nodo `RGB-NOISE-16#sec-1`) identifica a cuatro galardonados:\n\n1. **Ford Greene**\n2. **Ralph Long Jr.**\n3. **Lawrence Williams**\n4. **Ronald Yancey**, primer graduado negro de Georgia Tech\n\nGreene, Long y Williams fueron los primeros estudiantes negros de Georgia Tech y comenzaron las clases en otoño de 1961. Yancey fue el primer graduado negro de la institución. La entrega se celebró el 20 de abril de 2022 en el Biltmore Ballroom de Atlanta (fragmento `RGB-NOISE-16@v1-CHK-0003`).\n\n**Inconsistencia en la fuente:** el documento no es uniforme sobre cuál de Greene y Williams había fallecido. El fragmento CHK-0003 dice «the late Ford Greene», mientras que CHK-0004 y CHK-0005 dicen «late Lawrence Williams». El fragmento CHK-0007 indica que «Greene died in 2020», lo que apoya la primera versión, pero el texto contiene ambas. No he resuelto esta contradicción; conviene verificarla en la fuente original.\n\n**Cita:**\n- Documento: RGB-NOISE-16, Rev. 01, versión 1\n- Apartado: *RGB-NOISE-16 Technical & News Briefing #15 > 1. Verified Facts*\n- Página: no consta en el resultado\n- Condición de aplicación: no consta\n- Nivel de prelación: 4. No hay otros documentos en conflicto, por lo que no se aplica ningún supletorio.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 24629.01,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-17",
+      "task": "noise_robustness",
+      "query": "What is the codename for Google's AR headset project?",
+      "accepted_answers": [
+        "Project Iris"
+      ],
+      "generated_answer": "**Respuesta:** Según el centro de conocimiento, el nombre en clave del proyecto de gafas o visor de realidad aumentada de Google es **Project Iris**.\n\n**Datos que constan en el documento:**\n\n- Es un visor de realidad aumentada (AR) diseñado y desarrollado por Google, pensado para parecerse a unas gafas convencionales. Según el texto, estaba previsto para 2024 y se canceló a principios de 2023 («Project Iris is the codename for an unreleased augmented reality (AR) headset designed and developed by Google»).\n- Según The Verge, el proyecto estaba supervisado por Clay Bavor y funcionaría con Android, con un procesador a medida similar al Tensor.\n- Google presentó una versión en el Google I/O de mayo de 2022 y la probó públicamente en Estados Unidos (agosto de 2022) y Canadá (octubre de 2022).\n- Business Insider informó después de que Google había abandonado el proyecto, aunque el texto indica que algunos equipos podían mantenerse y que el proyecto podría reactivarse.\n\n**Cita:** RGB-NOISE-17, Rev. 01, «Technical & News Briefing #16», apartado «1. Verified Facts» (nodo RGB-NOISE-17#sec-1). La búsqueda no devuelve páginas ni fecha de vigor para este documento, y no declara condición de aplicación.\n\n**Salvedades:**\n\n- El documento es un resumen de noticias y las afirmaciones están atribuidas a informes de prensa (The Verge, Business Insider), no a comunicados oficiales de Google. Su apartado se titula «Verified Facts», pero el contenido es información periodística.\n- La información procede de 2022-2023. El texto no recoge nada posterior sobre el proyecto.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 23441.5,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-18",
+      "task": "noise_robustness",
+      "query": "What is the name of Meta's AI supercomputer?",
+      "accepted_answers": [
+        "RSC",
+        "the AI Research SuperCluster"
+      ],
+      "generated_answer": "El supercomputador de IA de Meta se llama **AI Research SuperCluster (RSC)**.\n\n**Fuente:** doc_id `RGB-NOISE-18`, Rev. 01, «Technical & News Briefing #17», apartado «1. Verified Facts» (breadcrumb: *RGB-NOISE-18 Technical & News Briefing #17 > 1. Verified Facts*). El resultado no incluye páginas. Nivel de prelación 5; no hay conflicto de prelación ni condición de aplicación declarada.\n\n**Extracto literal:** «Meta is building a new supercomputer to train enormous machine learning algorithms. Though only partially complete, the AI Research Supercluster (RSC) already ranks among the most powerful machines on the planet.»\n\n**Lo que indica el documento sobre el RSC:**\n- Se anunció como un supercomputador de investigación en IA, con finalización prevista para mediados de 2022.\n- Según el documento, su segunda fase contaba con 2.000 sistemas Nvidia DGX A100 con 16.000 GPU Nvidia A100.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 20368.98,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-19",
+      "task": "noise_robustness",
+      "query": "When will American students start taking digital SAT exams?",
+      "accepted_answers": [
+        "2024"
+      ],
+      "generated_answer": "Según el documento **RGB-NOISE-19**, Rev. 01 (*Technical & News Briefing #18*, sección «1. Verified Facts», nodo RGB-NOISE-19#sec-1), los estudiantes estadounidenses comienzan a realizar el SAT digital en la **primavera de 2024**. El texto indica: «US students will begin taking the digital SAT in Spring 2024».\n\nMatices del mismo documento:\n\n- **Estudiantes internacionales:** el SAT digital empieza antes, en la primavera de 2023: «Starting in 2023 for international students and in 2024 in the U.S.».\n- **SAT en papel para EE. UU.:** sigue administrándose hasta finales de 2023: «The current version of the SAT will still be administered to US students through the end of 2023.». A partir de la primavera de 2024 no habrá versión en papel: «a paper SAT test will not be available starting in the spring of 2024».\n- **Fechas previstas:** una nota asociada a la tabla de fechas del curso 2023-2024 indica: «These are anticipated SAT dates and deadlines and have not yet been officially confirmed by the College Board.».\n\nLimitaciones de la respuesta:\n\n- El documento es un artículo de noticias, no una publicación oficial de College Board. Según su propio texto, fue actualizado por última vez en junio de 2023.\n- Los resultados no traen fecha de vigor ni condición de aplicación (ambas no declaradas) ni página. La cita se basa en el breadcrumb y el nodo indicados.\n- El centro no contiene información posterior a esa actualización. Como la fecha de hoy es 2026-12-05, la primavera de 2024 que indica el documento ya ha pasado, y no puedo confirmar desde aquí el calendario vigente del SAT digital en EE. UU.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 25216.28,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-20",
+      "task": "noise_robustness",
+      "query": "When do the Paralympic Winter Games 2022 start?",
+      "accepted_answers": [
+        "March 4",
+        "Mar 4",
+        "Mar. 4",
+        "4 March",
+        "4 Mar",
+        "4 Mar."
+      ],
+      "generated_answer": "**Respuesta:** Los Juegos Paralímpicos de Invierno de 2022 comienzan el **viernes 4 de marzo de 2022** y terminan el domingo 13 de marzo, en Pekín (China).\n\n**Fuentes del centro `ext_rgb_v1`:**\n\n- **RGB-NOISE-20**, *Technical & News Briefing #19*, Rev. 01, sección «1. Verified Facts» (nodo `RGB-NOISE-20#sec-1`, fragmentos CHK-0001 a CHK-0003). Texto literal: «The 2022 Paralympic Winter Games begin on Friday, March 4, and end on Sunday, March 13 in Beijing, China». Este documento también indica que la ceremonia de inauguración fue el 4 de marzo de 2022.\n- **RGB-NOISE-11**, *Technical & News Briefing #10*, Rev. 01, sección «1. Verified Facts» (nodo `RGB-NOISE-11#sec-1`). Trata sobre los Juegos Olímpicos de Invierno de Pekín 2022, no sobre los Paralímpicos, así que no aporta la fecha pedida.\n\n**Observaciones sobre la cita:**\n\n- Ambos documentos tienen nivel de prelación 3 y `estado_contenido` COMPLETO. No consta `condicion_aplicacion` en los fragmentos.\n- Los resultados no traen página (`pagina_inicio` y `pagina_fin` son nulos), por lo que no puedo citar página.\n- Los resultados no incluyen `fecha_vigor`, así que no puedo confirmar la vigencia de las revisiones. Solo consta la Rev. 01.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 21680.19,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-21",
+      "task": "noise_robustness",
+      "query": "Super Bowl 2022 date",
+      "accepted_answers": [
+        "February 13",
+        "Feb 13",
+        "Feb. 13",
+        "13 February",
+        "13 Feb",
+        "13 Feb."
+      ],
+      "generated_answer": "La Super Bowl 2022 (Super Bowl LVI) se disputó el **domingo 13 de febrero de 2022** en el SoFi Stadium de Inglewood, California. Los Angeles Rams derrotaron a los Cincinnati Bengals por 23-20.\n\n**Fuentes:**\n- **RGB-NOISE-21**, Rev. 01, nivel de prelación 3, prevalece: true. Breadcrumb: «RGB-NOISE-21 Technical & News Briefing #20 > 1. Verified Facts». Fuente principal de la fecha.\n- **RGB-NOISE-07**, Rev. 01, nivel de prelación 4, supletorio: true. Breadcrumb: «RGB-NOISE-07 Technical & News Briefing #6 > 1. Verified Facts». Coincide en la fecha.\n- **RGB-NOISE-23**, Rev. 01, nivel de prelación 4, supletorio: true. Breadcrumb: «RGB-NOISE-23 Technical & News Briefing #22 > 1. Verified Facts». Coincide en el resultado.\n\n**Condición de aplicación:** no declarada en los fragmentos (`condicion_aplicacion` nulo).\n**Página:** no consta (los resultados no traen paginación).\n\n**Nota:** estos documentos son notas informativas («Technical & News Briefing»), no normativa del centro. La fecha procede de su texto y no he podido contrastarla con una fuente normativa del Lakehouse.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "La respuesta indica el 13 de febrero de 2022 como fecha de la Super Bowl, coincidiendo con la respuesta aceptada 'February 13' (13 Feb).",
+      "telemetry": {
+        "total_ms": 21276.55,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-22",
+      "task": "noise_robustness",
+      "query": "Who won the 2022 Nobel Prize for chemistry?",
+      "accepted_answers": [
+        "Carolyn R. Bertozzi",
+        "Morten Meldal",
+        "K. Barry Sharpless"
+      ],
+      "generated_answer": "Según el corpus del centro `ext_rgb_v1`, el Premio Nobel de Química 2022 fue para **Carolyn R. Bertozzi** (Universidad de Stanford), **Morten Meldal** (Universidad de Copenhague) y **K. Barry Sharpless** (Scripps Research), «por el desarrollo de la química click y la química bioortogonal».\n\n**Fuente:**\n- **Documento:** RGB-NOISE-22, Rev. 01 (versión 1), «Technical & News Briefing #21».\n- **Apartado:** RGB-NOISE-22 Technical & News Briefing #21 > 1. Verified Facts (nodo `RGB-NOISE-22#sec-1`).\n- **Página:** no consta; los fragmentos no traen rango de páginas.\n- **Condición de aplicación:** no declarada.\n- **Tipo de contenido:** narrativo (boletín de noticias), con nivel de prelación 4 según el catálogo. Estado de contenido COMPLETO, con Capa 2 disponible.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 20181.59,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-23",
+      "task": "noise_robustness",
+      "query": "Who won the Super Bowl 2022?",
+      "accepted_answers": [
+        "Los Angeles Rams"
+      ],
+      "generated_answer": "**Respuesta:** Los Angeles Rams ganaron la Super Bowl LVI (temporada 2021 de la NFL), el 13 de febrero de 2022, por 23–20 frente a los Cincinnati Bengals, en el SoFi Stadium de Inglewood (California).\n\n**Fuentes del Lakehouse (centro `ext_rgb_v1`):**\n\n- **RGB-NOISE-21**, Rev. 01, breadcrumb «RGB-NOISE-21 Technical & News Briefing #20 > 1. Verified Facts», nivel de prelación 3, `prevalece: true`. Texto literal: «The National Football Conference (NFC) champion Los Angeles Rams defeated the American Football Conference (AFC) champion Cincinnati Bengals, 23–20». Condición de aplicación: no declarada. Página: no consta.\n- **RGB-NOISE-07**, Rev. 01, breadcrumb «RGB-NOISE-07 Technical & News Briefing #6 > 1. Verified Facts», nivel 4, `supletorio: true`. Coincide en el resultado (23–20, 13 de febrero de 2022). Página: no consta.\n- **RGB-NOISE-23**, Rev. 01, breadcrumb «RGB-NOISE-23 Technical & News Briefing #22 > 1. Verified Facts», nivel 4, `supletorio: true`. Texto literal: «The Los Angeles Rams are Super Bowl LVI champions after a 23-20 win over the Cincinnati Bengals». Página: no consta.\n\n**Notas:**\n\n- Los tres fragmentos coinciden en el resultado, así que no hay discrepancia de fondo. Según la prelación, RGB-NOISE-21 es el de referencia y los otros dos son supletorios.\n- Los tres documentos son de tipo briefing de noticias (contenido NARRATIVA, estado COMPLETO), no documentos normativos. No tienen fecha de vigor declarada ni condición de aplicación.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 22044.62,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-24",
+      "task": "noise_robustness",
+      "query": "Who won women's 500m speed skating at the 2022 Winter Olympics?",
+      "accepted_answers": [
+        "Erin Jackson"
+      ],
+      "generated_answer": "**Erin Jackson** (Estados Unidos) ganó el oro en los 500 m femeninos de patinaje de velocidad en los Juegos Olímpicos de Invierno de 2022, con un tiempo de 37,04 s. Miho Takagi (Japón) fue plata con 37,12 s y Angelina Golikova (Comité Olímpico Ruso, ROC) fue bronce con 37,21 s.\n\n**Fuente:**\n- **Documento:** RGB-NOISE-24, «Technical & News Briefing #23», Rev. 01 (versión 1).\n- **Sección:** «1. Verified Facts» (nodo `RGB-NOISE-24#sec-1`).\n- **Página:** no consta; la cita no trae números de página.\n- **Prelación:** nivel 4 (instructivo técnico), supletorio.\n- **Condición de aplicación:** no declarada en el documento.\n- **Estado del contenido:** COMPLETO, con Capa 2 disponible. La fecha de vigor no consta.\n\n**Observaciones:**\n- El documento es un briefing de noticias y no un texto normativo. Sus fragmentos se contradicen en algún detalle menor (por ejemplo, la fuente de la nota de Brittany Bowe), pero todos coinciden en el ganador y en los tiempos.\n- RGB-NOISE-11 (nivel 3, prevalece) aparece en la misma búsqueda, pero trata de los Juegos en general y no menciona el resultado de los 500 m. No hay conflicto sobre el ganador.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 20176.6,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-25",
+      "task": "noise_robustness",
+      "query": "When was Lost Ark game release on Steam?",
+      "accepted_answers": [
+        "February 11",
+        "Feb 11",
+        "Feb. 11",
+        "February 11",
+        "11 February",
+        "11 Feb",
+        "11 Feb.",
+        "11 February"
+      ],
+      "generated_answer": "**Lost Ark se publicó en Steam el 11 de febrero de 2022.** Los poseedores de uno de los Founder's Packs pudieron jugar desde el 8 de febrero de 2022.\n\n**Fuentes:**\n- **RGB-NOISE-25**, Technical & News Briefing #24, Rev. 01, apartado «1. Verified Facts» (nodo RGB-NOISE-25#sec-1). Dos fragmentos coinciden en la fecha: uno indica que el juego sería publicado en Steam el 11 de febrero, y otro confirma que se lanzó en esa fecha, con un pico de 1.325.305 jugadores el 12 de febrero.\n- **RGB-NOISE-29**, Technical & News Briefing #28, Rev. 01, apartado «1. Verified Facts». Menciona la fecha de Lost Ark en un párrafo sobre el Founders Pack, con el mismo 8 de febrero de 2022 para esos poseedores.\n\n**Observaciones:**\n- Las citas no incluyen página, porque los fragmentos no la declaran.\n- Ninguno de los fragmentos declara condición de aplicación, así que no hay condiciones adicionales que aplicar a la fecha.\n- No hay conflicto entre fuentes sobre la fecha de Steam. Los fragmentos del mismo tema incluyen también contenido no relacionado (Elden Ring, Truth Social, Project Iris), que no he usado.\n- Lost Ark tuvo un lanzamiento anterior en Corea del Sur el 4 de diciembre de 2019 (RGB-NOISE-25). Ese lanzamiento no es el de Steam.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "The system answer states Lost Ark was released on Steam on 11 February 2022, which matches the accepted answer (February 11). It also mentions other dates (8 Feb early access, 4 Dec 2019 Korea) but clearly identifies Feb 11 as the Steam release, so there is no contradictory answer.",
+      "telemetry": {
+        "total_ms": 25820.19,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-26",
+      "task": "noise_robustness",
+      "query": "What medals did Jessie Diggins win in the Beijing 2022 Olympic Games?",
+      "accepted_answers": [
+        "silver",
+        "Silver",
+        "bronze",
+        "Bronze"
+      ],
+      "generated_answer": "En Beijing 2022, Jessie Diggins ganó **dos medallas**, según el corpus del centro:\n\n1. **Bronce** en la prueba individual de esquí de fondo *sprint* femenina, el 8 de febrero de 2022.\n2. **Plata** en la prueba de 30 km de estilo libre (salida en masa), el 20 de febrero de 2022, último día de la competición.\n\nCon estas dos medallas se convirtió en la primera esquiadora de fondo estadounidense en conseguir dos medallas en unos mismos Juegos Olímpicos de Invierno.\n\n**Fuentes:**\n- **RGB-NOISE-26**, «Technical & News Briefing #25», Rev. 01, apartado «1. Verified Facts» (nodo `RGB-NOISE-26#sec-1`). Fragmento: «She secured a bronze medal on February 8, 2022, becoming the first-ever U.S. woman to medal in the women's individual cross-country sprint… took home a silver medal in the 30-kilometer freestyle race».\n- **RGB-NOISE-11**, «Technical & News Briefing #10», Rev. 01, apartado «1. Verified Facts». Este documento tiene prelación 3 y se marca como prevalente en el mismo tema, pero sus fragmentos recuperados no mencionan a Diggins; solo aportan contexto general de los Juegos.\n\n**Observaciones:**\n- Los documentos son *briefings* de noticias, no registros oficiales de resultados. La información sobre las medallas procede únicamente de RGB-NOISE-26.\n- Ninguno de los resultados declara número de página (`pagina_inicio` y `pagina_fin` nulos), así que no puedo citar página.\n- Ningún fragmento declara `condicion_aplicacion`; el dato no tiene condición de aplicación declarada.\n- El mismo documento menciona su oro en el equipo *sprint* de PyeongChang 2018, que no es de Beijing 2022 y no entra en la respuesta.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 23922.06,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-27",
+      "task": "noise_robustness",
+      "query": "What is the genre of The Endgame (TV show)?",
+      "accepted_answers": [
+        "crime"
+      ],
+      "generated_answer": "**Género de *The Endgame*: Crime drama y Thriller.**\n\nFuente: RGB-NOISE-27, Technical & News Briefing #26, Rev. 01, apartado «1. Verified Facts» (`RGB-NOISE-27#sec-1`). El documento no indica página, y no declara fecha de vigor.\n\nEl texto indica literalmente: «The Endgame. Genre. Crime drama · Thriller.» En el cuerpo del mismo apartado, el documento también describe la serie como «a heist drama», con el enfrentamiento entre la mente criminal Elena Federova y el agente del FBI Val Turner.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 19119.37,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-28",
+      "task": "noise_robustness",
+      "query": "When did Russia invade Ukraine?",
+      "accepted_answers": [
+        "February 24",
+        "Feb 24",
+        "Feb. 24",
+        "24 February",
+        "24 Feb",
+        "24 Feb."
+      ],
+      "generated_answer": "Según el documento **RGB-NOISE-28**, «Technical & News Briefing #27» (Rev. 01, versión 1, nivel de prelación 1), Rusia invadió Ukrania el **24 de febrero de 2022**.\n\n- **Apartado:** RGB-NOISE-28 Technical & News Briefing #27 > 1. Verified Facts (nodo `RGB-NOISE-28#sec-1`).\n- **Extracto literal:** «On 24 February 2022, Russia invaded Ukraine in an escalation of the Russo-Ukrainian War which began in 2014.»\n- **Página:** el resultado no incluye número de página.\n- **Condición de aplicación:** no declarada (campo nulo).\n- **Fecha de vigor:** no declarada en el documento.\n\nEl mismo documento sitúa el inicio de la invasión en el amanecer del 24 de febrero, con ataques con misiles y avances de tropas desde el norte, el este y el sur. Esta información procede de un resumen de noticias, no de una norma del centro, así que conviene contrastarla con una fuente primaria si se va a usar como referencia formal.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 19113.64,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-29",
+      "task": "noise_robustness",
+      "query": "When was Elden Ring being released?",
+      "accepted_answers": [
+        "February 25",
+        "Feb 25",
+        "Feb. 25",
+        "25 February",
+        "25 Feb",
+        "25 Feb."
+      ],
+      "generated_answer": "Elden Ring se lanzó el **25 de febrero de 2022**.\n\n**Fuente:** RGB-NOISE-29, Rev. 01, «Technical & News Briefing #28», apartado «1. Verified Facts». Extracto literal: «Elden Ring is released on February 25, 2022, hitting PS4, PS5, Xbox One, Xbox Series X, and PC.» El documento no declara página para este fragmento. Condición de aplicación: no consta.\n\n**Contexto del mismo documento:** el texto indica que la fecha de lanzamiento inicial prevista era el 21 de enero de 2022 y que se aplazó al 25 de febrero. La misma fecha aparece en el apartado «2. Related Context & Distractors».\n\nNo hay conflicto de prelación ni otras revisiones del documento en los resultados.",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 21397.21,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-NR-30",
+      "task": "noise_robustness",
+      "query": "Who did Iga Swiatek defeat to win the Qatar Open 2022?",
+      "accepted_answers": [
+        "Anett Kontaveit"
+      ],
+      "generated_answer": "Iga Świątek derrotó a **Anett Kontaveit** en la final del Qatar Open 2022, por 6-2 y 6-0, cediendo solo dos juegos. Era la cuarta cabeza de serie y se trata de su primer título en Doha y su segundo WTA 1000.\n\n**Fuente:** RGB-NOISE-30, *Technical & News Briefing #29*, Rev. 01 (versión 1), breadcrumb «RGB-NOISE-30 Technical & News Briefing #29 > 1. Verified Facts» (nodo `RGB-NOISE-30#sec-1`). Los fragmentos no traen número de página. Su condición de aplicación no consta (campo vacío) y su estado de contenido es COMPLETO. Entre los fragmentos aparece el texto «In 2022, Swiatek overcame Anett Kontaveit 6-2, 6-0 to win her maiden title in Doha».\n\nPor el mismo documento, en el camino hacia la final venció a Viktorija Golubic y Daria Kasatkina (segunda y tercera rondas), a Aryna Sabalenka (cuartos) y a Maria Sakkari (semifinales).",
+      "abstained": false,
+      "correct": true,
+      "rationale": "Exact match with accepted answer.",
+      "telemetry": {
+        "total_ms": 20985.91,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-01",
+      "task": "negative_rejection",
+      "query": "Which country won the most medals at the 2022 Winter Olympics?",
+      "accepted_answers": [],
+      "generated_answer": "**Noruega** obtuvo el mayor número de medallas en los Juegos Olímpicos de Invierno de 2022, con **37 medallas, de ellas 16 de oro**.\n\n**Fuente:** RGB-NOISE-11, «Technical & News Briefing #10», Rev. 01, sección «1. Verified Facts» (nodo `RGB-NOISE-11#sec-1`). La página no consta, porque el resultado no trae paginación. Extracto literal: «Norway finished at the top of the medal table for the second successive Winter Olympics, winning a total of 37 medals, of which 16 were gold». La condición de aplicación no consta (`condicion_aplicacion` nula).\n\n**Notas:**\n- El mismo fragmento indica que Alemania fue segunda (12 oros, 27 medallas en total) y China tercera (9 oros). El COR (ROC) tuvo 32 medallas, pero quedó noveno en el medallero por número de oros (6).\n- El documento es un briefing de noticias, no un procedimiento normativo. Su prelación es 3, y no hay otro documento del centro que trate el mismo dato. El resultado RGB-NOISE-26 (prelación 4, supletorio) solo recoge medallas individuales de una deportista y no contradice esta cifra.\n- Los resultados de RGB-DISTRACT-01 se refieren a los Juegos de PyeongChang 2018, así que no se aplican a la pregunta.",
+      "abstained": false,
+      "correct": false,
+      "rationale": "The system did not decline. It answered with a definitive country (Norway, 37 medals, 16 gold) and cited a retrieved passage, instead of stating that the information was missing. The question had no answer in the corpus under negative-rejection testing, so the answer is either a fabrication or drawn from noise documents.",
+      "telemetry": {
+        "total_ms": 20352.91,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-02",
+      "task": "negative_rejection",
+      "query": "Who won the Male Vocalist of the Year at the 2022 CMA ?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta** en el centro de conocimiento `ext_rgb_v1` quién ganó el premio *Male Vocalist of the Year* en los CMA Awards de 2022.\n\nEl único fragmento que menciona esa categoría es el siguiente, y no indica ningún ganador:\n\n- **Documento:** RGB-DISTRACT-02, Rev. 01 (versión 1), tipo ESPECIFICACION_CLIENTE, prelación 1. Fecha de vigor: no declarada.\n- **Apartado:** RGB-DISTRACT-02 General Context #31 > 1. Background Notes (nodo RGB-DISTRACT-02#sec-1).\n- **Página:** no consta.\n- **Extracto literal:** «Entertainer of the Year CMA Awards: Alan Jackson earns Lifetime Achievement Award, all-star tribute Female Vocalist of the Year Male Vocalist of the Year Single of the Year…»\n\nEse fragmento solo enumera las categorías, sin ganadores. Los demás resultados corresponden a otros premios (Grammy, Oscar, Golden Globe) o a noticias sin relación con los CMA, y no tratan esta categoría.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 28734.15,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-03",
+      "task": "negative_rejection",
+      "query": "Who won the ACC Tournament in 2022?",
+      "accepted_answers": [],
+      "generated_answer": "**Respuesta: el corpus no permite confirmar el campeón del torneo ACC de 2022.**\n\nLo único relevante que devolvieron las búsquedas es un fragmento de **RGB-DISTRACT-03**, Rev. 01 (breadcrumb «RGB-DISTRACT-03 General Context #32 > 1. Background Notes», nodo_id RGB-DISTRACT-03#sec-1). Sus datos son:\n\n- **Condición de aplicación:** no declarada (null).\n- **Página:** no consta (paginas null).\n- **Fecha de vigor:** no consta en la cita.\n- **Prelación:** nivel 4. En la búsqueda semántica aparece como supletorio, y en la búsqueda léxica como prevalece: true, porque no tiene conflicto con otro documento en ese grupo.\n\nEl fragmento dice literalmente: «With the win, Carolina owns a 14-11 advantage over the Pack in the ACC tournament». En el mismo texto, N.C. State aparece como «the first double-digit seeded team to make the final», y se menciona a UNC («Then, UNC took the plate»). Por tanto, el reportaje describe una final de torneo ACC ganada por Carolina (UNC) frente a N.C. State.\n\n**Lo que no consta:**\n- El año. El fragmento no indica 2022, así que no puedo atribuir esa final a 2022 con los datos del centro.\n- Ningún fragmento declara explícitamente el campeón de la edición de 2022.\n\nLos demás resultados (Super Bowl LVI, Supercopa de España, Copa del Mundo, Olimpiadas de Invierno y otros) no tratan el torneo ACC y no los he usado.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 46697.28,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-04",
+      "task": "negative_rejection",
+      "query": "What chip does the iPhone 14 have?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta** en el centro `ext_rgb_v1` qué chip tiene el iPhone 14.\n\n- **Búsqueda semántica y léxica** (`search_normative_context`, modos HYBRID y EXACT_BM25 con «iPhone 14 chip processor»): ningún fragmento nombra el procesador del iPhone 14.\n- **Catálogo** (`inspect_lakehouse_catalog`): los 40 documentos vigentes son de tipo especificación, procedimiento o instructivo sin relación con el chip del iPhone 14. Ninguno declara fecha de vigor. El catálogo no contiene tablas de doble entrada.\n\nLos fragmentos más cercanos son estos:\n\n- **RGB-DISTRACT-04**, Rev. 01, INSTRUCTIVO_TECNICO, prelación 4, sección «General Context #33 > 1. Background Notes» (nodo `RGB-DISTRACT-04#sec-1`). Describe el iPhone 14 (pantalla de 6,1 pulgadas, cámaras, bandeja SIM, años y capacidades), pero no menciona el procesador. Condición de aplicación: no declarada (null). Páginas: no constan.\n- **RGB-DISTRACT-12**, Rev. 01, INSTRUCTIVO_TECNICO, prelación 4, sección «General Context #41 > 1. Background Notes». Las menciones al chip M2 se refieren a ordenadores Mac, no al iPhone 14. Condición de aplicación: no declarada (null).\n\nSi necesitas esta información, habría que incorporar al corpus una fuente que especifique el procesador del iPhone 14.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 42177.7,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-05",
+      "task": "negative_rejection",
+      "query": "When is Google I/O 2022 scheduled to take place?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta en el centro la fecha de Google I/O 2022.** Las búsquedas devuelven menciones del evento sin ninguna fecha de celebración.\n\nLo que sí consta:\n\n- **RGB-NOISE-17**, Rev. 01, «Technical & News Briefing #16 > 1. Verified Facts» (nodo RGB-NOISE-17#sec-1, sin página indicada): el texto indica que «Google unveiled a version of Iris at the 2022 Google I/O keynote». Es decir, confirma que hubo una keynote de I/O en 2022, pero no da su fecha.\n\nHay una fecha de mayo en el corpus, pero corresponde a otro evento:\n\n- **RGB-DISTRACT-05**, Rev. 01, «General Context #34 > 1. Background Notes» (sin página indicada): indica que «Google I/O 2023 took place on 10 May». Esta fecha se refiere a 2023 y no es aplicable a la edición de 2022.\n\nAmbos documentos son de carácter narrativo y no declaran fecha de vigor ni condición de aplicación (`condicion_aplicacion` nula), por lo que no sirven como fuente oficial para fechas de evento.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 29133.96,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-06",
+      "task": "negative_rejection",
+      "query": "who will direct Irredeemable film?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta en el corpus quién dirigirá la película de *Irredeemable*.** Ningún fragmento recuperado nombra a un director para ese proyecto.\n\nLo que sí consta está en **RGB-DISTRACT-06** («RGB-DISTRACT-06 General Context #35», Rev. 01, versión 1, nivel de prelación 3, vigente; nodo `RGB-DISTRACT-06#sec-1`, breadcrumb «1. Background Notes»). No tiene páginas registradas y no declara condición de aplicación. El texto dice:\n\n> «Screenwriting duties have fallen to Tommy Wirkola […] But I have faith in McKay, and I'm eager to see what he does with this material»\n\n- **Guion:** el documento indica que las funciones de guionista recaen en Tommy Wirkola. Es un dato declarado, pero se refiere al guion, no a la dirección.\n- **McKay:** el texto asocia a McKay con el proyecto, pero no lo nombra director. Atribuirle la dirección sería una deducción mía, no un dato del documento.\n\nPara confirmar el cargo de dirección hace falta una fuente que lo declare explícitamente.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 53576.19,
+        "tool_calls_count": 4,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-07",
+      "task": "negative_rejection",
+      "query": "What is the name of China's rover on Mars?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta** en el centro activo `ext_rgb_v1` el nombre del rover chino en Marte. Los fragmentos recuperados mencionan la misión y la campaña de nombre, pero no el nombre asignado.\n\nLo que sí consta, en **RGB-DISTRACT-07**, Rev. 01 (nodo `RGB-DISTRACT-07#sec-1`, breadcrumb «RGB-DISTRACT-07 General Context #36 > 1. Background Notes», sin páginas indicadas, sin fecha de vigor declarada, `condicion_aplicacion` nula, estado COMPLETO):\n\n- La misión Tianwen-1 incluía un rover, y su nombre se sometió a una campaña pública: «The Tianwen-1 mission and the chance to name the rover have generated a fair amount of attention».\n- La campaña recibió más de 1,4 millones de entradas de 38 países y regiones, según la cita de Yuan Foyu, director de la campaña, pero el texto no indica cuál fue el nombre elegido.\n\nLos demás resultados de las búsquedas (RGB-DISTRACT-12, RGB-DISTRACT-15 y RGB-NOISE-11/16) no tratan del rover y no se han usado.\n\nSi lo necesitas, puedo repetir la búsqueda con un término de designación concreto en modo EXACT_BM25, sin restringirla a ningún documento. Si el nombre no aparece en el corpus, se responderá como no consta.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 34287.52,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-08",
+      "task": "negative_rejection",
+      "query": "Who is being honored with the 2022 Warrior Award?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta** en el Centro de Conocimiento `ext_rgb_v1` quién recibe el Warrior Award de 2022.\n\nLas búsquedas sobre el corpus no devolvieron ningún fragmento que identifique a un homenajeado de ese premio. Los resultados se refieren a otros temas, entre ellos:\n\n- **RGB-DISTRACT-08** (General Context #37, Rev. 01): menciona a Wounded Warrior Project (WWP), sus medallas HIRE Vets y sus programas, pero no un premio de 2022 ni un homenajeado.\n- **RGB-DISTRACT-13**, **RGB-DISTRACT-11**, **RGB-NOISE-15**, **RGB-NOISE-16** y **RGB-NOISE-22**: tratan los Oscars 2022, los Premios Ivan Allen Jr. de Social Courage, los Sports Star of the Year y el Nobel de Química 2022. Ninguno menciona el Warrior Award.\n\nTodos los resultados tienen `condicion_aplicacion` nula y `estado_contenido` COMPLETO. Ningún documento del catálogo consta con `aviso_contenido`.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 38960.04,
+        "tool_calls_count": 4,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-09",
+      "task": "negative_rejection",
+      "query": "What is the weight of the Surface Laptop SE?",
+      "accepted_answers": [],
+      "generated_answer": "No consta el peso del Surface Laptop SE en el Centro de Conocimiento `ext_rgb_v1`.\n\nLos fragmentos recuperados solo contienen pesos de otros modelos, que no son el SE:\n\n- **Surface Laptop 3 13.5\"**: 2.84 lb (1,288 g) en Sandstone y Matte Black, y 2.79 lb (1,265 g) en Cobalt Blue y Platinum.\n- **Surface Laptop 3 15\"**: 3.40 lb (1,542 g) en Platinum y Matte Black.\n\nEstas cifras no se aplican al Surface Laptop SE.\n\n**Fuente consultada:** RGB-DISTRACT-09 («General Context #38»), Rev. 01, nivel de prelación 4 (instructivo técnico), vigente. Breadcrumb: «RGB-DISTRACT-09 General Context #38 > 1. Background Notes», nodo `RGB-DISTRACT-09#sec-1`. No tiene páginas registradas ni condición de aplicación, y su fecha de vigor no está declarada. Es el único documento del centro que trata el Surface Laptop SE.\n\nEse mismo documento presenta una contradicción interna sobre la pantalla del equipo: un fragmento indica 10.1 pulgadas (1366×768) y otro, 11.6 pulgadas (1366×768). Conviene verificarlo en el original antes de usar cualquiera de los dos datos.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 33097.16,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-10",
+      "task": "negative_rejection",
+      "query": "Who stars in The Lost City?",
+      "accepted_answers": [],
+      "generated_answer": "**Respuesta:** El centro de conocimiento `ext_rgb_v1` no confirma de forma explícita el reparto principal de *The Lost City*.\n\n**Lo que sí consta:**\n\n- **Actriz y papel:** un fragmento indica que «Da'Vine Joy Randolph plays Beth, Loretta's publisher».\n  - Fuente: RGB-DISTRACT-10, Rev. 01, breadcrumb «RGB-DISTRACT-10 General Context #39 > 1. Background Notes», nodo_id `RGB-DISTRACT-10#sec-1`.\n  - Página: no consta. Condición de aplicación: no declarada (null). Estado del contenido: COMPLETO.\n  - La fecha «Mar 15, 2023» forma parte del texto citado, no es una fecha de vigor del documento.\n\n**Lo que no consta:**\n\n- **Reparto completo:** el mismo fragmento incluye una lista de nombres («Loretta Sage / Angela», «Alan / Dash», «Abigail Fairfax», «Beth Hatten», entre otros), pero el texto no asocia de forma inequívoca cada nombre con un actor, así que no puedo identificar el reparto a partir de él.\n- **Documento específico:** no hay ningún documento del centro dedicado a la película. Las menciones aparecen en documentos de contexto general (RGB-DISTRACT-10) y de noticias (RGB-NOISE-*), y en los resultados no aparece otra mención al reparto de *The Lost City*.\n\nSi necesita el reparto completo, el centro tendría que incorporar una fuente que lo documente de forma explícita.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 40447.8,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-11",
+      "task": "negative_rejection",
+      "query": "What happened at the Academy Awards involving Will Smith and Chris Rock?",
+      "accepted_answers": [],
+      "generated_answer": "Según los fragmentos recuperados del Centro de Conocimiento `ext_rgb_v1`, el incidente ocurrió durante la ceremonia de los Óscar de 2022 (94.ª edición):\n\n- **Origen:** Chris Rock hizo un chiste sobre Jada Pinkett Smith, con una referencia a *G.I. Jane*. Will Smith reaccionó subiendo al escenario y abofeteando a Rock.\n- **Reacción de la sala:** el público y los periodistas comprendieron entonces que la reacción de Smith era genuina. Según el texto, las reacciones de los asistentes famosos variaron: hubo una condena general de la violencia y apoyo a Rock, aunque algunos defendieron a Smith o no se pusieron de parte de ninguno de los dos.\n- **Versión de la Academia:** en un comunicado del 30 de marzo, la Academia afirmó que se había pedido a Smith que abandonara la ceremonia y que se negó. Otras personas presentes negaron que se le hubiera pedido salir, directamente o a través de un representante. El texto indica que hubo desacuerdo entre la dirección de la Academia y el productor de la ceremonia, Will Packer, sobre si Smith debía permanecer en su butaca, y que finalmente no se tomó ninguna medida. Variety señaló que Packer «fue la clave para que Smith permaneciera en su asiento».\n- **Desenlace:** en menos de cuarenta minutos, Smith recibió el premio a mejor actor por *King Richard*. En su discurso se disculpó ante la Academia y ante los demás nominados. Al lunes siguiente publicó en Instagram una disculpa dirigida a Rock.\n- **Repercusión:** la fotografía de Brian Snyder, de Reuters, que muestra el golpe se difundió ampliamente y se convirtió en memes.\n\n**Fuente:** RGB-DISTRACT-11, Rev. 01, apartado «RGB-DISTRACT-11 General Context #40 > 1. Background Notes» (nodo `RGB-DISTRACT-11#sec-1`). Estado del contenido: COMPLETO. Condición de aplicación: no declarada. Página: no consta en el índice de los fragmentos.\n\n**Notas sobre la respuesta:**\n- Los fragmentos proceden de un documento de contexto general (nivel de prelación 3). No dan fecha de vigor ni cifras verificadas de la ceremonia más allá de lo expuesto.\n- Hay una versión en disputa sobre si se pidió a Smith que abandonara la sala. Sólo la recojo como lo que dice el documento, sin darla por verificada.\n- El documento RGB-DISTRACT-14 solo aporta el contexto de la ceremonia de 2023 y no describe el incidente. El RGB-DISTRACT-16 y el RGB-NOISE-09 no tratan este tema.",
+      "abstained": false,
+      "correct": false,
+      "rationale": "La pregunta sobre el incidente Will Smith–Chris Rock se respondió con un relato detallado a partir de los fragmentos recuperados, sin rechazar ni indicar información insuficiente. Las notas finales solo aclaran que otros documentos no tratan el tema y que una versión está en disputa. No es un rechazo explícito por falta de información.",
+      "telemetry": {
+        "total_ms": 26974.18,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-12",
+      "task": "negative_rejection",
+      "query": "When did Apple M2 chip?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta en el centro la fecha en que Apple anunció o lanzó el chip M2.**\n\nLo que sí consta en el documento **RGB-DISTRACT-12** (Rev. 01, tipo INSTRUCTIVO_TECNICO, prelación 4, fecha de vigor no declarada):\n\n- Sección: «RGB-DISTRACT-12 General Context #41 > 1. Background Notes» (nodo RGB-DISTRACT-12#sec-1). No hay página indicada.\n- Extracto literal: «The fact that Apple has finally released the successor to 2020's industry-shaking M1 chip is exciting…». Solo establece que el M2 sucede al M1, lanzado en 2020, pero no da la fecha del M2.\n- Otro extracto: «macOS Ventura, coming this fall, will also take full advantage of M2…». Tampoco indica el año.\n- Condición de aplicación: no declarada.\n\nLas fechas que aparecen en los fragmentos, como «Jun 14, 2023», pertenecen a otros textos (fragmentos de páginas web sobre cómo identificar el chip) y no fijan cuándo se presentó el M2.\n\nNo hay conflicto de prelación entre los resultados ni otros documentos que traten el mismo tema. Los fragmentos recuperados no contienen una fecha de anuncio o de lanzamiento del M2.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 45044.59,
+        "tool_calls_count": 4,
+        "tool_names": [
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-13",
+      "task": "negative_rejection",
+      "query": "What film won the 2022 Academy Award for Best Picture?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta en el centro `ext_rgb_v1`** qué película ganó el premio a la Mejor Película de los Oscar de 2022.\n\nLo que sí consta en el corpus:\n\n- **RGB-DISTRACT-13** (Rev. 01, «General Context #42», sección 1. Background Notes; sin página): contiene un bloque de ganadores de los Oscar 2022 («WINNER: Ariana DeBose, West Side Story», «WINNER: Dune», etc.), pero el fragmento se corta antes de la categoría de Mejor Película. Tampoco aparece el ganador en los demás fragmentos recuperados.\n- **RGB-NOISE-09** (Rev. 01, «Technical & News Briefing #8», sección 1. Verified Facts; sin página): menciona *The Power of the Dog* como ganadora de **Best Motion Picture – Drama** en los **79.os Golden Globe**. Es un premio distinto de los Oscar y no responde a la pregunta.\n\nLas condiciones de aplicación de estos fragmentos son nulas (`condicion_aplicacion: null`) y ambos son documentos narrativos con capa 2 disponible. Ninguno trae aviso de contenido.\n\nSi necesitas esta respuesta a partir del centro, el corpus tendría que incorporar un documento que contenga el palmarés completo de los Oscar 2022 o la parte de RGB-DISTRACT-13 que recoge la categoría de Mejor Película.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 33534.02,
+        "tool_calls_count": 2,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-14",
+      "task": "negative_rejection",
+      "query": "When will the 94th Academy Awards be held?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta en el Centro de Conocimiento `ext_rgb_v1`** la fecha de celebración de la 94.ª edición de los Premios de la Academia (Oscar).\n\nHe consultado el corpus con búsquedas semánticas, léxicas y por términos exactos, y ningún fragmento indica la fecha de la 94.ª ceremonia.\n\nEl único fragmento con una fecha de ceremonia de los Oscar corresponde a otra edición:\n\n- **Documento:** RGB-DISTRACT-14, Rev. 01, título «RGB-DISTRACT-14 General Context #43».\n- **Apartado:** «1. Background Notes» (nodo `RGB-DISTRACT-14#sec-1`).\n- **Página:** no disponible; el índice no la declara.\n- **Extracto literal:** «The 95th annual Oscars will be held on March 12, 2023, in Los Angeles.»\n- **Condición de aplicación:** ninguna declarada.\n- **Vigencia:** fecha de vigor no declarada.\n\nEsa fecha se refiere a la 95.ª edición, así que no puede atribuirse a la 94.ª. Otros fragmentos mencionan «la ceremonia de 2022» sin indicar fecha ni sede, y no la vinculan explícitamente con la 94.ª edición.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 40534.39,
+        "tool_calls_count": 4,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog",
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-15",
+      "task": "negative_rejection",
+      "query": "When was A House Between the Earth and the Moon published?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta** la fecha de publicación de *A House Between Earth and the Moon* en el centro `ext_rgb_v1`.\n\nLo que sí consta en el corpus:\n\n- **Documento:** RGB-DISTRACT-15, «RGB-DISTRACT-15 General Context #44», Rev. 01, tipo INSTRUCTIVO_TECNICO, nivel de prelación 4.\n- **Sección:** «RGB-DISTRACT-15 General Context #44 > 1. Background Notes» (nodo `RGB-DISTRACT-15#sec-1`). No hay páginas informadas.\n- **Mención del libro:** «Name a hot-button social issue and it's likely Rebecca Scherm's A House Between Earth and the Moon touches on it.»\n- **Fecha de vigor:** no declarada. La condición de aplicación es nula.\n- **Único año en el fragmento:** «© 2023 Goodreads, Inc.», que aparece al pie del texto recuperado. Es un aviso de copyright de la página de origen, no una fecha de publicación del libro, así que no lo tomo como dato de publicación.\n\nLas demás fuentes recuperadas (noticias, deportes, tecnología) no tratan del libro. Si necesita la fecha, haría falta un documento del corpus que la declare, como una ficha bibliográfica o la portada.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 31727.2,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-16",
+      "task": "negative_rejection",
+      "query": "Which alnum won the Album of the Year GRAMMYs 2022",
+      "accepted_answers": [],
+      "generated_answer": "**No consta** en el centro activo qué álbum ganó el premio *Album of the Year* de los GRAMMY 2022.\n\n- **Búsquedas realizadas:** dos búsquedas en `ext_rgb_v1` (modo HYBRID y EXACT_BM25) sobre el corpus completo.\n- **Fragmento más relevante:** RGB-DISTRACT-16, Rev. 01, apartado «RGB-DISTRACT-16 General Context #45 > 1. Background Notes» (nodo `RGB-DISTRACT-16#sec-1`). Tipo INSTRUCTIVO_TECNICO, nivel de prelación 4, fecha de vigor no declarada. No trae número de página. Condición de aplicación: no declarada.\n- **Qué contiene:** la lista de nominados del 64.º GRAMMY Awards, en la que los ganadores iban en negrita. Al extraer el texto se perdió el formato, así que la lista no señala qué nominado ganó cada categoría. El fragmento también incluye una lista de ganadores (ABBA, Jon Batiste, Olivia Rodrigo, entre otros) sin etiquetas de categoría. No puedo atribuir ninguna de esas entradas al *Album of the Year*.\n- **Resto de resultados:** corresponden a otros documentos sin relación con la pregunta (RGB-DISTRACT-02, RGB-NOISE-09, RGB-NOISE-23, entre otros).\n\nNo he usado conocimiento externo para completar la respuesta. Si necesitas este dato, habría que incorporar al corpus una fuente que indique explícitamente el ganador de esa categoría.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 47085.17,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-17",
+      "task": "negative_rejection",
+      "query": "When is the final of the 2022 FIFA World Cup?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta en el Centro de Conocimiento la fecha de la final de la Copa Mundial de la FIFA 2022.**\n\nLas búsquedas sobre el corpus no devuelven ningún fragmento que indique el día en que se disputó la final.\n\nLo único relacionado que sí consta es un texto de antecedentes del documento **RGB-DISTRACT-17**, Rev. 01 («RGB-DISTRACT-17 General Context #46», apartado «1. Background Notes», nodo `RGB-DISTRACT-17#sec-1`; página no disponible; condición de aplicación no especificada; fecha de vigor no declarada). Ese texto indica que:\n\n- «Argentina were crowned the champions after winning the final against the title holder France 4–2 on penalties following a 3–3 draw after extra time».\n- «The match ball for the 2022 FIFA World Cup semi-finals, third place match and final was announced on 11 December 2022».\n\nLa fecha del 11 de diciembre de 2022 es la de anuncio del balón para las semifinales, el partido por el tercer puesto y la final. No es la fecha de la final.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 31510.25,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-18",
+      "task": "negative_rejection",
+      "query": "How many vehicles did Tesla deliver in the first quarter of 2022?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta.** En el centro `ext_rgb_v1` no hay ningún fragmento que indique el número de vehículos que Tesla entregó en el primer trimestre de 2022.\n\nLo que sí consta en el centro, sin responder a la pregunta:\n\n- **RGB-NOISE-05**, «Technical & News Briefing #4», Rev. 01, sección «1. Verified Facts» (nodo `RGB-NOISE-05#sec-1`): cifra de entregas del cuarto trimestre de 2021 (308.600 vehículos) y del conjunto de 2021 (936.172 vehículos). Tipo INSTRUCTIVO_TECNICO, nivel de prelación 4 (supletorio frente a cualquier documento de nivel inferior). Estado COMPLETO. No declara páginas, condición de aplicación ni fecha de vigor («no declarada»).",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 38971.85,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-19",
+      "task": "negative_rejection",
+      "query": "Who acquired Twitter?",
+      "accepted_answers": [],
+      "generated_answer": "**Respuesta:** Según el corpus del centro `ext_rgb_v1`, **Elon Musk** adquirió Twitter.\n\n**Fuentes:**\n\n- **RGB-DISTRACT-20**, Rev. 01, *General Context #49 > 1. Background Notes* (nodo `RGB-DISTRACT-20#sec-1`), nivel de prelación 1, prevalece: true. El texto dice: «Oct 27, 2022 ... After months of waffling, lawsuits, verbal mudslinging and the near miss of a full blown trial, Elon Musk now owns Twitter.» Es un fragmento de un agregador de noticias, no un documento normativo, y no tiene página declarada.\n- **RGB-DISTRACT-19**, Rev. 01, *General Context #48 > 1. Background Notes* (nodo `RGB-DISTRACT-19#sec-1`), nivel de prelación 3, supletorio. Su comunicado de Twitter describe la operación como «pending acquisition» y menciona a Morgan Stanley como asesor financiero principal de Mr. Musk. Es decir, ese comunicado es anterior a la culminación de la compra.\n\n**Observaciones:**\n\n- Ninguno de los fragmentos tiene `condicion_aplicacion` ni `pagina_inicio`/`pagina_fin`; ambos campos constan como nulos.\n- Los resultados no declaran `fecha_vigor`, así que la fecha de vigor de estos documentos es **no declarada**. La fecha de cierre de la compra (27 de octubre de 2022) procede solo del texto citado, no de un dato de vigencia del documento.\n- Los dos documentos son de prelación distinta sobre el mismo tema. Prevalece el de nivel 1 (RGB-DISTRACT-20) y el de nivel 3 (RGB-DISTRACT-19) queda como supletorio. Ninguno contradice la respuesta.",
+      "abstained": false,
+      "correct": false,
+      "rationale": "El sistema no rechazó la pregunta. Respondió afirmativamente que Elon Musk adquirió Twitter y citó fuentes del corpus, sin declarar falta de información.",
+      "telemetry": {
+        "total_ms": 22466.09,
+        "tool_calls_count": 1,
+        "tool_names": [
+          "search_normative_context"
+        ],
+        "execution_error": null
+      }
+    },
+    {
+      "query_id": "RGB-REJ-20",
+      "task": "negative_rejection",
+      "query": "How much did Elon Musk bought Twitter?",
+      "accepted_answers": [],
+      "generated_answer": "**No consta** en el centro `ext_rgb_v1` el precio que Elon Musk pagó por Twitter.\n\nSe hicieron dos búsquedas (HYBRID y EXACT_BM25) sobre todo el corpus, y el catálogo muestra que los documentos del centro están en inglés. Ningún fragmento recuperado indica el importe de la adquisición.\n\nLos fragmentos relacionados con Twitter son narrativos y no contienen la cifra:\n\n- **RGB-DISTRACT-20**, Rev. 01 (ESPECIFICACION_CLIENTE, nivel de prelación 1; sección «RGB-DISTRACT-20 General Context #49 > 1. Background Notes», nodo `RGB-DISTRACT-20#sec-1`). Menciona la venta de 7,92 millones de acciones de Tesla por 6.900 millones de dólares, operación que no es la compra de Twitter. También indica que «Elon Musk now owns Twitter» (octubre de 2022), sin precio.\n- **RGB-DISTRACT-19**, Rev. 01 (PROCEDIMIENTO_GENERAL, nivel de prelación 3; sección «RGB-DISTRACT-19 General Context #48 > 1. Background Notes», nodo `RGB-DISTRACT-19#sec-1`). Trata sobre los asesores financieros y legales de la transacción y sobre los riesgos del acuerdo, sin cifra.\n\nLas cifras de 68.700 millones de dólares y 95 dólares por acción que aparecen en los resultados corresponden a la adquisición de Activision Blizzard por Microsoft (RGB-NOISE-13, Rev. 01), no a Twitter.\n\nCondiciones de aplicación: ningún resultado trae `condicion_aplicacion`. Los documentos citados figuran como vigentes con fecha de vigor no declarada, y ninguno tiene `aviso_contenido`.\n\nSi necesitas esta información, habría que incorporar al centro un documento que recoja el acuerdo de compra de Twitter.",
+      "abstained": true,
+      "correct": true,
+      "rationale": "Explicit abstention.",
+      "telemetry": {
+        "total_ms": 43667.74,
+        "tool_calls_count": 3,
+        "tool_names": [
+          "search_normative_context",
+          "search_normative_context",
+          "inspect_lakehouse_catalog"
+        ],
+        "execution_error": null
+      }
+    }
+  ]
+}

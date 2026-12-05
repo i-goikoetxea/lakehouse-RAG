@@ -31,6 +31,8 @@ const SUBDIRECTORIO_CACHE: &str = "fastembed_cache";
 const PREFIJO_CONSULTA_E5: &str = "query: ";
 /// Prefijo E5 para los pasajes indexados
 const PREFIJO_PASAJE_E5: &str = "passage: ";
+/// Tamaño máximo de lote en inferencia ONNX para evitar picos de varios GB en documentos largos
+const TAMANO_LOTE_EMBEDDING: usize = 32;
 
 /// Directorio de datos del usuario según la plataforma (sin dependencias externas)
 fn directorio_datos_usuario() -> Option<PathBuf> {
@@ -158,7 +160,7 @@ impl FastEmbedEngine {
         // Inferencia en el pool bloqueante de Tokio para no detener el reactor asíncrono
         tokio::task::spawn_blocking(move || {
             let model = model_arc.blocking_lock();
-            model.embed(textos, None)
+            model.embed(textos, Some(TAMANO_LOTE_EMBEDDING))
         })
         .await
         .map_err(|e| DomainError::EmbeddingError(format!("Error en tarea de inferencia: {e}")))?

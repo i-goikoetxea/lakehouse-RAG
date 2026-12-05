@@ -1897,3 +1897,24 @@
 - **Grupo 2 (Extendidas):** `Exactitud de Cita de Página` **100,0 %** (18/18), `Equivalencia de Unidades` **100,0 %** (6/6), `Preservación de Notas al Pie` **100,0 %** (8/8).
 - **Global:** **99 / 100** aciertos (`74` VP, `25` VN, `0` alucinaciones en «No consta», `0` falsas abstenciones, `1` fallo parcial en `PD-05`).
 - **Informes Rev. 3.0:** `benchmarks/industrial_eval/outputs/informes_v3/{EXECUTIVE_BENCHMARK_REPORT.md,ERROR_TAXONOMY_REPORT.md,PAPER_SUMMARY.md}`.
+
+
+### Sesión Validación Externa v4 (FinanceBench, RGB Oficial y Prueba de Escala 309 Docs) (2026-12-05)
+
+**Estado: `[COMPLETADO]` en `main`.** Evaluación imparcial en modo caja negra usando suscripción (`claude -p`, modelo `haiku`, `ANTHROPIC_API_KEY` removida) sobre datasets públicos externos y prueba de estrés con 300 distractores.
+
+**Cambios implementados:**
+- [x] `src/infrastructure/embeddings/fastembed_engine.rs`: añadido `TAMANO_LOTE_EMBEDDING = 32` (`model.embed(textos, Some(TAMANO_LOTE_EMBEDDING))`) para corregir fallo de asignación de 4 GiB en ONNX Runtime sobre PDFs de 250–500 páginas.
+- [x] `benchmarks/external_eval/`: scripts reproducibles (`prepare_external_data.py`, `setup_external_centers.py`, `run_external_eval.py`, `eval_external.py`, `scale_test.py`, `report_v4.py`) e informes en `benchmarks/external_eval/outputs/informes_v4/{EXTERNAL_BENCHMARK_PUBLIC_REPORT.md,EXTERNAL_BENCHMARK_INTERNAL_REPORT.md}` (informe público validado 100 % sin menciones tecnológicas con `sanitizer.py`).
+
+**Medido (`haiku` vía `claude -p`):**
+- **Verificación de código:** `868/868` unitarios (`cargo test -j 2`, 0 fallos en todas las suites) y `cargo clippy -j 2 --all-targets -- -D warnings` (0 avisos).
+- **FinanceBench (29 preguntas sobre 7/10 PDFs SEC ingeridos; 3 PDFs cifrados rechazados fail-closed):** **69,0 %** (20/29).
+- **RGB oficial:** Noise Robustness **96,7 %** (29/30) | Negative Rejection **85,0 %** (17/20).
+- **Escala (309 docs = 9 industriales + 300 distractores):** `Recall@5` **100,0 %**, `nDCG@5` **93,4 %**, `Version Precision` **100,0 %**, `Negative Rejection` **100,0 %**; las 24 respuestas muestreadas fueron semánticamente correctas (24/24 tras revisión de trazas).
+- **Latencia y separación volumen vs. modo de inferencia:** `retrieval_ms` P50 subió de `791,33 ms` (9 docs en v3) a `3668,23 ms` (309 docs en v4), mientras que `total_ms` P50 (`28,7 s` en corpus externo y `65,0 s` en escala) refleja tanto el overhead de subproceso/MCP de `claude -p` (`23,4 s` en consulta simple de 2 tools) como el tamaño de `inspect_lakehouse_catalog` a 309 docs (`56,463` tokens medios).
+
+**Notas para la siguiente sesión (Backlog priorizado):**
+- Paginar/resumir `inspect_lakehouse_catalog` y reducir rebotes exploratorios; mejorar índices/latencia de recuperación a 300+ docs (`< 500 ms` P50).
+- Ajustar heurística de `LECTURA_DEGRADADA` en `pdf_parser.rs` (6/7 PDFs SEC marcados por tablas numéricas), evaluar soporte seguro para PDFs con contraseña de propietario vacía y reforzar extracción multi-página en tablas contables (FinanceBench 69 % → ≥ 80 %).
+- Endurecer abstención estricta bajo ruido cercano (RGB Negative Rejection 85 % → ≥ 95 %).
